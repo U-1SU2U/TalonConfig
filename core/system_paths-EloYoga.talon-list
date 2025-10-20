@@ -1,0 +1,16 @@
+list: user.system_paths
+hostname: EloYoga
+-
+user: C:\Users\eloyj
+desktop: C:\Users\eloyj\Desktop
+desk: C:\Users\eloyj\Desktop
+documents: C:\Users\eloyj\Documents
+docks: C:\Users\eloyj\Documents
+downloads: C:\Users\eloyj\Downloads
+music: C:\Users\eloyj\Music
+pictures: C:\Users\eloyj\Pictures
+videos: C:\Users\eloyj\Videos
+talon home: C:\Users\eloyj\AppData\Roaming\talon
+talon recordings: C:\Users\eloyj\AppData\Roaming\talon\recordings
+talon user: C:\Users\eloyj\AppData\Roaming\talon\user
+profile: C:\Users\eloyj
