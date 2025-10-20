@@ -1,0 +1,403 @@
+\documentclass[../main.tex]{subfiles}
+\graphicspath{{\subfix{../images/}}}
+\begin{document}
+
+In essence, our goal is to formulate an action with support in the Celestial Sphere only  that can account for the contributions of soft particles to scattering amplitudes in Asymptotically Flat Spacetimes. In other words, given a scattering amplitude with `$m$'  soft particles and `$n$' hard ones,
+\begin{equation}\label{eqn:MagDia_SEA_GenAmp}
+    \langle N_1\cdots N_m \mathcal{O}_1\cdots\mathcal{O}_n\rangle
+    =
+    \int_\mu \mathcal{D}\varphi \text{ e}^{i S[\varphi]} 
+    N_1\left(\varphi\right)\cdots N_m \left(\varphi\right)\mathcal{O}_1\left(\varphi\right)\cdots\mathcal{O}_n\left(\varphi\right)
+\end{equation}
+where the Path Integral runs over all fields with $|\omega|>\mu$; we a find the soft operators as those that depend only on `$\varphi$''s soft part. 
+
+To make this more precise, we split $\varphi$ into a hard and a soft piece, $\varphi_h$ and $\varphi_s$, respectively, such that:
+\begin{align}
+    \text{supp}\left\{\varphi_h\right\}
+    &=
+    \left\{|\omega|\in[\mu,\Lambda]\right\}
+    \\
+    \text{supp}\left\{\varphi_s\right\}
+    &=
+    \left\{|\omega|>\Lambda\right\}
+\end{align}
+
+Hence, we may rewrite equation \ref{eqn:MagDia_SEA_GenAmp} as,
+\begin{equation}\label{eqn:MagDia_SEA_GenAmp_SoftHard}
+    \langle N_1\cdots N_m \mathcal{O}_1\cdots\mathcal{O}_n\rangle
+    =
+    \int_\mu \mathcal{D}\varphi \text{ e}^{i S[\varphi]} 
+    N_1\left(\varphi_s\right)\cdots N_m \left(\varphi_s\right)\mathcal{O}_1\left(\varphi\right)\cdots\mathcal{O}_n\left(\varphi\right)
+\end{equation}
+ where now we can precisely see the difference between hard and soft operators, reflected in the RHS's dependency either just on `$\varphi_s$'  or on the full field `$\varphi$'.
+
+ Furthermore,  the hard fields decompose 
+ in the following manner \cite{he_covariant_2021},
+\begin{align}
+    \mathcal{O}_k\left(\varphi\right)
+    =
+    U_k\left(\varphi_s\right)\mathcal{O}_k\left(\varphi_h\right)
+\end{align}
+ plugging this expression into equation \ref{eqn:MagDia_SEA_GenAmp_SoftHard},
+\begin{align}\label{eqn:MagDia_SEA_GenAmp_SoftHard_FullSplit}
+    \langle N_1\cdots N_m \mathcal{O}_1\cdots\mathcal{O}_n\rangle
+    &=
+    \int_\mu \mathcal{D}\varphi \text{ e}^{i S[\varphi]} 
+    N_1\left(\varphi_s\right)\cdots N_m \left(\varphi_s\right)\mathcal{O}_1\left(\varphi\right)\cdots\mathcal{O}_n\left(\varphi\right)
+    =\\
+    &=
+    \int_\mu \mathcal{D}\varphi \text{ e}^{i S[\varphi]} 
+    N_1\left(\varphi_s\right)\cdots N_m \left(\varphi_s\right)
+    U_1\left(\varphi_s\right)\mathcal{O}_1\left(\varphi_h\right)
+    \cdots U_n\left(\varphi_s\right)\mathcal{O}_n\left(\varphi_h\right)
+    =\\
+    &=
+    \int_\mu^\Lambda \mathcal{D}\varphi_s \text{ e}^{i S_{\text{soft}}[\varphi_s]} 
+    N_1\left(\varphi_s\right)\cdots N_m \left(\varphi_s\right)
+    U_1\left(\varphi_s\right)\cdots U_n\left(\varphi_s\right)\times\cdots\\
+    &\cdots\times\int_\Lambda \mathcal{D}\varphi_h \text{ e}^{i S_{\text{hard}}[\varphi_h]} 
+    \mathcal{O}_1\left(\varphi_h\right)
+    \cdots \mathcal{O}_n\left(\varphi_h\right)
+\end{align}
+therefore, we have achieved a full soft-hard split. 
+
+We may recast in this equation in a more familiar light by defining the two following quantities:  the soft part of the amplitude,
+\begin{align}
+    \text{e}^{-\Gamma\left(\mu,\Lambda\right)}\mathcal{S}_m^{(0)}
+    :&=
+    \left\langle
+    N_1\cdots N_m
+    U_1\cdots U_n
+    \right\rangle_{[\mu,\Lambda]}
+    =
+    \\
+    &=\int\limits^\Lambda_\mu \mathcal{D}\varphi_s
+    \text{e}^{iS_{\text{soft}}\left[\varphi_s\right]}
+    N_1\left(\varphi_s\right)\cdots N_m\left(\varphi_s\right)
+    U_1\left(\varphi_s\right)\cdots U_n\left(\varphi_s\right)
+\end{align}
+ where the term in exponential is an IR divergent term; and the hard part of the amplitude,
+ \begin{align}
+    \Tilde{A}_n
+    :&=
+    \left\langle\mathcal{O}_1\cdots\mathcal{O}_n\right\rangle_\Lambda
+    =
+    \\
+    &=
+    \int_\Lambda \mathcal{D}\varphi_h
+    \text{e}^{iS\left[\varphi_h\right]}
+    \mathcal{O}_1\left(\varphi_h\right)\cdots\mathcal{O}_n\left(\varphi_h\right)
+\end{align}
+
+ Hence, using these to definitions, we recover the usual soft factorization,
+\begin{align}\label{eqn:MagDia_SEA_SoftFactorization}
+    A_{m+n}\xrightarrow{q_i\rightarrow0}\text{e}^{-\Gamma\left(\mu,\Lambda\right)}\mathcal{S}_m^{(0)}\Tilde{A}_n
+\end{align}
+
+ In the following, we will derive an explicit expression for the SEA in `$d$' dimensions, for `$p$'-form `$U(1)$' gauge theory; in the presence of both electric, and magnetic matter. However, it is currently not known how to reproduce the IR divergent part of the SEA  through all the methods they will employ, because of that, the SEA we will derive shall not contain that term. 
+ 
+ That is to say, the action at which we will arrive, can only reproduce the `$\mathcal{S}_m^{(0)}$' factor in equation \ref{eqn:MagDia_SEA_SoftFactorization}. This factor  for the family of theories that we will explore takes the following form, \begin{align}\label{eqn:MagDia_SEA_Sm0}
+     \mathcal{S}_m^{(0)}=
+     \prod_{i=1}^{m}\left[\mathcal{J}+\hat{\tau}\mathcal{K}\right]
+ \end{align}
+
+
+ For pedagogical purposes, we may make this more concrete in `$d+2=4$' bulk dimensions, for `$1$'-form `$U(1)$' gauge theory. Thus, using index notation, for this restricted choice of theories, equation \ref{eqn:MagDia_SEA_Sm0} becomes
+\begin{align}\label{eqn:MagDia_SEA_Sm0_1form&d=2}
+     \left(\mathcal{S}_m^{(0)}\right)_{a_1\cdots a_m}=
+     \prod_{i=1}^{m}\left[\mathcal{J}_{a_i}+\left(\hat{\tau}\right)_{a_ib_i}\mathcal{K}^{b_i}\right]
+ \end{align}
+where
+\begin{align}\label{eqn:MagDia_SEA_JKtau}
+    \mathcal{J}_a&=\partial_a\sum_{i=1}^n Q_i\ln\left({-p_i\cdot\hat{q}}\right);\\
+    \mathcal{K}_a&=\partial_a\sum_{i=1}^n P_i\ln\left({-p_i\cdot\hat{q}}\right);\\
+    \tau_{ab}&=\tau_1\delta_{ab}+\tau_2\epsilon_{ab},~~~\text{s.t.}\\
+    \tau_1&=\frac{\theta}{2\pi m_0},~~~\text{and}~~~\tau_2:=\frac{4\pi}{e^2}.
+\end{align}
+
+To clarify this last few expressions, it is instructive to quickly review one of the standard treatment of soft particles in `$d+2=4$' bulk dimensions, for `$1$'-form `$U(1)$' gauge theory,  which henceforth we will call `$4\text{D}$'-Maxwell-like theories.
+
+
+\subsubsection{Soft Theorems in `$4\text{D}$'-Maxwell-like theories.}\label{subs:MagDia_SEA_4DMaxwellLike}
+
+% In this very first section, we show that IR divergences are not simply mathematical artifacts of the theory, but instead have undeniable physical implications. To start off, we present how we came to know the subject, by proving electric charge conservation \textit{non-perturbatively} in QED from Lorentz invariance \S\ref{sec:form_Wein}. This makes use of soft particles and shows how rich the infrared structure of the theory can be. Afterwards, we present the key ideas behind  the most popular attempts at building finite $S$-matrices \S\ref{sec:form_FK}. This line of investigation has seen recent development  \cite{strominger2018lectures,gabaiLargeGaugeSymmetries2016,
+% hannesdottirMatrixMasslessParticles2020,hannesdottirFiniteMatrix2023}, however it is not clear yet if a satisfactory resolution with key issues of this theory can be accomplished.
+
+
+
+
+
+
+
+% \subsection{Charge conservation in QED}\label{sec:form_Wein}
+
+
+%{\color{red}{As stated, the idea is to reproduce section 2.1 of Strominger'sTale, placing greater emphasis in how this leads to charge conservation.}}
+
+Possibly the most important results to come out of the notion of soft particles, is that of the soft theorems: massless spin-1 particles imply charge conservation and forces mediated by massless spin-2 particles are universal\footnote{i.e. the existence of gravitons would explain the universality of gravity's coupling.}. The strength of these results lies in that they can be derived by demanding Lorentz invariance (almost) only. The full derivation may be found in Weinberg's original paper \cite{weinberg_photons_1964}. 
+
+However, since we are interested specifically in soft photons, we will only provide a proof of electric charge conservation in QED. Therefore, in what remains of this section we will assume Lorentz invariance of the $\mathcal{S}$-matrix \textit{and} the QED rules in the soft limit only. This will allow us to derive a \textit{non-perturbative} proof of this conservation. It would then stand in sharp contrast against proofs that rely on gauge invariance to show this holds order by order. Furthermore, this proof willApply to more general cases than just the usual QED $\mathcal{L}$agrangian, as we will argue.
+%
+%The derivation of the soft theorem for (massive\footnote{The result is perfectly valid for massless QED.}) QED is easy and that is what we will reproduce here\footnote{A more general treatment can be found in \cite{Wein65}.}.\\
+
+
+Consider an arbitrary process, with `$m$' ingoing and `$n$' outgoing fermionic\footnote{Again, the fact that these legs are fermionic will prove to be inconsequential at the end of the day, the only relevant aspect being that these external particles are electrically charged -- nonetheless, for pedagogical for purposes only we shall proceed as if we were working with fermions, thus being able to write more explicit equations.} legs. Say, we now decide to attach a soft photon to one of these incoming legs; see figure \ref{fig:Form_in}, where time runs in the horizontal direction, from left to right.
+
+
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.5\textwidth}
+  \centering
+  
+
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Shape: Circle [id:dp47081813744327783] 
+\draw  [fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] (230.47,151.15) .. controls (230.47,139.71) and (239.74,130.43) .. (251.18,130.43) .. controls (262.62,130.43) and (271.89,139.71) .. (271.89,151.15) .. controls (271.89,162.59) and (262.62,171.86) .. (251.18,171.86) .. controls (239.74,171.86) and (230.47,162.59) .. (230.47,151.15) -- cycle ;
+%Shape: Circle [id:dp8107036696045686] 
+\draw  [fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] (427.33,152.57) .. controls (427.33,141.14) and (436.6,131.86) .. (448.04,131.86) .. controls (459.48,131.86) and (468.75,141.14) .. (468.75,152.57) .. controls (468.75,164.01) and (459.48,173.29) .. (448.04,173.29) .. controls (436.6,173.29) and (427.33,164.01) .. (427.33,152.57) -- cycle ;
+%Straight Lines [id:da5720957692124882] 
+\draw    (189.48,211.95) -- (235.81,165.28) ;
+\draw [shift={(216.87,184.36)}, rotate = 134.79] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-4.9) .. controls (6.95,-2.3) and (3.31,-0.67) .. (0,0) .. controls (3.31,0.67) and (6.95,2.3) .. (10.93,4.9)   ;
+%Straight Lines [id:da7562535537424766] 
+\draw  [dash pattern={on 0.84pt off 2.51pt}]  (188.88,197.82) -- (221.44,166.6) ;
+\draw [shift={(222.88,165.22)}, rotate = 136.2] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da13739948754981635] 
+\draw [fill={rgb, 255:red, 74; green, 74; blue, 74 }  ,fill opacity=1 ]   (296.64,148.36) -- (357.76,148.4)(296.64,151.36) -- (357.76,151.4) ;
+\draw [shift={(366.76,149.91)}, rotate = 180.03] [fill={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.08]  [draw opacity=0] (10.72,-5.15) -- (0,0) -- (10.72,5.15) -- cycle    ;
+%Straight Lines [id:da7421124425276004] 
+\draw    (386.03,212.07) -- (432.36,165.4) ;
+\draw [shift={(413.43,184.47)}, rotate = 134.79] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-4.9) .. controls (6.95,-2.3) and (3.31,-0.67) .. (0,0) .. controls (3.31,0.67) and (6.95,2.3) .. (10.93,4.9)   ;
+%Straight Lines [id:da09701448958769321] 
+\draw  [dash pattern={on 0.84pt off 2.51pt}]  (393.11,192.44) -- (421.6,164.31) ;
+\draw [shift={(423.02,162.91)}, rotate = 135.36] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da2961251655950503] 
+\draw    (335.08,212.24) -- (386.03,212.07) ;
+\draw [shift={(366.56,212.13)}, rotate = 179.8] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-4.9) .. controls (6.95,-2.3) and (3.31,-0.67) .. (0,0) .. controls (3.31,0.67) and (6.95,2.3) .. (10.93,4.9)   ;
+%Curve Lines [id:da9201784993271234] 
+\draw    (386.03,212.07) .. controls (401.79,213.25) and (383.4,228.67) .. (400.01,232.07) ;
+%Curve Lines [id:da6593179742763671] 
+\draw    (400.01,232.07) .. controls (415.77,233.25) and (397.38,248.67) .. (413.99,252.07) ;
+%Straight Lines [id:da6469519020888808] 
+\draw  [dash pattern={on 0.84pt off 2.51pt}]  (396.13,214.17) -- (419.67,245.15) ;
+\draw [shift={(420.88,246.74)}, rotate = 232.77] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da611358591279515] 
+\draw  [dash pattern={on 0.84pt off 2.51pt}]  (338.89,203.56) -- (383.33,203.34) ;
+\draw [shift={(385.33,203.33)}, rotate = 179.73] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+
+% Text Node
+\draw (193.25,162.4) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle p$};
+% Text Node
+\draw (371.89,156.76) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle p-k$};
+% Text Node
+\draw (411.84,208.85) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle k$};
+% Text Node
+\draw (344.06,177.22) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle p$};
+% Text Node
+\draw (194.43,204.56) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle e^{-}$};
+% Text Node
+\draw (322.25,211.05) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle e^{-}$};
+% Text Node
+\draw (379.23,236.93) node [anchor=north west][inner sep=0.75pt]  [font=\small] [align=left] {$\displaystyle \gamma _{\text{soft}}$};
+
+
+\end{tikzpicture}
+  \captionof{figure}{Attachment of a soft photon to an external incoming fermionic leg.}
+  \label{fig:Form_in}
+\end{minipage}%
+\begin{minipage}{.5\textwidth}
+  \centering
+ 
+  
+
+
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Shape: Circle [id:dp13267968144126185] 
+\draw  [fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] (190.53,171.81) .. controls (190.53,160.37) and (199.81,151.1) .. (211.25,151.1) .. controls (222.69,151.1) and (231.96,160.37) .. (231.96,171.81) .. controls (231.96,183.25) and (222.69,192.53) .. (211.25,192.53) .. controls (199.81,192.53) and (190.53,183.25) .. (190.53,171.81) -- cycle ;
+%Shape: Circle [id:dp06889358396451084] 
+\draw  [fill={rgb, 255:red, 155; green, 155; blue, 155 }  ,fill opacity=1 ] (341.33,172.91) .. controls (341.33,161.47) and (350.6,152.2) .. (362.04,152.2) .. controls (373.48,152.2) and (382.75,161.47) .. (382.75,172.91) .. controls (382.75,184.35) and (373.48,193.62) .. (362.04,193.62) .. controls (350.6,193.62) and (341.33,184.35) .. (341.33,172.91) -- cycle ;
+%Straight Lines [id:da6154463117660822] 
+\draw    (223.54,155.12) -- (269.88,108.45) ;
+\draw [shift={(250.94,127.53)}, rotate = 134.79] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-4.9) .. controls (6.95,-2.3) and (3.31,-0.67) .. (0,0) .. controls (3.31,0.67) and (6.95,2.3) .. (10.93,4.9)   ;
+%Straight Lines [id:da4335361965135842] 
+\draw  [dash pattern={on 0.84pt off 2.51pt}]  (222.95,140.98) -- (255.5,109.77) ;
+\draw [shift={(256.95,108.38)}, rotate = 136.2] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da3426465959704703] 
+\draw [fill={rgb, 255:red, 74; green, 74; blue, 74 }  ,fill opacity=1 ]   (253.97,171.7) -- (315.09,171.73)(253.97,174.7) -- (315.09,174.73) ;
+\draw [shift={(324.09,173.24)}, rotate = 180.03] [fill={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.08]  [draw opacity=0] (10.72,-5.15) -- (0,0) -- (10.72,5.15) -- cycle    ;
+%Straight Lines [id:da6282173824765089] 
+\draw    (433.7,172.73) -- (480.03,126.07) ;
+\draw [shift={(461.09,145.14)}, rotate = 134.79] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-4.9) .. controls (6.95,-2.3) and (3.31,-0.67) .. (0,0) .. controls (3.31,0.67) and (6.95,2.3) .. (10.93,4.9)   ;
+%Straight Lines [id:da18503614963613146] 
+\draw  [dash pattern={on 0.84pt off 2.51pt}]  (440.78,153.11) -- (469.27,124.98) ;
+\draw [shift={(470.69,123.57)}, rotate = 135.36] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da3830910843044044] 
+\draw    (382.75,172.91) -- (433.7,172.73) ;
+\draw [shift={(414.22,172.8)}, rotate = 179.8] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-4.9) .. controls (6.95,-2.3) and (3.31,-0.67) .. (0,0) .. controls (3.31,0.67) and (6.95,2.3) .. (10.93,4.9)   ;
+%Curve Lines [id:da24492796524295168] 
+\draw    (433.7,172.73) .. controls (449.46,173.91) and (431.07,189.34) .. (447.68,192.74) ;
+%Curve Lines [id:da45828793952691727] 
+\draw    (447.68,192.74) .. controls (463.44,193.92) and (445.04,209.34) .. (461.66,212.74) ;
+%Straight Lines [id:da1421575538644162] 
+\draw  [dash pattern={on 0.84pt off 2.51pt}]  (443.8,174.84) -- (467.34,205.81) ;
+\draw [shift={(468.55,207.41)}, rotate = 232.77] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da9227895102460815] 
+\draw  [dash pattern={on 0.84pt off 2.51pt}]  (386.56,164.22) -- (431,164.01) ;
+\draw [shift={(433,164)}, rotate = 179.73] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+
+% Text Node
+\draw (227.32,105.57) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle p'$};
+% Text Node
+\draw (449.95,109.43) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle p'$};
+% Text Node
+\draw (459.51,169.52) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle k$};
+% Text Node
+\draw (391.73,137.89) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle p'+k$};
+% Text Node
+\draw (267.23,115.96) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle e^{-}$};
+% Text Node
+\draw (484.83,126.36) node [anchor=north west][inner sep=0.75pt]   [align=left] {$\displaystyle e^{-}$};
+% Text Node
+\draw (427.23,199.93) node [anchor=north west][inner sep=0.75pt]  [font=\small] [align=left] {$\displaystyle \gamma _{\text{soft}}$};
+
+
+\end{tikzpicture}
+
+  
+  \captionof{figure}{Attachment of a soft photon to an external outgoing fermionic leg.}
+  \label{fig:Form_out}
+\end{minipage}
+\end{figure}
+
+
+%\begin{figure}[H]
+%  \centering
+%    \includegraphics[scale=0.6]{Images/Softies}  
+%  \caption{Attachment of a soft photon to an external fermionic leg  \cite{Schwartz}.}
+%  \label{fig:Softies}
+%\end{figure}
+Assuming the usual rules of QED hold in the soft limit,
+we would get a correction to the amplitude of our theory,
+\begin{equation}\label{eq:Form_soft_corr_QED}
+i\mathcal{M}(p_{i},k)\sim 
+%i\mathcal{M}(p_{i})
+\frac{\slashed p_{i}-\slashed k +m_{i}}{(p_{i}-k)^{2}-m_{i}^{2}+i\varepsilon}(-iQ_{i}\gamma^{\mu}\epsilon_{\mu}^{*})u_{p_{i}}
+\end{equation}
+where `$p_{i}$' is the momentum of the `$i$-th incoming particle. Moreover, we have used that in the soft limit `$u_{p_i+k}=u_{p_i}$', for `$u_{p_i}\propto\sqrt{p_i}$', following the textbook solution to the free Dirac equation \cite{Schwartz:2014sze}. 
+%{\color{green}{
+We use the symbol `$\sim$' to only write down the correction to the amplitude, while leaving the original part perfectly general%
+%}}
+. Now, writing the square of the denominator explicitly,
+\begin{align}
+    (p_{i}-k)^{2}-m_{i}^{2}&=p_{i}^{2}-2p_{i}\cdot k+k^{2}-m_{i}^{2}=\\
+    &=-2p_{i}\cdot k
+\end{align} 
+and evaluating the only non-trivial part of numerator,
+\begin{align}
+    \slashed p_{i}\gamma^{\mu}u_{p_{i}}=(2p_{i}^{\mu}-\gamma^{\mu}\slashed p_{i})u_{k_{i}}=(2p_{i}^{\mu}-\gamma^{\mu}m_{i})u_{p_{i}}
+\end{align} 
+whereas the `$-\slashed{k}$' term will be taken to zero, in accordance to the limit; and the `$+m_i$' term of equation \ref{eq:Form_soft_corr_QED} will cancel out with the second term of this equation.
+Thus, we substitute and take the limit of soft photons\footnote{Effectively taking `$k\rightarrow 0^+$' in the numerator.}, reaching the expression,
+\begin{equation}\label{eq:Form_soft_corr_g}
+i\mathcal{M}(p_{i},k)=iQ_{i}\frac{p_{i}\cdot\epsilon}{p_{i}\cdot k}\mathcal{M}(p_{i})
+\end{equation}
+where we have omitted the conjugation of the polarization vector. From this point onwards we  neglect the complex conjugate sign `$^*$' -- not only for ease of notation, but also because we could have considered the absorption of a soft photon to derive this very same results.
+
+Analogously, for the `$j$'-th outgoing fermionic leg of momentum `$p'_{j}$', figure \ref{fig:Form_out}, we only need to add an extra minus sign. Even though the sign change of the momentum, `$p_{j}\rightarrow -p'_{j}$', cancels out between the denominator and numerator; the sign of the particles charge must be changed as well `$Q_{j}\rightarrow -Q_{j}$'. By crossing symmetry, this is no different from considering the `$j$'-th incoming anti-fermion, rather than outgoing fermion. The correction to the amplitude would then be,
+\begin{equation}\label{eq:Form_soft_corr_antig}
+i\mathcal{M}(p'_{j},k)=-iQ_{j}\frac{p'_{j}\cdot\epsilon}{p'_{j}\cdot k}\mathcal{M}(p'_{j})
+\end{equation}
+
+
+Therefore, we may generalize both of these amplitudes \ref{eq:Form_soft_corr_g}, \ref{eq:Form_soft_corr_antig}, attaching one such photon to each leg,
+\begin{equation}\label{eq:Form_QCon}
+i\mathcal{M}(p,p',k)=ie\mathcal{M}(p,p')\left[\sum\limits^{m}_{i\in ingoing}Q_{i}\frac{p_{i}\cdot\epsilon}{p_{i}\cdot k}~-\sum\limits^{n}_{ j\in outgoing}Q_{j}\frac{p'_{j}\cdot\epsilon}{p'_{j}\cdot k}\right]
+\end{equation}
+where `$p$' (`$p'$') represents the set of all the `$m$` (`$n$') fermions' ingoing (outgoing) momenta, i.e. `$p=\left\lbrace p_1,p_2,\dots,p_m\right\rbrace$' (`$p'=\left\lbrace p'_1,p'_2,\dots,p'_n\right\rbrace$'). The factor that appears between brackets in this equation modifying the cross-section is commonly known as the \textit{Leading Order soft-factor}. This is a deep and rich feature of theories with massless particles, as Weinberg showed by generalising this result to soft gravitons \cite{weinberg_photons_1964}. Moreover, this correction, from which the \textit{Soft Theorem} can be more precisely stated, is related to an asymptotic symmetry of the theory (`large' gauge symmetry group) through a Ward identity; and to a measurable memory effect (electromagnetic memory effect) through a Fourier transform. This correspondence has been named the IR triangle by Strominger and collaborators \cite{strominger2018lectures} and assures us of the physical consequences of the emission of soft photons; moreover, this approach offers the interpretation of the soft photons as the Goldstone bosons of QED, generated after breaking the symmetry that the infinitely\footnote{Thus allowing for the arbitrary high number of soft photon emissions that one may consider.} degenerate vacua of the theory holds. 
+% These concepts are a motive of current research, and will be briefly presented in \S\ref{sec:form_Str}. %\textbf{[As written, I plan to introduce this text in \S\ref{ch:form}, with suitable modifications, and maybe reference it here. I leave it unchanged for the time being, and it will be changed if you approve of the structure, or after we discuss it further.}}}
+%{\color{red}{[Until I write the section on Strominger's, I won't know how much to keep of this paragraph, or how to rewrite it more suitably.]}}
+
+To further proceed with the proof of charge conservation, we need to realize that the polarization vectors\footnote{We now make the two possible polarizations (Right/Left handed) explicit with the subindex `$\pm$'.} `$\epsilon_\pm ^\mu$' are not Lorentz vectors. This is hardly a surprise, for we are technically \textit{redefining} our base `$\epsilon^{\mu}(k)\rightarrow\epsilon^\mu _\pm(\Lambda k)$' with every boost so the probability of the states remains invariant. For this reason, let us consider rotations of the polarization vectors which leave the momentum `$k$' unchanged\footnote{This is called the little group of the state that `$k$' defines. Therefore, it is a subgroup within the full Lorentz group.}. Moreover, the discussion may be simplified by first assigning some non-vanishing `$\mu$' mass to the soft photon, and then taking the massless limit (`$\mu/k\rightarrow0$'). The reason behind this is the manifestation of the  third degree of freedom present massive spin-$1$ particles.
+
+Therefore, in the massive case we will not only have the two transverse polarizations `$\epsilon_\pm$', but there will be a longitudinal one as well, `$\epsilon^{\mu}_{L}$'. To be explicit, le us choose a base such that the massive photon's 3-momenta points in the `$z$' direction: `$k^{\mu}=(E,0,0,k_z)$', `$E^2-k_z^2=\mu^2$'. Given that `$\epsilon^*_\mu\epsilon^\mu \equiv-1$' and `$k_{\mu}\epsilon^\mu\equiv0$', three possible polarization vectors would be: `$\epsilon_- ^\mu=(0,1,0,0)$', `$\epsilon_+ ^\mu=(0,0,1,0)$' and `$\epsilon_L ^\mu=(k_z,0,0,E)/\mu\sim E(1,0,0,1)/\mu$' for `$k_z/\mu\rightarrow0$'. Therefore, it is clear that any transformation that leaves `$k^\mu$' invariant can still mix up the three polarization vectors, for example,
+\begin{equation}
+\Lambda^{\mu}_{~\nu}=\left(
+\begin{matrix}
+\tfrac{3}{2} & 1 & 0 & -\tfrac{1}{2} \\
+1 & 1 & 0 & -1 \\
+0 & 0 & 1 & 0 \\
+\tfrac{1}{2} & 1 & 0 & \tfrac{1}{2} \\
+\end{matrix}
+\right)
+\end{equation}
+which leaves `$k^{\mu}$' invariant (`$\Lambda^{\mu}_{~\nu}k^\nu=k^\mu$') so it properly belongs to its little group. However, its action on the polarization vectors is `$\Lambda^{\mu}_{~\nu}\epsilon^\nu _-=(1,1,0,1)=\epsilon^\mu _- +\epsilon_L ^\mu~ \mu/E$', and `$\Lambda^{\mu}_{~\nu}\epsilon^\nu _+=(0,0,1,0)=\epsilon^\mu _+$'.
+
+Now we take the massless limit proper (`$\mu/E\rightarrow 0$'), which is finite and non-vanishing due to the normalization condition of the polarization vectors. In other words, `$\lim\limits_{\mu/E\rightarrow 0}\epsilon_L ^\mu =k^\mu /E$'. Therefore, the previous transformation, that belongs to the little group, implies now `$\Lambda^{\mu}_{~\nu}\epsilon^\nu _-=(1,1,0,1)=\epsilon^\mu _- +k^\mu /E$', and `$\Lambda^{\mu}_{~\nu}\epsilon^\nu _+=(0,0,1,0)=\epsilon^\mu _+$'. Thus, we have shown\footnote{A more formal derivation may be found in \cite{weinberg_photons_1964}.} that we may construct some Lorentz transformation such \textit{that} the polarization vectors transforms as:
+\begin{equation}\label{eq:Form_Wein_transf}
+\epsilon\rightarrow\epsilon+\lambda(k) k
+\end{equation}
+where `$\lambda(k)$' is a proportionality function%
+%constant\footnote{Though in general is a function of the four momenta, and components thereof.}
+. In our explicit example this was the inverse of the energy `$E$' for one of the transverse polarizations, while it was zero for the other one.
+
+Now, all we need to recall is that the `$S$'-matrix is Lorentz invariant by hypothesis. Therefore, the amplitude must be so as well. Thus, the amplitude of equation \ref{eq:Form_QCon} has to be Lorentz invariant under a Lorentz transformation of the form of that in equation \ref{eq:Form_Wein_transf}:
+\begin{equation}
+\mathcal{M}(p,p',k)=\mathcal{M}(p,p',k)+\lambda(k) e\mathcal{M}(p,p')\left[\sum\limits^{m}_{i\in ingoing}Q_{i}~-\sum\limits^{n}_{ j\in outgoing}Q_{j}\right]
+\end{equation}
+
+For this equality to hold it is apparent that the second term in the right hand side must be zero.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Therefore, the only non-trivial (i.e. `$\mathcal{M}(p,p')\neq0$') way for the `$S$'-matrix to be Lorentz invariant is for the factor in brackets to exactly vanish,
+\begin{equation}
+\sum\limits^{m}_{i\in ingoing}Q_{i}~~~=\sum\limits^{n}_{ j\in outgoing}Q_{j}~~~~~~\Box
+\end{equation}
+Thus proving electric charge conservation for a QED process of `$m$' incoming and `$n$' outgoing charged particles and/or antiparticles. 
+
+Before moving on, it is profitable to take a step back and reflect on the assumptions of the proof. Even though the QED $\mathcal{L}$agrangian was not needed, its Feynman rules were assumed in order to derive equation \ref{eq:Form_soft_corr_QED}. However, this was taken in the soft limit, so only \ref{eq:Form_soft_corr_g} is relevant to this proof. This implies that any theory with a soft vertex of the form of equation \ref{eq:Form_soft_corr_g} conserves an associated charge \textit{non-perturbatively}. Clearly, this has to be more general than the usual QED $\mathcal{L}$agrangian. For example, it allows the existence of higher order vertex interactions, as long as they either vanish or have the functional form of \ref{eq:Form_soft_corr_g} in the soft limit. Moreover, by using `$S$'-matrix theory, it is argued in \cite{weinberg_photons_1964} that all interactions mediated by a massless spin-1 particle must have a soft vertex of this shape to allow the `$S$'-matrix to be Lorentz invariance. We do not provide the full discussion on the basis that meant to provide a pedagogical, and short, exposition of (leading order) soft theorems, not of `$S$'-matrix theory.
+
+ Now, to go back to what we were discussing earlier, this derivation the soft factor is
+ \begin{align}\label{eqn:MagDia_SEA_Smepsilon}
+\mathcal{S}_m^{(0)} &=
+      \sum\limits^{m}_{i\in ingoing}Q_{i}\frac{p_{i}\cdot\epsilon}{p_{i}\cdot k}~-\sum\limits^{n}_{ j\in outgoing}Q_{j}\frac{p'_{j}\cdot\epsilon}{p'_{j}\cdot k} 
+\end{align}
+as can be seen by simply comparing equations \ref{eq:Form_QCon} and \ref{eqn:MagDia_SEA_SoftFactorization};the polarization index being left implicit.
+
+ However, to understand how this relates to equations \ref{eqn:MagDia_SEA_Sm0} and \ref{eqn:MagDia_SEA_JKtau},  we need to do two things: first, we need two massage this expression in order for  its role to become more readily identifiable; and, second and last, but not least we needed to introduce the magnetic matter that we have been neglecting in this derivation so far.
+ Proceeding thusly,  from equation \ref{eqn:MagDia_SEA_Smepsilon} it follows that
+ \begin{align}
+     \left(\mathcal{S}_m^{(0)}\right)_a&=
+      \sum\limits^{m}_{i\in ingoing}Q_{i}\frac{p_{i}\cdot\epsilon_a}{p_{i}\cdot k}~-\sum\limits^{n}_{ j\in outgoing}Q_{j}\frac{p'_{j}\cdot\epsilon_a}{p'_{j}\cdot k} =:\\
+      :&=\sum\limits^{m+n}_{i}Q_{i}\frac{p_{i}\cdot\epsilon_a}{p_{i}\cdot k}=:\\
+      :&=\partial_a\sum\limits^{m+n}_{i}Q_{i}\ln\left(-p\cdot \hat k\right)\label{eqn:MagDia_SEA_Sm_elec}
+ \end{align}
+ where we have made the polarization index `$a$' explicit again; defined a signed trace to go from the first line to the second one\footnote{Or, equivalently, redefined all outgoing charges by giving them and extra minus sign.}; and defined `$\hat{k}:=\omega_k k\text{,} ~~~\text{s.t.} ~~~\partial_a k=\epsilon_a$'.
+
+
+ Now, following \cite{strominger_magnetic_2016}, we can easily introduce magnetic matter --  we do so by simply adding to \ref{eqn:MagDia_SEA_Sm_elec} an equal, but dualized, magnetic contribution,
+  \begin{align}
+     \left(\mathcal{S}_m^{(0)}\right)_a&=\sum\limits^{m+n}_{i}Q_{i}\frac{p_{i}\cdot\epsilon_a}{p_{i}\cdot k}
+     +
+     \frac{4\pi}{e^2}\sum\limits^{m+n}_{i}P_{i}\frac{p_{i}\cdot\left(*_{ab}\epsilon^b\right)}{p_{i}\cdot k}=:\\
+      :&=\partial_a\sum\limits^{m+n}_{i}Q_{i}\ln\left(-p\cdot \hat k\right)
+      +
+      \frac{4\pi}{e^2}\epsilon^{ab}\partial_a\sum\limits^{m+n}_{i}P_{i}\ln\left(-p\cdot \hat k\right)
+      \label{eqn:MagDia_SEA_Sm_elecmagn}
+\end{align}
+where the `$\frac{4\pi}{e^2}$' factor comes from the relationship between the polarization vector and its magnetic dual, `$\epsilon^{a}\xleftrightarrow[\text{duality}]{ \text{Electro-magnetic}}\frac{4\pi}{e^2}\epsilon^{ab}\epsilon_{b}$'; and `$\epsilon^{ab}$' is the Levi-Civita symbol, not to be confused with the polarization vector `$\epsilon^{a}$'. 
+
+Further following \cite{strominger_magnetic_2016}, we account for the effect of a non-zero `$\vartheta$'-term by simply pointing out its usual effect \cite{witten_dyons_1979}, to shift the electric charge:
+\begin{align}
+    Q_i\rightarrow Q_i+\frac{\vartheta}{2\pi m_0}P_i
+\end{align}
+where `$Q_i\text{,}~\tfrac{P_i}{m_0}\in\mathbb{Z}$', both on the LHS and on the RHS of this equation; and where `$m_0$' is a theory-dependent 
+ dimensionless parameter in terms of which the magnetic charges `$P_i$' are quantized.
+
+\end{document}

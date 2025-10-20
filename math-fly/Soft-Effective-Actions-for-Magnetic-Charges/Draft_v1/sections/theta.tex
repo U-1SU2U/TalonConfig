@@ -1,0 +1,610 @@
+\documentclass[../MPV_v1.tex]{subfiles}
+\graphicspath{{\subfix{../images/}}}
+\begin{document}
+We will now study what happens to the SEA when a theta term is added to the bulk Maxwell action.
+Given that adding this term in the bulk is known to enhance bulk S-duality invariance to `$SL(2,\mathbb{Z})$' invariance, what happens the duality invariance of the boundary dual theory?
+
+To give away the punchline:
+
+% https://q.uiver.app/#q=WzAsNSxbMCwwLCJcXHRleHR7VC1kdWFsaXR5fSJdLFszLDAsIlxcdGV4dHtTLWR1YWxpdHl9Il0sWzQsMV0sWzAsMywiU0woMixcXG1hdGhiYntafSkiXSxbMywzLCJTTCgyLFxcbWF0aGJie1p9KSJdLFswLDEsIlxcdGV4dHtJUi1kdWFsaXR5fSIsMCx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6ImFycm93aGVhZCJ9fX1dLFswLDMsIlxcdmFydGhldGFcXHRleHR7LXRlcm19IiwyXSxbMyw0LCJcXHRleHR7VH1cXGxlZnRyaWdodGFycm93XFx0ZXh0e1N9IiwyLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiYXJyb3doZWFkIn19fV0sWzEsNCwiXFx2YXJ0aGV0YVxcdGV4dHstdGVybX0iXV0=
+\[\begin{tikzcd}
+	{\text{T-duality}} &&& {\text{S-duality}} \\
+	&&&& {} \\
+	\\
+	{SL(2,\mathbb{Z})} &&& {SL(2,\mathbb{Z})}
+	\arrow["{\text{IR-duality}}", tail reversed, from=1-1, to=1-4]
+	\arrow["{\vartheta\text{-term}}"', from=1-1, to=4-1]
+	\arrow["{\vartheta\text{-term}}", from=1-4, to=4-4]
+	\arrow["{\text{T}\leftrightarrow\text{S}}"', tail reversed, from=4-1, to=4-4]
+\end{tikzcd}\]
+
+Let's now show this.
+
+
+\subsubsection{What term?}\label{subs:MagDia_Theta_whatterm}
+
+First of all, we need some discussion on \textit{exactly} we are adding to the bulk action.
+When someone talks about a
+`$\vartheta$'-term in `$d+2=4$' dimensions, they usually mean something of the form:
+\begin{equation}
+    ~\vartheta F\wedge F
+\end{equation}
+However, what about its support?
+If one does not care about boundary effects, this question
+isn't all that relevant as the term's support can be implicitly
+understood
+--
+usually its defined all across the bulk, who cares about
+boundaries, anyway...
+Well, \textit{we} do!
+
+Allow us to illustrate where the subtlety lies by giving the term support across the whole bulk, interior and boundary, $\bar{M}$:
+\begin{align}
+    \int\limits_M F\wedge F&=\int\limits_M \text{d}A\wedge F=\\
+    &=\int\limits_{\partial M}
+    A\wedge F
+    =\\
+    % &=\int\limits_{\Sigma^+-\Sigma^-+i^0}
+    % A\wedge F
+    % =\\
+    &=\int\limits_{\partial M}
+    \left(\hat{A}+\text{d}\theta\right)\wedge F
+    =\\
+    &=\int\limits_{\partial M}
+    \hat{A}\wedge F
+    +
+    \int\limits_{\partial M}
+    \text{d}\theta\wedge F
+\end{align}
+where we have, yet again, used the decomposition `$A:=\hat{A}+\text{d}\theta$'.
+Furthermore we used the relationship
+`$F=\text{d}A$'
+\textit{globally}, which means that we are implicitly working in the double potential formulation presented above in
+\ref{subs:MagDia_EdgesToSEA,subs:MagDia_LinesToSEA}.
+
+
+As we can see, this readily implies that:
+\begin{align}
+    \int\limits_{\partial M}
+    \text{d}\theta\wedge F
+    &=
+    % \int\limits_{\partial M}
+    % \text{d}\theta\wedge F
+    % =\\
+    % &=
+    \int\limits_{\partial M}
+    \text{d}\left\{\theta\wedge F\right\}
+    =\\
+    &=0
+\end{align}
+where we have used that `$\text{d}F=0$', true in the IR sector of the double potential formulation.
+Therefore, the $\vartheta$-term does not modify the SEA.
+
+Instead, we could add a Chern-Simons term that has support in the bulk's causal boundary only; i.e., `$\Sigma^+\coprod\Sigma^-$' s.t. the future and past boundaries have opposite orientations. Explicitly, we will add the following term: 
+\begin{align}
+    \int\limits_{\Sigma^+-\Sigma^-}
+    A\wedge F
+    &=
+    \int\limits_{\Sigma^+-\Sigma^-}
+    \left(\hat{A}+\text{d}\theta\right)\wedge \hat{F}=\\
+    &=
+    \int\limits_{\Sigma^+-\Sigma^-}
+    \hat{A}\wedge \hat{F}
+    +
+    \int\limits_{\Sigma^+-\Sigma^-}
+    \text{d}\theta
+    \wedge \hat{F}
+\end{align}
+
+\subsubsection{Chern and Simons go to the SEA.}\label{subs:MagDia_Theta_ChernAndSimonsGoToTheSEA}
+Now that we have established exactly what generalization it is we are after,
+we will proceed à la
+\ref{subs:MagDia_EdgesToSEA}.
+To be more precise, we will derive which term is added to the SEA when we add our
+`$\vartheta$'-term -- both through a double potential, \ref{par:MagDia_Theta_DP},  and a topological, \ref{par:MagDia_Theta_Tp}, formulation of this problem.\footnote{Notice that the lift
+`$\text{d}\theta\rightarrow\text{d}\theta+*_\mathbb{S}\text{d}\phi$'
+doesn't work now that we have a cross term
+that is to say, the theta term mixes the bulk electric 
+and magnetic curvatures
+`$F=\text{d}A$'.}
+
+
+\paragraph{Double Potential}\label{par:MagDia_Theta_DP}
+\hspace{0pt}
+\vspace{5pt}
+
+Using the magnetic LGT charges' definition:
+\begin{align}
+    \int\limits_{\Sigma^+-\Sigma^-}
+    \text{d}\theta
+    \wedge \hat{F}
+    &=
+    \int\limits_{\Sigma^+-\Sigma^-}
+    \left[
+    \text{d}\left\{\theta
+    \wedge \hat{F}\right\}
+    -
+    \theta\wedge\text{d}\hat{F}
+    \right]
+    =
+    \\
+    &=
+    \int\limits_{\Sigma^+-\Sigma^-}
+    \text{d}\left\{\theta
+    \wedge \hat{F}\right\}
+    =
+    \\
+    &=
+    \int\limits_{\partial\left(\Sigma^+-\Sigma^-\right)}
+     \theta
+    \wedge \hat{F} 
+\end{align}
+Were we simply have integrated by parts; and use that in the double potential formulation of this scattering process, `$\text{d}\hat{F}=0$' holds in the IR region, even in the presence of magnetic matter, hence the equality from the first line to the second line should be understood as an equality that, \textit{a priori}, holds in the region only. 
+
+ The remainder of this derivation then is  immediate -- Let us remind ourselves that
+ \begin{align}
+     \Sigma^\pm:=i^\pm\coprod\mathcal{I}^\pm
+     \\
+     \therefore \partial\Sigma^\pm =\mathcal{I}^\pm_\mp
+ \end{align}
+ where the fact that `$\partial i^\pm\cong\mathcal{I}^\pm_\pm$', but with opposite orientation follows from the fact that `$\partial\partial\Sigma^\pm\cong\{\}$',  or, equivalently, `$\partial\partial M\cong\{\}$' -- needless to say, both by the finishing of what a boundary is. It is also worth noting, that `$\mathcal{I}$'  and `' have opposite orientations because the passed and the future boundary have oppositely oriented normals, in order for the normal of a bulk Cauchy slice\footnote{To be more precise, we do not need for the notion of a bulk Cauchy slice to be well defined,  we only need that there exists some non-empty neighbourhood around the boundary such that this notion \textit{is} well defined; i.e., we need only for an open neighbourhood of the boundary to be globally hyperbolic.} to evolve smoothly from the past to the future.
+
+ Therefore, we just need to make immediate use of this result,
+\begin{align}
+    \int\limits_{\Sigma^+-\Sigma^-}
+    \text{d}\theta
+    \wedge \hat{F}
+    &=
+    \int\limits_{\partial\left(\Sigma^+-\Sigma^-\right)}
+     \theta
+    \wedge \hat{F} 
+    =
+    \\
+    &=
+    \int\limits_{\mathcal{I}^+_-+\mathcal{I}^-_+}
+     \theta
+    \wedge \hat{F} 
+    =
+    \\
+    &=:-4\pi
+    \left(P^+_\theta-P^-_\theta\right)
+    =
+    \\
+    &=
+    -4\pi
+    \left(-\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}\text{d}\theta\wedge*_\mathbb{S}\mathcal{K}\right)
+\end{align}
+where we used \ref{eqn:MagDia_Charges_d2_result}. Notice, however, that, contrary to
+\ref{eqn:MagDia_Charges_d2_result},
+the Goldstone mode appearing in this expression is the electric one,
+$\theta$
+rather than the magnetic one,
+$\phi$.
+
+Reintroducing the normalization in the action:
+\begin{align}
+    \frac{\vartheta}{8\pi^2m_0}\int\limits_{\Sigma^+-\Sigma^-}
+    \text{d}\theta
+    \wedge \hat{F}
+    =
+    \frac{\vartheta}{2\pi m_0}
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}\text{d}\theta\wedge*_\mathbb{S}\mathcal{K}
+\end{align}
+
+Adding this contribution to the SEA, with magnetic matter, we get:
+\begin{align}
+    S^{\text{EM}+\vartheta}_{\text{Eff}}=-\frac{1}{2c_{1,1}}
+    \oint\limits_{\mathbb{S}^2}\text{d}\theta\wedge*_\mathbb{S}
+    \left[
+    \mathcal{N}-\mathcal{J}-\tilde{\mathcal{J}}-\frac{\vartheta}{2\pi m_0}\mathcal{K}
+    \right]
+\end{align}
+Remembering `$\mathcal{J}$' 's and `$\mathcal{K}$' 's definitions, we could have guessed this equation by using that all the `$\vartheta$-term does to Maxwell's theory is shift the spectrum of electric charges
+`$Q_i=n_i\rightarrow Q_i=n_i+\frac{\vartheta}{2\pi m_0}m_i$ s.t. $(n_i,~m_i)\in\mathbb{Z}^2$' -- an, ultimately, equivalent comment was made in
+\cite{strominger_magnetic_2016}.
+
+The structure of this action is more readily revealed if 
+everything is expressed in terms of `$\left(\mathcal{J},\mathcal{K}\right)$
+or `$\left(\mathcal{J},\Tilde{\mathcal{J}}\right)$' only:
+\begin{align}
+    S^{\text{EM}+\vartheta}_{\text{Eff}}
+    &=:
+    -\frac{1}{2c_{1,1}}
+    \oint\limits_{\mathbb{S}^2}\text{d}\theta\wedge*_\mathbb{S}
+    \left[
+    \mathcal{N}-\mathcal{J}-\tilde{\mathcal{J}}-\frac{\vartheta}{2\pi m_0}
+    \left(
+    -\frac{e^2}{4\pi}*_\mathbb{S}\tilde{\mathcal{J}}
+    \right)
+    \right]
+    =\\
+    &=
+    -\frac{1}{2c_{1,1}}
+    \oint\limits_{\mathbb{S}^2}\text{d}\theta\wedge*_\mathbb{S}
+    \left[
+    \mathcal{N}-\mathcal{J}-\left(\frac{4\pi}{e^2}*_\mathbb{S}\mathcal{K}\right)-\frac{\vartheta}{2\pi m_0}\mathcal{K}
+    \right]
+\end{align}
+where $*_\mathbb{S}\tilde{\mathcal{J}}:=-\frac{4\pi}{e^2}\mathcal{K}$, just as before. 
+In other words, we have both topological and non-topological terms. 
+
+A third useful way of writing down the SEA, with a $\vartheta$-term is the following:
+\begin{align}
+    S^{\text{EM}+\vartheta}_{\text{Eff}}
+    &=
+    -\frac{1}{2c_{1,1}}
+    \oint\limits_{\mathbb{S}^2}\text{d}\theta\wedge*_\mathbb{S}
+    \left[
+    \mathcal{N}-\mathcal{J}-\left(\frac{4\pi}{e^2}*_\mathbb{S}+\frac{\vartheta}{2\pi m_0}\right)\mathcal{K}
+    \right]
+    =
+    \\
+    &=:
+    -\frac{1}{2c_{1,1}}
+    \oint\limits_{\mathbb{S}^2}\text{d}\theta\wedge*_\mathbb{S}
+    \left[
+    \mathcal{N}-\mathcal{J}-\hat{\tau}\mathcal{K}
+    \right]\label{eq:theta_SEA}
+\end{align}
+where `$\hat{\tau}:=\left(\frac{4\pi}{e^2}*_\mathbb{S}+\frac{\vartheta}{2\pi m_0}\right)$', s.t. `$\hat{\tau}:\Omega^1\left(\mathbb{S}^2\right)\rightarrow\Omega^1\left(\mathbb{S}^2\right)$'.
+Or, in index notation:
+\begin{align}
+    S^{\text{EM}+\vartheta}_{\text{Eff}}
+    &=
+    -\frac{1}{2c_{1,1}}
+    \oint\limits_{\mathbb{S}^2}
+    \text{d}^2z~~\partial_a
+    \theta
+    \left[
+    \mathcal{N}^a-\mathcal{J}^a-\tau^{ab}\mathcal{K}_b
+    \right]
+\end{align}
+where `$\tau^{ab}=-\frac{4\pi}{e^2}i\epsilon^{ab}+\frac{\vartheta}{2\pi_0}\delta^{ab}$'.
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\paragraph{Topological}\label{par:MagDia_Theta_Tp}
+\hspace{0pt}
+\vspace{5pt}
+We check now our previous result through a topological set up
+--
+that is to say, as before, we excise the dyons worldlines from our spacetime,
+thus treating them as topological defects, with suitable boundary conditions.
+In what follows we denote by
+`$\vec{\Gamma}$'
+the disjoint union of all the boundaries
+`$\Gamma_i$', `$\vec{\Gamma}=\coprod_i\Gamma_i$',
+that the topological defects, the dyons, leave on their wake.
+
+\begin{align}
+    \int\limits_{M\backslash\Vec{C}} F\wedge F
+    &=
+    \int\limits_{M\backslash\Vec{C}}\text{d}A\wedge F=\\
+    &=
+    \int\limits_{\partial M+\interior{\vec{\Gamma}}}A\wedge F=\\
+    &=
+    \int\limits_{\partial M+\interior{\vec{\Gamma}}}
+    \hat{A}\wedge \hat{F}
+    +
+    \int\limits_{\partial M+\interior{\vec{\Gamma}}}
+    \text{d}\theta\wedge \hat{F}
+    =\\
+    &=
+    \int\limits_{\partial M }
+    \hat{A}\wedge \hat{F}
+    +
+    \int\limits_{ \interior{\vec{\Gamma}}}
+    \hat{A}\wedge \hat{F}
+    +
+    \int\limits_{\partial M }
+    \text{d}\theta\wedge \hat{F}
+    +
+    \int\limits_{ \interior{\vec{\Gamma}}}
+    \text{d}\theta\wedge \hat{F}
+\end{align}
+where `$\interior{\vec{\Gamma}}$' is the interior\footnote{Notice that if we were to integrate over `$\vec{\Gamma}$' instead of `$\interior{\vec{\Gamma}}$'
+we would need to integrate terms 1 
+and 3 
+over `$\partial M\backslash\partial_b\vec{C}$'
+instead 
+of `$\partial M$'.
+The contributions from these boundaries cancel pairwise.
+Everything else is as in the previous calculation.
+} of `$\vec{\Gamma}$'; i.e., `$\interior{\vec{\Gamma}}:=\vec{\Gamma}\backslash\partial\vec{\Gamma}$'
+
+Now lets treat this term by term:
+\begin{enumerate}
+    \item `$
+    \int\limits_{\partial M }
+    \hat{A}\wedge \hat{F}$', we neglect this term, see \ref{app:vanishing_term_theta}.
+    \item `$    \int\limits_{ \interior{\vec{\Gamma}}}
+    \hat{A}\wedge \hat{F}$', for our action to be small-gauge invariant, we need to impose `$\left.\hat{F}\right|_{\interior{\vec{\Gamma}}}=0$'
+    \item `$    \int\limits_{\partial M }
+    \text{d}\theta\wedge \hat{F}$', as shown in the double potential derivation:
+    \begin{align}
+           \int\limits_{\Sigma^+-\Sigma^-}
+    \text{d}\theta\wedge \hat{F}=4\pi\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}\text{d}\theta\wedge*_\mathbb{S}\mathcal{K}
+    \end{align}
+    \item `$    \int\limits_{ \interior{\vec{\Gamma}}}
+    \text{d}\theta\wedge \hat{F}$', this term vanishes by demanding consistency with term number-2; i.e., to ensure small-gauge invariance.
+\end{enumerate}
+thus, we arrive once more at \ref{eq:theta_SEA}.
+
+\subsubsection{The SEA is `$SL(2,\mathbb{Z})$' invariant.}\label{subs:MagDia_Theta_SL2zInvariance}
+We define the following `$SL(2,\mathbb{Z})$' transformation:
+\begin{align}\label{eq:theta_sl_tau}
+    \tau:=\tau_1+i\tau_2\rightarrow\frac{a\tau+b}{c\tau+d}
+\end{align}
+where `$a,b,c,d\in\mathbb{Z}$' and `$ad-bc=1$'.
+To show that the SEA is invariant under this transformation, we first need to know how the field strength transforms under `$SL(2,\mathbb{Z})$':
+\begin{align}\label{eq:theta_sl_F}
+    F+i*_MF\rightarrow\left(c\tau+d\right)\left(F+i*_MF\right)
+\end{align}
+and the last piece of information we need is:
+\begin{align}\label{eq:theta_sl_nw}
+    n_i\rightarrow a n_i-b w_i\\
+    w_i\rightarrow -c n_i+d w_i
+\end{align}
+
+From \ref{eq:theta_sl_nw} we can immediately see how the currents transform:
+\begin{align}
+    \mathcal{J}&\rightarrow a \mathcal{J}-b \mathcal{K}\\
+    \mathcal{K}&\rightarrow -c \mathcal{J}+d \mathcal{K}
+\end{align}
+
+Another element appearing in the SEA whose transformation rules we have to figure out is
+\begin{align}
+    \hat{\tau}:&=\tau_1+\tau_2*_\mathbb{S}.
+\end{align}
+This is most easily done in coordinates:
+\begin{align}
+\left(\hat{\tau}\right)_{ab}&
+=\tau_1\delta_{ab}+\tau_2\left(*_\mathbb{S}\right)_{ab}=\\
+    & =\tau_1\delta_{ab}+\tau_2\epsilon_{ab}
+\end{align}
+
+Switching to complex, instead of cartesian, coordinates, we find the following useful relationship,
+\begin{align}
+    \left(\hat{\tau}\right)_{z\bar{z}}
+    &=\tau_1+i\tau_2=:
+    \\
+    &=:\tau\\
+    &\therefore\left(\hat{\tau}\right)_{\bar{z}z}=\tau^*
+\end{align}
+
+Now it is a straightforward affair
+\begin{align}
+    \left(\hat{\tau}\right)_{z\bar{z}}&=\tau
+    \rightarrow
+    \frac{a\tau+b}{c\tau+d}
+    =
+    \left(c {\tau}^*+d\right)\frac{ a {\tau}+b }{\left|c\tau+d\right|^2}\\
+    &\therefore 
+    \left(\hat{\tau}\right)_{ \bar{z}z}=\tau^*
+    \rightarrow\frac{a\tau^*+b}{c\tau^*+d}
+    =
+    \left(c {\tau}+d\right)\frac{ a {\tau^*}+b }{\left|c\tau+d\right|^2}
+\end{align}
+
+Going back to differential form notation
+\begin{align}
+    \hat{\tau}
+    \rightarrow
+    \left(c\hat{\tau}^*+d\right)\frac{ a\hat{\tau}+b }{\left|c\tau+d\right|^2}
+\end{align}
+
+
+Now, let's derive how the Goldstone and the soft modes transform:
+\begin{align}
+    F+i*_MF\rightarrow\left(c\tau+d\right)\left(F+i*_MF\right)\\
+    \therefore F_{uz}+i*_M\left(F\right)_{uz}\rightarrow\left(c\tau+d\right)\left(F_{uz}+i*_M\left(F\right)_{uz}\right)
+\end{align}
+using that $\left(*_MF\right)_{uz}=-iF_{uz}$
+\begin{align}
+    F_{uz}\rightarrow\left(c\tau+d\right)F_{uz}
+\end{align}
+
+Now we can continue with our choice of null-axial-gauge
+`$n\cdot A=A_u=0$'
+to find
+\begin{align}
+    \partial_uA_z\rightarrow\left(c\tau+d\right)\partial_uA_z
+\end{align}
+In fact, this expression holds asymptotically in all gauges, since
+`$A_a=\mathcal{O}\left(r^{-2}\right)$' and `$A_u=\mathcal{O}(r^{-3})$'.
+
+To derive how the soft and Goldstone modes transforms all we do is integrate this expression alongside `$\mathcal{I}^\pm$':
+\begin{align}
+    \int\limits^{+\infty}_u\text{d}u'\partial_{u'}A_z\rightarrow
+    \left(c\tau+d\right)\int\limits^{+\infty}_u\text{d}u'\partial_{u'}A_z\\
+    \therefore A_z|_{\mathcal{I}^\pm_\pm}-A_z\left(u\right)\rightarrow
+    \left(c\tau+d\right)\left(A_z|_{\mathcal{I}^\pm_\pm}-A_z\left(u\right)\right)
+\end{align}
+$A_z|_{\mathcal{I}^\pm_\pm}$
+can be cancelled on both sides by adding the contribution from integrating over
+`$i^\pm$', i.e.,
+`$A_z|_{\mathcal{I}^\pm_\pm}+A_z|_{i^\pm}=0$'.
+Therefore,
+\begin{align}
+    A_z\rightarrow
+    \left(c\tau+d\right)A_z
+\end{align}
+
+Using yet again the decomposition
+`$A=:\hat A +\text{d}\theta$'
+we find how the Goldstone mode transforms under
+`$SL(2,\mathbb{Z})$'
+\begin{align}
+    \partial_{ {z}}\theta&\rightarrow
+    \left(c\tau+d\right)\partial_{ { z}}\theta\\
+    &\therefore\partial_{\bar{ z}}\theta\rightarrow
+    \left(c\tau^*+d\right)\partial_{\bar{ z}}\theta
+\end{align}
+These expressions can be neatly repackaged in the following way:
+\begin{align}
+    \text{d}\theta\rightarrow
+    \left(c\hat\tau^*+d\right)\text{d}\theta
+\end{align}
+where $\hat{\tau}^*:=\tau_1-\tau_2*_\mathbb{S}$.
+
+Now, to find how the soft photon operator transforms, it is convenient to split the field strength into a coulombic and a radiative part,
+`$F=F^R+F^C$', 
+and use that
+`$r^2F_{ur}^{R+}|_{\mathcal{I}^+_-}-r^2F_{ur}^{R-}|_{\mathcal{I}^-_+}=\frac{e^2}{4c_{1,1}}\partial_a\mathcal{N}^a$'. 
+Using this, we get that:
+\begin{align}
+    e^2\mathcal{N}_{ z}&\rightarrow
+    \left(c\tau+d\right)e^2\mathcal{N}_ { z} \\
+    &\therefore e^2\mathcal{N}_{\bar{ z}} \rightarrow
+    \left(c\tau^*+d\right)e^2\mathcal{N}_{\bar{ z}} 
+\end{align}
+which we can repackage as:
+\begin{align}
+    e^2\mathcal{N}\rightarrow
+    \left(c\hat\tau^*+d\right)e^2\mathcal{N}
+\end{align}
+
+To finally find how
+`$\mathcal{N}$'
+transforms, by itself, we need to stablish how
+`$e^2$'
+does it. Given that
+`$\tau_2:=\frac{4\pi}{e^2}$', this is straightforward:
+\begin{align}
+    \tau:&=\tau_1+i\tau_2\rightarrow\frac{a\tau+b}{c\tau+d}\\
+    &\therefore\tau_2\rightarrow\text{Im}\left(\frac{a\tau+b}{|c\tau+d|^2}\right)\hspace{-7cm}&&=\frac{\text{Im}\left([a\tau+b][c\tau^*+d]\right)}{c\tau+d}=\\
+   & &&=\tau_2\frac{ad-bc}{|c\tau+d|^2}=:
+    \\
+  & &&=\frac{\tau_2}{|c\tau+d|^2}
+\end{align}
+which implies
+\begin{align}
+    \frac{1}{e^2}&\rightarrow\frac{1}{e^2}\frac{1}{|c\tau+d|^2}
+    \\
+    &\therefore 
+    e^2\rightarrow e^2|c\tau+d|^2
+\end{align}
+
+
+Thus, we can finally conclude that:
+\begin{align}
+    \mathcal{N}\rightarrow
+    \frac{c\hat\tau^*+d }{\left|c\tau^+d\right|^2} \mathcal{N}
+\end{align}
+
+
+Although we stand now armed with all the knowledge necessary to show the
+`$SL(2,\mathbb{Z})$' of the SEA, it will proof beneficial to first stablish the two following identities
+\begin{align}
+    \hat{\tau}^*\alpha\wedge*_\mathbb{S}\beta&=\alpha\wedge*_\mathbb{S}\hat{\tau}\beta;~~~\alpha,\beta\in\Omega^1\left(\mathbb{S}^2\right)
+    \\
+    \left(c\hat\tau^*+d\right)\left(c\hat\tau+d\right)&=\left|c\tau+d\right|^2
+\end{align}
+simply to have things be more tidy later on.
+
+
+Let `$\alpha,\beta\in\Omega^1\left(\mathbb{S}^2\right)$', then:
+\begin{align}
+    \hat{\tau}^*\alpha\wedge*_\mathbb{S}\beta
+    :&=
+    \left(\tau_1-\tau_2*_\mathbb{S}\right)\alpha\wedge*_\mathbb{S}\beta=\\
+    &=\alpha\wedge*_\mathbb{S}\tau_1\beta-\tau_2*_\mathbb{S}\alpha\wedge*_\mathbb{S}\beta=\\
+    &=\alpha\wedge*_\mathbb{S}\tau_1\beta-\tau_2\beta\wedge*_\mathbb{S}^2\alpha=\\
+    &=\alpha\wedge*_\mathbb{S}\tau_1\beta+\tau_2\alpha\wedge*_\mathbb{S}^2\beta=\\
+    &=\alpha\wedge*_\mathbb{S}\tau_1\beta+\alpha\wedge*_\mathbb{S}\left(\tau_2*_\mathbb{S}\beta\right)=\\
+    &=\alpha\wedge*_\mathbb{S}\hat{\tau}\beta~~~~~~~~\Box
+\end{align}
+where in going from the third to the fourth line we used that `$*_\mathbb{S}^2$' is the number when acting on any one-form -- `$\alpha$' and `$\beta$' both being one-forms.
+
+The other identity is straightforward,
+\begin{align}
+    \left(c\hat\tau^*+d\right)\left(c\hat\tau+d\right)&:=\left(c\tau_1-c*_\mathcal{S}\tau_2+d\right)\left(c\tau_1+c*_\mathcal{S}\tau_2+d\right)=\\
+    &=\left(c\tau_1+d\right)^2-\left(c*_\mathcal{S}\tau_2\right)^2=\\
+    &=\left(c\tau_1+d\right)^2+\left(c \tau_2\right)^2=
+    \\&=\left|c\tau+d\right|^2~~~~~~~~\Box
+\end{align}
+
+Finally, it is time, let us proof the
+`$SL(2,\mathbb{Z})$'
+of the SEA
+-- term by term.
+
+The first term we tackle involves the Goldstone and soft photon modes,
+\begin{align}
+    \text{d}\theta\wedge*_\mathbb{S}\mathcal{N}
+    \rightarrow
+    \left(c\hat\tau^*  +d\right)\text{d}\theta\wedge*_\mathbb{S}\frac{c\hat\tau^*+d }{\left|c\tau+d\right|^2}\mathcal{N}
+    &=\text{d}\theta\wedge*_\mathbb{S}\left(c\hat\tau  +d\right)\frac{c\hat\tau^*+d }{\left|c\tau+d\right|^2}\mathcal{N}=\\
+    &=\text{d}\theta\wedge*_\mathbb{S}\mathcal{N}~~\Box,
+\end{align}
+simple.
+
+The second term involves the currents, the Goldstone mode, and the
+`$\hat\tau$'
+operator. Let's look what happens to this term under a
+`$SL(2,\mathbb{Z})$'
+transformation
+--
+first without the Goldstone mode, for clarity's sake:
+\begin{align}
+    \mathcal{J}+\hat{\tau}\mathcal{K}
+    \rightarrow&
+    \left(a\mathcal{J}-b\mathcal{K}\right)+\left(c\hat{\tau}^*+d\right)\frac{ a\hat{\tau}+b }{\left|c\tau+d\right|^2}
+    \left(-c\mathcal{J}+d\mathcal{K}\right)
+    =
+    \\
+    &=\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}
+    \left[a\left(c\hat{\tau}^*+d\right)^{-1}\left|c\tau+d\right|^2-c\left(a\hat{\tau}+b\right)\right]\mathcal{J}+\cdots\\
+    &\cdots +\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}
+    \left[-b\left(c\hat{\tau}^*+d\right)^{-1}\left|c\tau+d\right|^2+d\left(a\hat{\tau}+b\right)\right]\mathcal{K}=\\
+    %
+    %
+    %
+    &=\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}
+    \left[a\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}\left|c\tau+d\right|^2-c\left(a\hat{\tau}+b\right)\right]\mathcal{J}+\cdots\\
+    &\cdots +\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}
+    \left[-b\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}\left|c\tau+d\right|^2+d\left(a\hat{\tau}+b\right)\right]\mathcal{K}=\\
+    %
+    %
+    %
+    &=\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}
+    \left[a\left(c\hat{\tau} +d\right)-c\left(a\hat{\tau}+b\right)\right]\mathcal{J}+\cdots\\
+    &\cdots +\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}
+    \left[-b\left(c\hat{\tau} +d\right)+d\left(a\hat{\tau}+b\right)\right]\mathcal{K}=\\
+    %
+    %
+    %
+    &=\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}
+    \left(ad-bc\right)\mathcal{J}+\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}
+    \left(ad-bc\right)\hat\tau\mathcal{K}=\\
+    &=\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}\left(\mathcal{J}+\hat\tau\mathcal{K}\right)
+\end{align}
+time to bring the Goldstone mode into the fray:
+\begin{align}
+    \text{d}\theta\wedge*_\mathbb{S}\mathcal{J}+\hat{\tau}\mathcal{K}
+    \rightarrow &\left(c\hat{\tau}^*+d\right)\text{d}\theta\wedge*_\mathbb{S}\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}\left(\mathcal{J}+\hat\tau\mathcal{K}\right)=\\
+    &=
+    \text{d}\theta\wedge*_\mathbb{S}\left(c\hat{\tau} +d\right)\frac{c\hat{\tau}^*+d}{\left|c\tau+d\right|^2}\left(\mathcal{J}+\hat\tau\mathcal{K}\right)=\\
+    &=
+    \text{d}\theta\wedge*_\mathbb{S} \left(\mathcal{J}+\hat\tau\mathcal{K}\right) ~~\Box
+\end{align}
+Third, and last, the soft photon mode, twice, with some electric charge as a factor, i.e., the IR-divergent term:
+\begin{align}
+    \mathcal{N}\wedge*_\mathbb{S}\mathcal{N}
+    \rightarrow
+    \frac{c\hat\tau^*+d }{\left|c\tau+d\right|^2}\mathcal{N}\wedge*_\mathbb{S}\frac{c\hat\tau^*+d }{\left|c\tau+d\right|^2}\mathcal{N}
+    &=\frac{1}{\left|c\tau+d\right|^2}\mathcal{N}\wedge*_\mathbb{S}\left(c\hat\tau +d \right)\frac{c\hat\tau^*+d }{\left|c\tau+d\right|^2}\mathcal{N}=\\
+    &=\frac{1}{\left|c\tau+d\right|^2}\mathcal{N}\wedge*_\mathbb{S} \mathcal{N}\\
+    &\therefore e^2\mathcal{N}\wedge*_\mathbb{S}\mathcal{N}
+    \rightarrow e^2\mathcal{N}\wedge*_\mathbb{S}\mathcal{N}~~\Box
+\end{align}
+
+Thus showing that both terms of the SEA, with a theta term, are, independently, $SL(2,\mathbb{Z})$ invariant.
+
+The End of the SEA\footnote{ in this thesis.}
+
+\end{document}

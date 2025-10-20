@@ -1,0 +1,337 @@
+\documentclass[../main.tex]{subfiles}
+\graphicspath{{\subfix{../images/}}}
+\begin{document}
+
+ Now, when all is said and done, what have we got? What have we achieved after a few hundred lines of equations? Well, first of all we introduced the players, the actors, that is to say, we fixed our conventions and presented the diamond, our and goal, at the very beginning of this section \S\ref{sec:MagDia}. Then, we briefly described what the SEA was, \S\ref{subs:MagDia_SEA}, and put it into context, \S\ref{subs:MagDia_SEA_4DMaxwellLike}. After that, it was all about constructing the diamond in the presence of magnetic matter, to this end, the SEA was derived several times: first,  we derived it starting with the LGT charges; in second place,  we arrived at the SEA three times starting with the Maxwell action with edge modes included, \S\ref{subs:MagDia_EdgesToSEA}; and last but not list, we derived it another three times, this time around starting with some topological operator construction. We will present a slightly more expanded summary of these results in \ref{subs:MagDia_SEASummary_SEAdiamond}.
+
+ We didn't simply finish with that however, for we also showed that the inclusion of a `$\vartheta$'-term in the bulk, of dimension `$d+2=4$', action, \S\ref{subs:MagDia_Theta_ChernAndSimonsGoToTheSEA}, enhances the `$T$'-duality of the SEA to the full `$SL\left(2,\mathbb{Z}\right)$' transformation invariance, \S\ref{subs:MagDia_Theta_SL2zInvariance}.
+
+ 
+
+
+\subsubsection{The SEA diamond.}\label{subs:MagDia_SEASummary_SEAdiamond}
+What we did in this section can be summarized the following way: we wanted to derive the SEA from different starting points, and throw as many methods as possible, when magnetic matter is present, so as to make sure that the conclusions prevailing in the field when only electric matter was present, held just as well, under suitable modification, in the presence of magnetic matter; hence, we did just that.
+
+
+\begin{figure}[h]
+    \centering
+    % https://q.uiver.app/#q=WzAsNyxbMywyLCJcXHRleHR7TEdUIENoYXJnZXN9Il0sWzMsMCwiXFx0ZXh0e1NFQX0iXSxbMCw3LCJcXHRleHR7RWRnZSBNb2RlIEFjdGlvbn0iXSxbNiw3LCJcXHRleHR7TGluZSBPcGVyYXRvcnN9Il0sWzAsMywiXFx0ZXh0e2dhdWdlIGdyb3VwIGNvbXBsZXhpZmljYXRpb259Il0sWzMsNCwiXFx0ZXh0e0R5b25zIGFzIFRvcG9sb2dpY2FsIERlZmVjdHN9Il0sWzYsMywiXFx0ZXh0e0RvdWJsZSBQb3RlbnRpYWwgRm9ybXVsYXRpb259Il0sWzAsMSwiIiwwLHsibGV2ZWwiOjMsImNvbG91ciI6WzM1Niw4NCwzMV19XSxbMiw0LCIiLDAseyJjb2xvdXIiOlszNTYsMTAwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoic3F1aWdnbHkifX19XSxbNCwwLCIiLDAseyJsZXZlbCI6MiwiY29sb3VyIjpbMTI2LDEwMCwyNV19XSxbMiw1LCIiLDIseyJjb2xvdXIiOlszNTYsMTAwLDYwXSwic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoic3F1aWdnbHkifX19XSxbMyw1LCIiLDAseyJjb2xvdXIiOlsyMzgsOTMsNzFdfV0sWzMsNiwiIiwyLHsiY29sb3VyIjpbMjQwLDYwLDYwXX1dLFsyLDYsIiIsMix7ImNvbG91ciI6WzM1NiwxMDAsNjBdLCJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJzcXVpZ2dseSJ9fX1dLFszLDYsIiIsMix7Im9mZnNldCI6LTMsImNvbG91ciI6WzIzOCw5Myw3MV19XSxbNiwwLCIiLDIseyJsZXZlbCI6MiwiY29sb3VyIjpbMjM4LDk2LDQwXX1dLFs1LDAsIiIsMix7ImxldmVsIjoyLCJjb2xvdXIiOlsxNjcsMTAwLDQyXX1dXQ==
+   \begin{adjustbox}{max width=\textwidth}
+% \[
+\begin{tikzcd}
+	&&& {\text{\textbf{SEA}}} \\
+	\\
+	&&& {\text{\textit{LGT Charges}}} \\
+	{\text{gauge group complexification}} &&&&&& {\text{Double Potential Formulation}} \\
+	&&& {\text{{Dyons as Topological Defects}}} \\
+	\\
+	\\
+	{\text{\textit{Edge Mode Action}}} &&&&&& {\text{\textit{Line Operators}}}
+        \arrow[r,triple, from=3-4, to=1-4]
+	\arrow[color={rgb,255:red,0;green,128;blue,13}, Rightarrow, from=4-1, to=3-4]
+	\arrow[color={rgb,255:red,4;green,11;blue,200}, Rightarrow, from=4-7, to=3-4]
+	\arrow[color={rgb,255:red,0;green,214;blue,168}, Rightarrow, from=5-4, to=3-4]
+	\arrow[color={rgb,255:red,255;green,51;blue,65}, squiggly, from=8-1, to=4-1]
+	\arrow[color={rgb,255:red,255;green,51;blue,65}, squiggly, from=8-1, to=4-7]
+	\arrow[color={rgb,255:red,255;green,51;blue,65}, squiggly, from=8-1, to=5-4]
+	\arrow[color={rgb,255:red,92;green,92;blue,214}, from=8-7, to=4-7]
+	\arrow[shift left=3, color={rgb,255:red,112;green,117;blue,250}, from=8-7, to=4-7]
+	\arrow[color={rgb,255:red,112;green,117;blue,250}, from=8-7, to=5-4]
+\end{tikzcd}
+% \]
+\end{adjustbox}
+    \caption{Diagram representing the outline of how we went about showing that either of the three starting points (Italics) leads to the SEA (Bold).}
+    \label{fig:enter-label}
+\end{figure}
+
+To be more precise, what we did was derive the Soft Effective Action from the Large Gauge Transformation charges, \S\ref{subs:MagDia_ChargesToSEA}; after which, we showed that one can arrive at the LGT charges by starting with either the edge mode action, \S\ref{subs:MagDia_EdgesToSEA}, or with some line operator setup, \S\ref{subs:MagDia_LinesToSEA}. Hence, we have effectively shown that either of the three starting points leads to the SEA.
+ But enough chit-chat, let's highlight some of the equations relevant for this story.
+
+\paragraph{LGT charges}\paragraph{}
+ The starting point of the LGT charges was the difference between the past boundary and the future boundary charges.  On the one hand, for the electric side of things we had:
+ \begin{align}
+     Q_\theta:&=-\frac{1}{e^2}\oint\limits_{\mathbb{S}^d}\theta\wedge*F
+ \\
+     &\therefore Q^+_\theta-Q^-_\theta =-\frac{1}{e^2}\oint\limits_{\mathcal{I}^+_-+\mathcal{I}^-_+}\theta\wedge*F
+ \end{align}
+And we showed that
+\begin{align}
+     Q^+_\theta-Q^-_\theta&=-\frac{1}{2c_{1,1}}\oint\limits_{\mathbb{S}^d}\text{d}^d\vec{x}~\text{Sh}\left\{\text{d}\theta\right\}^a\left(\mathcal{N}_a-\mathcal{J}_a\right)
+\end{align}
+
+ On the other hand, for the magnetic side of things we had as our starting point:
+\begin{align}
+        P_\phi:&=-\frac{1}{g^2}\oint\limits_{\mathbb{S}^d}\phi\wedge*W
+ \\
+     &\therefore P^+_\phi-P^-_\phi 
+     =
+     -\frac{1}{g^2}\oint\limits_{\mathcal{I}^+_-+\mathcal{I}^-_+}\phi\wedge*W
+\end{align}
+ from which we managed to show that
+ \begin{align}
+         P^+_\phi-P^-_\phi 
+       &=\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}\text{d}^dx ~\text{Sh}\left\{\text{d}\phi\right\}^a\mathcal{K}_a
+       =
+       \\
+       &= 
+       -\left(-1\right)^{(d-p)p}\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+     \text{Sh}\left\{
+     \text{d}\theta
+     \right\}
+     \wedge*_\mathbb{S}\Tilde{\mathcal{J}}
+ \end{align}
+
+ Therefore, once both contributions were put together, we arrived at following expression,
+ \begin{align}
+ Q^+_\theta-Q^-_\theta +  (-1)^{(p+1)(d+1)}\left(P^+_\phi-P^-_\phi\right)  
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \text{d}\theta\wedge*_\mathbb{S}
+    \left(
+    \mathcal{N}-\mathcal{J}
+    -
+    \Tilde{\mathcal{J}}
+    \right)
+    =
+    \\
+    %
+    %
+    &=
+    iS_{\text{Eff}}^{\text{EM}}\left[\theta\right]~~~~~~\Box
+ \end{align}
+  and, hence, we arrived at the SEA.
+
+
+  \paragraph{Edge Mode Action}\paragraph{}
+
+ The starting point of this derivation was the Edge Mode Action, with magnetic matter included,
+\begin{align}
+    S_{\text{El}}\left[A,B\right]&= 
+    \int\limits_{M}\left[-\frac{1}{2e^2}F\wedge*_M F+(-1)^dA\wedge *_MJ
+    +(-1)^dB\wedge *_MK\right]
+    +\cdots\\
+    &\cdots+
+    \frac{1}{e^2}\int\limits_{\Sigma^+-\Sigma^-}A\wedge *_M F\nonumber
+%
+%
+\end{align}
+
+After this we used the decompositions of the electric and magnetic connections into hard and soft part, `$A=\hat{A}+\text{d}\theta$' and `$B=\hat{B}+\text{d}\phi$. Thanks to this, and after song massaging, we managed to show that only two terms contribute to the IR finite soft part of this action, on-shell; explicitly
+\begin{align}
+    \left.S_{\text{EM}}\left[A,B\right]\right|_{\parbox{1.1cm}{\scriptsize{IR, \newline on-shell}}}
+    =
+    \frac{1}{e^2}\int\limits_{\Sigma^+-\Sigma^-} \text{d}\theta\wedge*_MF
+    +
+    (-1)^{(p+1)(d+1)}~~  \frac{1}{g^2}\int\limits_{\Sigma^+-\Sigma^-}
+    \text{d}\phi\wedge *_MW 
+\end{align}
+ which after integrating my parts and using the equations of motion,Keeping in mind that in they IR the electric and magnetic sectors split, we immediately find the following familiar expression
+ \begin{align}
+    \left.S_{\text{EM}}\left[A,B\right]\right|_{\parbox{1.1cm}{\scriptsize{IR, \newline on-shell}}}
+    &=
+    -
+    \frac{1}{e^2}\int\limits_{\mathcal{I}^+_--\mathcal{I}^-_+}  \theta\wedge*_MF
+    -
+    (-1)^{(p+1)(d+1)}~~  \frac{1}{g^2}\int\limits_{\mathcal{I}^+_--\mathcal{I}^-_+}
+     \phi\wedge *_MW 
+     :=\\
+     :&=
+     Q^+_\theta-Q^-_\theta +  (-1)^{(p+1)(d+1)}\left(P^+_\phi-P^-_\phi\right)  
+\end{align}
+
+Hence now we may just use the results from the relation where we started with the charges to reach our desired conclusion,
+\begin{align}
+     S_{\text{EM}}\left[A,B\right]
+     \xRightarrow[\text{on-shell}]{\text{IR}}
+      iS_{\text{Eff}}^{\text{EM}}\left[\theta\right]~~~~~~\Box
+\end{align}
+
+For the details of this derivation, we refer the interested reader to the relevant section, \S\ref{subs:MagDia_EdgesToSEA}.
+
+\paragraph{Line Operators}\paragraph{}
+
+First we lay down our hard matter Wilson lines, one per scattered particle; for the `$k$'-th one,
+\begin{align}
+    U_k=\exp\left\{iQ_k\int_{{\gamma}_k}A\right \} 
+\end{align}
+ where particles with no electric charge still have a Wilson line, just with `$Q_k=0$', hence becoming the identity, as it of course should.
+
+ The IR contribution of the collection of all the Wilson lines is captured by the following operator,
+\begin{align}
+    \mathcal{W}_M:=&\left[ U_1\cdots U_n\right|_{\text{soft}}
+\end{align}
+
+ Using the usual decomposition `$A:=\hat{A}+\text{d}\theta$', and representing the word lines of the particles as a sum of `$\delta$'- localized currents,`$J\sim\sum_{i=1}^n\delta^{d+1}\left(x-x_i\right)$', we arrive at expression,
+\begin{align}\label{eqn:MagDia_SEASumm_lines_Wm}
+    \mathcal{W}_M:=&\exp\left\{-i\int\limits_M\text{d}^{d+2}x\nabla_\mu\theta J^\mu\right\}
+\end{align}
+
+ Insofar as electric matter goes, however, we still need to account for the contribution of soft photons, which must carry  non-zero local, but vanishing global, electric charge density, in order to ensure charge conservation at every angle. Hence, we were led to define the following \textit{soft} current,
+\begin{align}
+    J_\mu^S&=-\frac{1}{e^2}\left(*\text{d}*F\right)_\mu
+\end{align}
+ which in turn, by analogy with \ref{eqn:MagDia_SEASumm_lines_Wm}, led us to the following equation
+\begin{align}
+    \mathcal{W}_S^{\text{tree}}:=&
+    \exp\left\{-\frac{i}{e^2}\int\limits_{\Sigma^+-\Sigma^-}\text{d}\Sigma^\nu\nabla^\mu\theta F_{\mu\nu}\right\}
+\end{align}
+ which captures the  electric soft contribution of the soft photons.
+
+ Therefore, if we want account order soft electric contribution of all matter, hard and soft, we must put both contributions together --  doing just so,
+\begin{align}
+    \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}
+    &=
+    \exp\left\{-\frac{i}{2g^2}\int\limits_{\Sigma^+-\Sigma^-}\text{d}\Sigma^\nu 
+    \left[\nabla^\mu\theta F_{\mu\nu}+e^2\theta J_\nu\right]
+    \right\}\label{eqn:MagDia_lines_1&3_WmWs}
+    =
+    \\
+    &=
+    \exp\left\{i
+    \left(Q^+_\theta-Q^-_\theta\right)
+    \right\} 
+\end{align}
+ where to go from the first to the second line all one needs to do is to integrate by parts, adequate the non-boundary contribution to zero by using Maxwell's equations of motion.\footnote{Let us remind ourselves, once more, that we are dealing with the class of series that reduce to maxwell in their IR sector -- hence, we are justified in using Maxwell's equations, so long as we keep in mind that we are always working in the IR sector only.}
+
+The magnetic part of equation \ref{eqn:MagDia_Lines_ToBeProven} can be arrived at in a completely analogous way. All we need to do, is the following substitutions:
+\begin{align}
+    e&\rightarrow g\\
+    A&\rightarrow B\\
+    J&\rightarrow K\\
+    \theta&\rightarrow \phi\\
+    Q_k&\rightarrow P_k\\
+    Q^\pm&\rightarrow P^\pm\\
+    U_k&\rightarrow t_k\\
+    \mathcal{W}_{M}&\rightarrow \mathcal{T}_{M}\\
+    \mathcal{W}_{S}&\rightarrow \mathcal{T}_{S}
+\end{align}
+ thus leading to the analogous equation to \ref{eqn:MagDia_lines_1_WmWs}, namely,
+ \begin{align}
+     \mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}=\exp\left\{i
+    \left(P^+_\phi-P^-_\phi\right)
+    \right\}
+ \end{align}
+Nevertheless, we did a full explicit derivation of this equation, just to put our claim on firmer ground, be found in \S\ref{sec:MagDia_Lines_1_MagMatter}.
+
+Putting both contributions together, and using the results from the charge derivation, we once again find the SEA, just from a different angle, this time,
+\begin{align}
+\mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}\mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}
+    =\exp\left\{-S_{\text{Eff}}^{\text{EM}}\left[\theta\right]\right\}
+\end{align}
+
+
+
+
+
+
+
+
+\subsubsection{The SEA's theta term.}
+For this section, \S\ref{subs:MagDia_Theta}, we restricted ourselves to `$d+2=4$' bulk spacetime dimensions, and added `$\vartheta$'-term to the bulk action. First we precisely defined what we meant  by a `$\vartheta$'-term, \S\ref{subs:MagDia_Theta_whatterm}, for, as it turned out, this question presented a slight subtilty in what the support of this term should be to produce a non-vanishing contribution in the IR sector. Once we had clearly established what term we were alluding to, we went on to show how does term modified the SEA, \S\ref{subs:MagDia_Theta_ChernAndSimonsGoToTheSEA}. Lastly, we showed that the modified SEA, and hence the presence of this term, enhance the SEA's known `$T$'-duality to the full `$SL(2,\mathbb{Z})$' symmetry, \S\ref{subs:MagDia_Theta_SL2zInvariance}.
+
+
+\paragraph{What term?}\paragraph{}
+
+ We began this subsection, by making precise what we meant by adding as it term. Since, as it turned out, exactly where it had support\footnote{i.e., over which submanifold `$N\subseteq\Bar{M}$' of the bulk the term was defined.} turned out to be an sensitive matter: if one naively added a theta term supported on the whole of `$\Bar{M}$', one would find the contribution to vanish. Hence we had to be a little more subtle: we could not allow the term to have support at space-like infinity, `$i_0$'; i.e.,
+\begin{align}
+    \int\limits_{\Sigma^+-\Sigma^-}
+    A\wedge F
+    =
+    \int\limits_{\Sigma^+-\Sigma^-}
+    \hat{A}\wedge \hat{F}
+    +
+    \int\limits_{\Sigma^+-\Sigma^-}
+    \text{d}\theta
+    \wedge \hat{F}
+\end{align}
+ where `$\partial \Bar{M}:=\Sigma^+\coprod i_0\coprod\Sigma^-~~~\text{s.t.}~~~\Sigma^\pm:=i^\pm\coprod\mathcal{I}^\pm$'. So, at the end of the day, the term we added was a Chern-Simons term defined on the asymptotic \textit{causal} boundary of our bulk manifold `$M$'.
+
+\paragraph{Chern and Simons go to the SEA.}\paragraph{}
+
+Massaging this term were readily found,
+\begin{align}
+    \int\limits_{\Sigma^+-\Sigma^-}
+    \text{d}\theta
+    \wedge \hat{F}
+    &=
+    \int\limits_{\mathcal{I}^+_-+\mathcal{I}^-_+}
+     \theta
+    \wedge \hat{F} 
+    =
+    \\
+    &=:-4\pi
+    \left(P^+_\theta-P^-_\theta\right)
+    =
+    \\
+    &=
+    -4\pi
+    \left(-\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}\text{d}\theta\wedge*_\mathbb{S}\mathcal{K}\right)
+\end{align}
+
+ This expression already allows us to now what the SEA is gonna look like in the presence of the city but there, given that the addition of this term does not modify in any way the rest of the derivation. In other words, we may take the SEA's questioning we have been using so far, and just at this extra term. Doing just that, we find,
+\begin{align}
+    S^{\text{EM}+\vartheta}_{\text{Eff}}=-\frac{1}{2c_{1,1}}
+    \oint\limits_{\mathbb{S}^2}\text{d}\theta\wedge*_\mathbb{S}
+    \left[
+    \mathcal{N}-\mathcal{J}-\tilde{\mathcal{J}}-\frac{\vartheta}{2\pi m_0}\mathcal{K}
+    \right]
+\end{align}
+
+ While we could already consider this to be the final expression, it is illustrative to rewrite the SEA in the following way,
+\begin{align}
+    S^{\text{EM}+\vartheta}_{\text{Eff}}
+    &=
+    -\frac{1}{2c_{1,1}}
+    \oint\limits_{\mathbb{S}^2}\text{d}\theta\wedge*_\mathbb{S}
+    \left[
+    \mathcal{N}-\mathcal{J}-\hat{\tau}\mathcal{K}
+    \right]\label{eq:theta_SEA}
+\end{align}
+where `$\hat{\tau}:=\left(\frac{4\pi}{e^2}*_\mathbb{S}+\frac{\vartheta}{2\pi m_0}\right)$', s.t. `$\hat{\tau}:\Omega^1\left(\mathbb{S}^2\right)\rightarrow\Omega^1\left(\mathbb{S}^2\right)$'.
+
+\paragraph{The SEA is `$SL(2,\mathbb{Z})$' invariant.}\paragraph{}
+
+We define the following `$SL(2,\mathbb{Z})$' transformation:
+\begin{align}\label{eq:theta_sl_tau}
+    \tau:=\tau_1+i\tau_2\rightarrow\frac{a\tau+b}{c\tau+d}
+\end{align}
+where `$a,b,c,d\in\mathbb{Z}$' and `$ad-bc=1$'.
+To show that the SEA is invariant under this transformation, we first need to know how the field strength transforms under `$SL(2,\mathbb{Z})$':
+\begin{align}\label{eq:theta_sl_F}
+    F+i*_MF\rightarrow\left(c\tau+d\right)\left(F+i*_MF\right)
+\end{align}
+
+Reminding ourselves of the electric and magnetic charge quantization conditions, `$Q_i=n_i$' and `$P_i=m_0w_i$', the last piece of information we need is:
+\begin{align}\label{eq:theta_sl_nw_SEAsummary}
+    n_i\rightarrow a n_i-b w_i\\
+    w_i\rightarrow -c n_i+d w_i
+\end{align}
+ 
+ Now we have complete information to derive how all the elements of the SEA, with the `$\vartheta$'-term contribution included, transform -- so, let's show how they behave under this transformation.
+
+From \ref{eq:theta_sl_nw_SEAsummary} we can immediately see how the currents transform:
+\begin{align}
+    \mathcal{J}&\rightarrow a \mathcal{J}-b \mathcal{K}\\
+    \mathcal{K}&\rightarrow -c \mathcal{J}+d \mathcal{K}
+\end{align}
+
+After this, we went on to derive how the operator `$\hat{\tau}$' transforms under this group action,
+\begin{align}
+    \hat{\tau}
+    \rightarrow
+    \left(c\hat{\tau}^*+d\right)\frac{ a\hat{\tau}+b }{\left|c\tau+d\right|^2}
+\end{align}
+
+Last but not least, we needed to know how the Goldstone and soft modes transformed:
+\begin{align}
+    \text{d}\theta\rightarrow
+    \left(c\hat\tau^*+d\right)\text{d}\theta
+    \\
+    e^2\mathcal{N}\rightarrow
+    \left(c\hat\tau^*+d\right)e^2\mathcal{N}
+\end{align}
+
+Using these transformation rules it becomes a simple algebra exercise the show that the SEA with the `$\vartheta$'-term contribution is indeed invariant under the `$SL(2,\mathbb{Z})$' transformation --  hence, given that the remainder of this proof is purely computational enterprise, we shall not reproduce what we already did in all detail in \S\ref{subs:MagDia_Theta_SL2zInvariance}, and refer the interested reader back to that section.
+
+
+\end{document}

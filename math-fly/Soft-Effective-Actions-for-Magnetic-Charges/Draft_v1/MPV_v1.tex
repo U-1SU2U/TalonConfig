@@ -1,0 +1,217 @@
+\documentclass[11pt,letter]{article}
+\usepackage[top=1in,bottom=1in,left=1in,right=1in]{geometry}
+\pdfoutput = 1
+\usepackage[noEucal]{main}
+\usepackage{aas_macros}
+\usepackage[utf8]{inputenc}
+%\renewcommand{\arraystretch}{1}
+\setlength{\parskip}{1ex}
+\makeatletter \g@addto@macro\@floatboxreset\centering \makeatother
+\linespread{1.25}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\usepackage{graphicx}
+\usepackage[scr=boondoxo]{mathalfa}
+\usepackage[bbgreekl]{mathbbol}
+\DeclareSymbolFontAlphabet{\mathbbm}{bbold}
+\usepackage[font={small,it}]{caption}
+%\captionsetup{font=palatino}
+%\draftmode
+\def\wh{\widehat}
+\def\CPT{\msR}
+%\def\CPT{\msR}
+\def\SO{{\mathsf S}\msO}
+\def\SCO{{\mathscr O}}
+\def\ISO{\msI{\mathsf S}\msO}
+\def\LG{{\msL\msG}}
+\def\conf{{\msC\mso\msn\msf}}
+\def\id{{\mathbbm 1}}
+\def\Im{{\text{Im}\,}}
+\def\Re{{\text{Re}\,}}
+\def\V{{\vec{V}}}
+
+
+% Added by Eloy
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{pgfplots,tikz,tikz-3dplot,tikz-cd}
+\usepackage{physics}
+% *** quiver ***
+% A package for drawing commutative diagrams exported from https://q.uiver.app.
+%
+% This package is currently a wrapper around the `tikz-cd` package, importing necessary TikZ
+% libraries, and defining a new TikZ style for curves of a fixed height.
+%
+% Version: 1.5.3
+% Authors:
+% - varkor (https://github.com/varkor)
+% - AndréC (https://tex.stackexchange.com/users/138900/andr%C3%A9c)
+\tikzset{curve/.style={settings={#1},to path={(\tikztostart)
+    .. controls ($(\tikztostart)!\pv{pos}!(\tikztotarget)!\pv{height}!270:(\tikztotarget)$)
+    and ($(\tikztostart)!1-\pv{pos}!(\tikztotarget)!\pv{height}!270:(\tikztotarget)$)
+    .. (\tikztotarget)\tikztonodes}},
+    settings/.code={\tikzset{quiver/.cd,#1}
+        \def\pv##1{\pgfkeysvalueof{/tikz/quiver/##1}}},
+    quiver/.cd,pos/.initial=0.35,height/.initial=0}
+
+% TikZ arrowhead/tail styles.
+\tikzset{tail reversed/.code={\pgfsetarrowsstart{tikzcd to}}}
+\tikzset{2tail/.code={\pgfsetarrowsstart{Implies[reversed]}}}
+\tikzset{2tail reversed/.code={\pgfsetarrowsstart{Implies}}}
+% TikZ arrow styles.
+\tikzset{no body/.style={/tikz/dash pattern=on 0 off 1mm}}
+
+
+\newcommand*\interior[1]{\mathring{#1}}
+\newcommand*\closure[1]{\overline{#1}} % (or \bar{#1})
+
+\usepackage{mathtools}
+\tikzset{Rightarrow/.style={double equal sign distance,>={Implies},->},
+triple/.style={-,preaction={draw,Rightarrow}},
+quadruple/.style={preaction={draw,Rightarrow,shorten >=0pt},shorten >=1pt,-,double,double
+distance=0.2pt}}
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt    
+\usepackage{lipsum}
+\usepackage{adjustbox}
+\usepackage{tensor}
+
+\usepackage[
+backend=biber,
+style=numeric,
+sorting=none,
+]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage{float}
+\usepackage{titlesec}
+
+\usepackage{subfiles} % Best loaded last in the preamble, allegedly.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%---------------------BEGIN TITLE PAGE AND ABSTRACT---------------------%%%%%%%%%%%%%%
+\begin{document}
+\begin{titlepage}
+\unitlength = 1mm
+\ \\
+\vskip 3cm
+\begin{center}
+%%%%%%%%%%%%%%%%%%%%---------------------TITLE---------------------%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\LARGE{\textsc{A Soft Effective Action for Magnetic Charges}}}
+\vspace{0.8cm}
+%%%%%%%%%%%%%%%%%%%%---------------------AUTHOR(S)---------------------%%%%%%%%%%%%%%%%%%%%%
+
+Prahar Mitra, Andrea Puhm, Eloy Jes\'us Gonz\'alez Varela
+
+\vspace{1cm}
+{\it Institute for Theoretical Physics, University of Amsterdam,
+Science Park 904, Postbus 94485, 1090 GL Amsterdam, The Netherlands}
+
+\vspace{0.8cm}
+
+%\tt{pmitra@damtp.cam.ac.uk}
+%%%%%%%%%%%%%%%%%%%%---------------------ABSTRACT---------------------%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+xxx
+\end{abstract}
+
+\vspace{1.0cm}
+\end{center}
+\end{titlepage}
+\pagestyle{empty}
+\pagestyle{plain}
+\pagenumbering{arabic}
+ %%%%%%%%%%%%%%%%---------------------END OF TITLE PAGE AND ABSTRACT---------------------%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\tableofcontents
+
+
+\section{Introduction}
+
+
+\subfile{sections/introduction}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Soft Effective Action for Electric Charges}
+
+\fixme{Review of 
+% \cite{Kapec:2021eug,He:2024ddb} 
+\cite{kapec_shadows_2022,he_-shell_2024}
+(perhaps also 
+% \cite{He:2024skc} 
+\cite{he_diamond_2024}
+depending on what the paper ends up being about)}
+\\
+\fixme{Can set up notations and conventions in this section}
+
+
+\label{sec:MagDia_SEA}
+\subfile{sections/SEA}
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Generalization to Magnetic Charges}
+
+\fixme{Main derivation goes here}
+
+\subfile{sections/GeneralizationToMagneticCharges}
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   
+\section{4D S-Duality \texorpdfstring{$\to$}{to} 2D T-Duality}
+\subfile{sections/theta}
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Comments}
+
+\subfile{sections/comments}
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Acknowledgements}
+
+We thank \fixme{xxxx} for useful discussions and \fixme{xxx} for comments on the manuscript. P.M. and A.P. are supported by the European Research Council (ERC) under the European Union’s Horizon 2020 research and innovation programme (grant agreement No 852386). This work was supported by the Simons Collaboration on Celestial Holography. xxxx
+
+
+
+% \bibliographystyle{utphys}
+\printbibliography
+
+
+
+\end{document}

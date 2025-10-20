@@ -1,0 +1,344 @@
+\documentclass[../main.tex]{subfiles}
+\graphicspath{{\subfix{../images/}}}
+\begin{document}
+
+
+In this section we will show that the difference of the LGT charges between
+`$\mathcal{I}^-_+$' and `$\mathcal{I}^+_-$' is precisely the SEA.
+In other words, the SEA captures the failure of the LGT charges to be conserved
+--
+that failure giving us information about the scattering process.
+
+\paragraph{Electric Matter}
+
+We take the following result for the electric charges as known:
+\begin{align}
+    Q^+_\theta-Q^-_\theta&=-\frac{1}{e^2}\oint\limits_{\mathcal{I}^+_-+\mathcal{I}^-_+}\theta\wedge*F=\\
+    &= \frac{1}{2c_{1,1}}\oint\limits_{\mathbb{S}^d}\text{d}^d\overrightharp{x}\text{Sh}\left\{C^a\right\}\left(\mathcal{N}^a-\mathcal{J}^a\right)
+\end{align}
+ For the reader unfamiliar with this result, a summary of it maybe found in \S\ref{app:Electric_ChargestoSEA}.
+ 
+\paragraph{Magnetic Matter}
+\subparagraph{Simplest case: $d=2$}\label{par:MagDia_Charges_d2}
+\hspace{0pt}
+\vspace{5pt}
+
+We first illustrate this derivation in bulk `$d+2=4$' dimensions, since that will allow us to avoid some of the index-notation-cluttering found in the general case.
+In `$d=2$' dimensions, the LGT magnetic charge is:
+\begin{align} 
+    P _\phi 
+    &=
+     -\frac{1}{g^2}\oint_{\mathbb{S}^2}
+     \phi\wedge*_MW
+\end{align}
+
+If we evaluate this charge in the past of the future boundary\footnote{i.e., where the future IR modes localize.
+} and subtract the contribution from the future of the past boundary,\footnote{i.e., we are measuring the variation of the contribution of the IR modes to the magnetic LGT charges.} we get:
+\begin{align} 
+    P^+_\phi-P^-_\phi 
+    &=
+     -\frac{1}{g^2}\oint_{\mathcal{I}^+_-+\mathcal{I}^-_+}
+     \phi\wedge*_MW =\\
+     &= -\frac{2}{g^2}\oint_{\mathbb{S}^2}\text{d}^2z \phi r^2\left(W_{ur}|_{\mathcal{I}^+_-}+W_{ur}|_{\mathcal{I}^-_+}\right)=\\
+     &=\frac{2}{g^2}\oint_{\mathbb{S}^2}\text{d}^2z  \phi\left(W_{ur}|^{\mathcal{I}^+_+}_{\mathcal{I}^+_-}-W_{ur}|^{\mathcal{I}^-_+}_{\mathcal{I}^-_-}\right)=\\
+     &=\frac{2}{g^2}\oint_{\mathbb{S}^2}\text{d}^2z\phi  \left(\int_{\mathcal{I}^+}\text{d}u\partial_uW_{ur}-\int_{\mathcal{I}^-}\text{d}u\partial_uW_{ur}\right)
+\end{align}
+
+Now we use the equations of motion, `$\text{d}*_M W= g^2 K~\Rightarrow~\partial_uW_{ur}=\frac{g^2}{2}K_u$',
+\begin{align}
+     P^+_\phi-P^-_\phi 
+    &=\frac{2}{g^2}\oint_{\mathbb{S}^2}\text{d}^2z  \phi
+      \frac{g^2}{2}
+      \left(\int_{\mathcal{I}^+}\text{d}u K_u-\int_{\mathcal{I}^-}\text{d}u K_u\right)=\\
+      &=\oint_{\mathbb{S}^2}\text{d}^2z 
+      \phi
+      \int_\mathbb{R}\text{d}u\left(K_u^+-K_u^-\right)
+\end{align}
+
+To make further progress, we may use `$\int_\mathbb{R}\text{d}u\left(K_u^+-K_u^-\right)=\frac{1}{2c_{1,1}}\partial^a\text{Sh}\left\{\mathcal{K}_a\right\}$',
+\begin{align}
+    P^+_\phi-P^-_\phi 
+    &=
+    \oint_{\mathbb{S}^2}\text{d}^2z 
+      \phi\left(\frac{1}{2c_{1,1}}\partial^a\text{Sh}\left\{\mathcal{K}_a\right\}\right)=\\
+       &=\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}\text{d}^2z \text{Sh}\left\{\text{d}\phi\right\}^a\mathcal{K}_a
+\end{align}
+
+Thus, we conclude,
+\begin{align}\label{eqn:MagDia_Charges_d2_result}
+    P^+_\phi-P^-_\phi 
+    =
+     -\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}\text{d}\phi\wedge*_\mathbb{S}\mathcal{K} 
+\end{align}
+where we have used that, in `$d=2$', `$\text{Sh}\left\{\text{d}\phi\right\}=\text{d}\phi$'.
+
+This expression, however, is expressed in terms of the magnetic Goldstone mode, rather than the electric one. Therefore, to make contact with the SEA let's rewrite this expression:
+\begin{align}
+     P^+_\phi-P^-_\phi 
+    &=
+     -\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}\text{d}\phi\wedge*_\mathbb{S}\mathcal{K} =
+     \\
+     &= -\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}\left(-\frac{4\pi}{e^2}*_{\mathbb{S}} \text{d}\theta\right)\wedge*_\mathbb{S}\mathcal{K} =
+     \\
+     &=-\frac{4\pi}{e^2}\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}\text{d}\theta\wedge*^2_\mathbb{S}\mathcal{K} 
+\end{align}
+where we used
+`$\text{d}\phi=-\frac{4\pi}{e^2}*_{\mathbb{S}} \text{d}\theta$'; i.e., equation \ref{eqn:MagDia_curv_rel}. Seeing the electric and magnetic Goldstone modes as connections defined on the sphere, this relationship is just the standard one between the electric and magnetic curvatures.
+
+Now we just need to include the contributions coming from the LGT electric charges:
+\begin{align}
+    Q^+_\theta-Q^-_\theta +  P^+_\phi-P^-_\phi &=
+    \frac{1}{2c_{1,1}}\oint _{\mathbb{S}^2} \text{d}\theta\wedge*_\mathbb{S}\left(\mathcal{N} -\mathcal{J} \right)
+    -\frac{4\pi}{e^2}\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}\text{d}\theta\wedge*^2_\mathbb{S}\mathcal{K} =
+    \\
+    &=  
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}
+    \left[
+    \text{d}\theta \wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \text{d}\theta \wedge\left(\frac{4\pi}{e^2} *_\mathbb{S}^2\mathcal{K}\right)
+    \right]
+\end{align}
+
+
+
+
+
+
+
+
+Let $*_\mathbb{S}\Tilde{\mathcal{J}}:=\frac{4\pi}{e^2} *_\mathbb{S}^2\mathcal{K}=\left(-1\right)^{(2-1)1}\frac{4\pi}{e^2}\mathcal{K}=\frac{4\pi}{e^2}\mathcal{K}$
+\begin{align}
+    Q^+_\theta-Q^-_\theta +  P^+_\phi-P^-_\phi  
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}
+    \left[
+    \text{d}\theta\wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \text{d}\theta\wedge*_\mathbb{S}\Tilde{\mathcal{J}}
+    \right]
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^2}
+    \text{d}\theta\wedge*_\mathbb{S}
+    \left(
+    \mathcal{N}-\mathcal{J}
+    -
+    \Tilde{\mathcal{J}}
+    \right)
+    =
+    \\
+    %
+    %
+    &=
+    iS_{\text{Eff}}^{\text{EM}}\left[\theta\right]~~~~~~\Box
+\end{align} 
+
+Having established this result, we move on to do the same derivation
+for a more general case: a `$p$'-form
+`$U(1)$'
+gauge theory in
+`$d+2$'
+bulk dimensions.
+
+
+\subparagraph{General $d$}\label{par:MagDia_Charges_generald}
+\hspace{0pt}
+\vspace{5pt}
+
+In `$d=2$' dimensions, the LGT magnetic charge is:
+\begin{align} 
+    P _\phi 
+    &=
+     -\frac{1}{g^2}\oint_{\mathbb{S}^2}
+     \phi\wedge*_MW
+\end{align}
+where `$\phi\in\Omega^{d-p-1}\left(\mathbb{S}^d\right)$'.
+
+Again, let's evaluate this charge in the past of the future boundary  and subtract the contribution from the future of the past boundary:
+\begin{align}
+    P^+_\phi-P^-_\phi
+    &=-\frac{1}{g^2}\oint\limits_{\mathcal{I}^+_-+\mathcal{I}^-_+}
+    \phi\wedge*W=\\
+%
+    &=-\frac{2}{g^2}\oint\limits_{\mathbb{S}^d}
+    \text{d}^d\overrightharp{x}\frac{d!}{(d-p-1)!(p+1)!}
+    \phi_{[a_1\cdots a_{d-p-1}}\times\cdots\\
+     &\hspace{5cm}\cdots\times\left(\left.\left[*W\right]_{a_{d-p}\cdots a_d]}\right|_{\mathcal{I}^+_-}+\left.\left[*W\right]_{a_{d-p}\cdots a_d]}\right|_{\mathcal{I}^-_+}\right)=\nonumber\\
+%
+    &=\frac{2}{g^2}\oint\limits_{\mathbb{S}^d}
+    \text{d}^d\overrightharp{x}\frac{d!}{(d-p-1)!(p+1)!}
+    \phi_{[a_1\cdots a_{d-p-1}}\frac{1}{(d+1-p)!}\sqrt{\left|g_M\right|}\times\cdots\\
+    &\hspace{3cm}\cdots\times\tensor{\epsilon}{^{\nu_{1}\cdots \nu_{d+1-p}}_{a_d-p\cdots a_{d}]}}
+    \left(\left.\left[W_{\nu_{1}\cdots \nu_{d+1-p}]}\right.\right|_{\mathcal{I}^+_-}+\left.\left[W_{\nu_{1}\cdots \nu_{d+1-p}]}\right.\right|_{\mathcal{I}^-_+}\right)\nonumber
+    =
+    \\
+%
+%
+    &=\frac{2}{g^2}\oint\limits_{\mathbb{S}^d}
+    \text{d}^d\overrightharp{x}\frac{d!}{(d-p-1)!(p+1)!}
+    \phi_{[a_1\cdots a_{d-p-1}}\frac{1}{(d+1-p)!}\sqrt{\left|g_M\right|}\times\cdots\\
+    &\hspace{3cm}\cdots\times(d+1-p)!\left[\tensor{\epsilon}{^{\nu_{1}\cdots \nu_{d+1-p}}_{a_d-p\cdots a_{d}]}}
+    \left(\left.\left[W_{\nu_{1}\cdots \nu_{d+1-p}}\right.\right|_{\mathcal{I}^+_-}+\left.\left[W_{\nu_{1}\cdots \nu_{d+1-p}}\right.\right|_{\mathcal{I}^-_+}\right)\right|_{\text{No sum}}\nonumber
+    =\\
+%
+%
+%
+&=\frac{2}{g^2}\oint\limits_{\mathbb{S}^d}
+    \text{d}^d\overrightharp{x}\frac{d!}{(d-p-1)!(p+1)!}
+    \phi_{[a_1\cdots a_{d-p-1}} \sqrt{\left|g_M\right|}\times\cdots\\
+    &\hspace{3cm}\cdots\times \left[\tensor{\epsilon}{^{\nu_{1}\cdots \nu_{d+1-p}}_{a_d-p\cdots a_{d}]}}
+    \left(\left.\left[W_{\nu_{1}\cdots \nu_{d+1-p}]}\right.\right|_{\mathcal{I}^+_-}+\left.\left[W_{\nu_{1}\cdots \nu_{d+1-p}]}\right.\right|_{\mathcal{I}^-_+}\right)\right|_{\text{No sum}}\nonumber
+    =
+    \\
+%
+%
+    &=\frac{2}{g^2}\oint\limits_{\mathbb{S}^d}
+    \text{d}^d\overrightharp{x}\frac{d!}{(d-p-1)!(p+1)!}
+    \phi_{[a_1\cdots a_{d-p-1}} |r|^d\sqrt{\left|g_S\right|}\times\cdots\\
+    &\hspace{3cm}\cdots\times \left[\tensor{\epsilon}{^{\nu_{1}\cdots \nu_{d+1-p}}_{a_d-p\cdots a_{d}]}}
+    \left(\int\limits_{\mathcal{I}^+}\text{d}u \partial_u W_{\nu_{1}\cdots \nu_{d+1-p}} + \int\limits_{\mathcal{I}^-}\text{d}u \partial_u W_{\nu_{1}\cdots \nu_{d+1-p}} \right)\right|_{\text{No sum}}\nonumber
+%
+%
+%
+%
+%
+\end{align}
+
+Now we use the equations of motion, `$\text{d}*_M W= g^2 K~\Rightarrow~\partial_uW_{uri_3\cdots i_{d-p-1}}=\frac{g^2}{2}K_{ui_3\cdots i_{d-p-1}}$',
+\begin{align}
+    %
+%
+    P^+_\phi-P^-_\phi
+    &=\frac{2}{g^2}\oint\limits_{\mathbb{S}^d}
+    \text{d}^d\overrightharp{x}\frac{d!}{(d-p-1)!(p+1)!}
+    \phi_{[a_1\cdots a_{d-p-1}} |r|^d\sqrt{\left|g_S\right|}\times\cdots\\
+    &\hspace{3cm}\cdots\times \left[\tensor{\epsilon}{^{uri_3\cdots i_{d-p-1}}_{a_d-p\cdots a_{d}]}}\int\limits_{\mathbb{R}}\text{d}u\frac{g^2}{2}\left[K^+_{ui_3\cdots i_{d-p-1}}-K^-_{ui_3\cdots i_{d-p-1}}\right]\right|_{\text{No sum}}\nonumber
+    =
+    \\
+%
+%
+%
+    &= \oint\limits_{\mathbb{S}^d}
+    \text{d}^d\overrightharp{x}\frac{d!}{(d-p-1)!(p+1)!}
+    \phi_{[a_1\cdots a_{d-p-1}} \sqrt{\left|g_S\right|}\times\cdots\\
+    &\hspace{3cm}\cdots\times \left[\tensor{\epsilon}{^{uri_3\cdots i_{d-p-1}}_{a_d-p\cdots a_{d}]}}\sum\limits_{j=0}^{d-1}\partial_j\tensor{\left(\text{Sh}\left\{\mathcal{K}\right\}\right)}{^j_{i_3\cdots i_{d-p-1}}}\right|_{\text{No sum}}\nonumber
+\end{align}
+where we have used `$\int_\mathbb{R}\text{d}u\left(K_{ui_3\cdots i_{d-p-1}}^+-K_{ui_3\cdots i_{d-p-1}}^-\right)=\frac{1}{2c_{1,1}}\partial_j\tensor{\left(\text{Sh}\left\{\mathcal{K}\right\}\right)}{^j_{i_3\cdots i_{d-p-1}}}$'.
+
+
+Therefore,
+\begin{align}
+    P^+_\phi-P^-_\phi 
+    &= \frac{1}{2c_{1,1}}\oint\limits_{\mathbb{S}^d}
+    \text{d}^d\overrightharp{x}\frac{d!}{(d-p-1)!(p+1)!}
+    \phi_{[a_1\cdots a_{d-p-1}} \partial_j\tensor{\left(\text{Sh}\left\{\mathcal{K}\right\}\right)}{^{ji_3\cdots i_{d-p-1}}}
+    =
+    \\
+%
+%
+    &= \frac{1}{2c_{1,1}}\oint\limits_{\mathbb{S}^d}
+    \phi\wedge*_\mathbb{S}\left(*_\mathbb{S}\text{d}*_\mathbb{S}\text{Sh}\left\{\mathcal{K}\right\}\right)
+    =
+    \\
+%
+%
+    &= (-1)^{(p+1)(d+1)}\frac{1}{2c_{1,1}}\oint\limits_{\mathbb{S}^d}
+    \phi\wedge\text{d}*_\mathbb{S}\text{Sh}\left\{\mathcal{K}\right\}
+    =
+    \\
+%
+%
+    &= -(-1)^{(p+1)(d+1)}\frac{1}{2c_{1,1}}\oint\limits_{\mathbb{S}^d}
+    \text{d}\phi\wedge*_\mathbb{S}\text{Sh}\left\{\mathcal{K}\right\}
+    =
+    \\
+%
+%
+    &= -(-1)^{(p+1)(d+1)}\frac{1}{2c_{1,1}}\oint\limits_{\mathbb{S}^d}
+    \text{d}\phi\wedge\text{Sh}\left\{*_\mathbb{S}\mathcal{K}\right\}
+    =
+    \\  
+%
+%
+    &= -(-1)^{(p+1)(d+1)}\frac{1}{2c_{1,1}}\oint\limits_{\mathbb{S}^d}
+    \text{Sh}\left\{\text{d}\phi\right\}\wedge*_\mathbb{S}\mathcal{K}
+%
+%
+%
+%
+%
+%
+\end{align}
+where we have used that `$\mathcal{K}\in\Omega^{d-p}\left(\mathbb{S}^d\right)$'.
+
+This expression, however, is expressed in terms of the magnetic Goldstone mode, rather than the electric one. Therefore, to make contact with the SEA let's rewrite this expression:
+\begin{align}
+     P^+_\phi-P^-_\phi 
+    &=
+     -\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}\text{Sh}\left\{\text{d}\phi\right\}\wedge*_\mathbb{S}\mathcal{K} =
+     \\
+     &= -\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+     \text{Sh}\left\{
+     \left(
+     -\frac{4\pi}{e^2}*_{\mathbb{S}} \text{d}\theta
+     \right)
+     \right\}\wedge*_\mathbb{S}\mathcal{K} 
+     =
+     \\
+     &=-\frac{4\pi}{e^2}\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+     \text{Sh}\left\{
+     \text{d}\theta
+     \right\},
+     \wedge*^2_\mathbb{S}\mathcal{K} 
+\end{align}
+where we used
+equation \ref{eqn:MagDia_curv_rel} again.
+
+Let $*_\mathbb{S}\Tilde{\mathcal{J}}:=\frac{4\pi}{e^2} *_\mathbb{S}^2\mathcal{K}=\left(-1\right)^{(d-p)p}\frac{4\pi}{e^2}\mathcal{K}
+$, then,
+\begin{align}
+    P^+_\phi-P^-_\phi 
+     &= -\left(-1\right)^{(d-p)p}\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+     \text{Sh}\left\{
+     \text{d}\theta
+     \right\}
+     \wedge*_\mathbb{S}\Tilde{\mathcal{J}}
+\end{align}
+
+
+Therefore,
+\begin{align}    
+Q^+_\theta-Q^-_\theta +  (-1)^{p(d+p)}\left(P^+_\phi-P^-_\phi\right)  
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \left[
+    \text{d}\theta\wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \text{d}\theta\wedge*_\mathbb{S}\Tilde{\mathcal{J}}
+    \right]
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \text{d}\theta\wedge*_\mathbb{S}
+    \left(
+    \mathcal{N}-\mathcal{J}
+    -
+    \Tilde{\mathcal{J}}
+    \right)
+    =
+    \\
+    %
+    %
+    &=
+    iS_{\text{Eff}}^{\text{EM}}\left[\theta\right]~~~~~~\Box
+\end{align}
+
+Thus we close one of the diamond's edges.
+\end{document}

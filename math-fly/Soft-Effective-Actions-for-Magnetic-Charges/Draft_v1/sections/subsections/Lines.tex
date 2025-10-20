@@ -1,0 +1,647 @@
+\documentclass[../main.tex]{subfiles}
+\graphicspath{{\subfix{../images/}}}
+\begin{document}
+
+
+
+
+
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+\begin{figure}[H]
+  \centering
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+
+%Shape: Rectangle [id:dp4295306215655228] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 255; green, 0; blue, 4 }  ,fill opacity=0.3 ] (72.13,33.63) -- (600.8,33.63) -- (600.8,253.73) -- (72.13,253.73) -- cycle ;
+%Flowchart: Connector [id:dp7476825115485788] 
+\draw  [color={rgb, 255:red, 154; green, 1; blue, 1 }  ,draw opacity=1 ] (52,128.5) .. controls (52,109.17) and (67.67,93.5) .. (87,93.5) .. controls (106.33,93.5) and (122,109.17) .. (122,128.5) .. controls (122,147.83) and (106.33,163.5) .. (87,163.5) .. controls (67.67,163.5) and (52,147.83) .. (52,128.5) -- cycle ;
+%Flowchart: Connector [id:dp9186992594673191] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 255; green, 0; blue, 32 }  ,fill opacity=1 ] (217.47,100.3) .. controls (217.47,91.85) and (240.3,85) .. (268.47,85) .. controls (296.63,85) and (319.47,91.85) .. (319.47,100.3) .. controls (319.47,108.75) and (296.63,115.6) .. (268.47,115.6) .. controls (240.3,115.6) and (217.47,108.75) .. (217.47,100.3) -- cycle ;
+%Shape: Polygon Curved [id:ds45274127974278433] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 154; green, 0; blue, 0 }  ,fill opacity=1 ] (239.07,175.54) .. controls (218.21,174.69) and (216.78,81.26) .. (217.47,100.3) .. controls (218.15,119.34) and (317.87,119.06) .. (319.47,100.3) .. controls (321.07,81.54) and (315.07,169.83) .. (288.21,182.11) .. controls (261.35,194.4) and (259.92,176.4) .. (239.07,175.54) -- cycle ;
+
+%Shape: Circle [id:dp49481130404649254] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 154; green, 2; blue, 2 }  ,fill opacity=1 ] (432.85,137.62) .. controls (432.85,109.13) and (455.95,86.04) .. (484.43,86.04) .. controls (512.92,86.04) and (536.01,109.13) .. (536.01,137.62) .. controls (536.01,166.1) and (512.92,189.2) .. (484.43,189.2) .. controls (455.95,189.2) and (432.85,166.1) .. (432.85,137.62) -- cycle ;
+%Flowchart: Connector [id:dp0796134837889162] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 255; green, 0; blue, 32 }  ,fill opacity=1 ] (479.23,88.46) .. controls (479.23,87.12) and (481.56,86.04) .. (484.43,86.04) .. controls (487.31,86.04) and (489.63,87.12) .. (489.63,88.46) .. controls (489.63,89.8) and (487.31,90.89) .. (484.43,90.89) .. controls (481.56,90.89) and (479.23,89.8) .. (479.23,88.46) -- cycle ;
+
+%Straight Lines [id:da9535213172680368] 
+\draw [color={rgb, 255:red, 95; green, 53; blue, 53 }  ,draw opacity=1 ][line width=2.25]    (153.09,122.63) -- (192.75,123.16)(153.05,125.63) -- (192.71,126.16) ;
+\draw [shift={(203.73,124.8)}, rotate = 180.75] [fill={rgb, 255:red, 95; green, 53; blue, 53 }  ,fill opacity=1 ][line width=0.08]  [draw opacity=0] (14.29,-6.86) -- (0,0) -- (14.29,6.86) -- cycle    ;
+%Straight Lines [id:da7613947514630839] 
+\draw [color={rgb, 255:red, 95; green, 53; blue, 53 }  ,draw opacity=1 ][line width=2.25]    (353.09,121.97) -- (392.75,122.49)(353.05,124.97) -- (392.71,125.49) ;
+\draw [shift={(403.73,124.13)}, rotate = 180.75] [fill={rgb, 255:red, 95; green, 53; blue, 53 }  ,fill opacity=1 ][line width=0.08]  [draw opacity=0] (14.29,-6.86) -- (0,0) -- (14.29,6.86) -- cycle    ;
+
+% Text Node
+\draw (70.31,205.94) node [anchor=north west][inner sep=0.75pt]    {$\mathbb{S}^{d-1}$};
+% Text Node
+\draw (214.31,200.94) node [anchor=north west][inner sep=0.75pt]    {$\mathbb{S}^{d} \backslash \left\{\mathbb{B}^{d-1}\right\}$};
+% Text Node
+\draw (463.31,200.94) node [anchor=north west][inner sep=0.75pt]    {$\mathbb{S}^{d} \backslash \{0 \}$};
+
+
+\end{tikzpicture}
+
+
+\caption{$\cdot$}
+
+
+\label{}
+
+
+\end{figure}
+
+In this section our goal is to start With a set off topological operators, both Wilson and `t Hooft lines, and see that their product does indeed reproduce the SEA. 
+
+In mathematical form, our claim is the following:
+\begin{align}\label{eqn:MagDia_Lines_ToBeProven}
+\mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}\mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}
+    =\exp\left\{-S_{\text{Eff}}^{\text{EM}}\left[\theta\right]\right\}
+\end{align}
+Where `$\mathcal{W}_S$' are Wilson line-like contributions coming from the soft photons, where `$\mathcal{T}_S$' are `t Hooft line-like contributions coming from the soft photons; whereas `$\mathcal{W}_M$' are the traditional Wilson line contributions coming from the electrically charged matter and  `$\mathcal{T}_M$' are the usual `t Hooft line contributions coming from the magnetically charged matter.
+
+\subsubsection{Method 1.}\label{sec:MagDia_Lines_1}
+ in our first method, we will construct charged operators in the most direct manner: by laying electrically and magnetically charged currents, of appropriate dimension, from the past boundary, through the bulk, and all the way up to the future  boundary.
+ 
+  To be more precise, we will assume that the scattering process can be localized in the origin, and that outside the origin we may consider the particles be free; that is to say, we consider this approximation to he valid at least in order to describe IR physics, at leading order.
+  
+\paragraph{Electric Matter}\paragraph{}
+We start by laying out the electrically charged Wilson lines. The `$k$'-th  Wilson line can be expressed for Maxwell theory as:
+\begin{align}
+    U_k=\exp\left\{iQ_k\int_{{\gamma}_k}A\right \} 
+\end{align}
+ where `$\text{supp}\left(U_k\right)=\gamma_k$' can be thought of as the trajectory of an electrically charged particle being scattered.
+
+If we are scattering `$n$' electrically charged particles, and working under the previously described freedom assumption, we may collect their IR contribution into the following operator:
+\begin{align}\label{eqn:MagDia_Lines_1_WM}
+    \mathcal{W}_M:=\left[U_1\cdots U_n\right|_{\text{soft}}
+\end{align}
+where by soft we mean to say that we are interested in the leading IR behaviour.
+
+Now we will proceed to massage this expression, in order to get the electrical contribution to the SEA. To do that, let us parametrize the particles wordlines through a coordinate time `$x_0$':
+\begin{align}
+X^\mu_k\left(x^0\right)=\Big(x^0,\overrightharp{x}_k\left(x^0\right)\Big)
+\end{align}
+where `$\overrightharp{x}_k$' is a `($d+1$)'-dimensional vector.
+
+Now plug in this parametrization of an electrically charged particle's wordline into the expression of a single Wilson line:
+\begin{align}\label{eqn:MagDia_Lines_1_Uk}
+    U_k&=\exp\left\{i\eta_k Q_k\int\limits_0^{+\infty}\text{d}x^0    \frac{\text{d}x^\mu_k}{\text{d}x^0} A_\mu\left[ x_k\left( \eta_k x^0\right) \right]\right\}
+    =:
+    \\
+    &=:
+    \exp\left\{-i\int\limits_M\text{d}^{d+2}x    A_\mu( x)J^\mu_k (x)\right\}
+\end{align}
+ where to go from the first line to the second line we have used the following definition of an electric current:
+\begin{align}
+    J^\mu_k (x):=-\eta_k Q_k H\left(\eta_k x^0\right)\frac{\text{d}x^\mu_k}{\text{d}x^0}\delta^{(d+1)}\left(\overrightharp{x}-\overrightharp{x}_k\right)
+\end{align}
+where $H\left(x\right)$ is Heaviside's step function.
+
+Next we put all electric contributions back together by using \ref{eqn:MagDia_Lines_1_WM}, and plugging in \ref{eqn:MagDia_Lines_1_Uk}:
+\begin{align}
+    \mathcal{W}_M:=&\left[ U_1\cdots U_n\right|_{\text{soft}}=
+    \\
+    =&
+    \left[ 
+    \prod\limits_{k=1}^{n}
+    \exp\left\{-i\int\limits_M\text{d}^{d+2}x    A_\mu( x)J^\mu_k (x)\right\}
+    \right|_{\text{soft}}
+    =
+    \\
+    =&
+    \left[ 
+    \exp\left\{-i\int\limits_M\text{d}^{d+2}x    A_\mu( x)
+    \sum\limits_{k=1}^{n}
+    J^\mu_k (x)\right\}
+    \right|_{\text{soft}}
+    =:
+    \\
+    :=&
+    \left[ 
+    \prod\limits_{k=1}^{n}
+    \exp\left\{-i\int\limits_M\text{d}^{d+2}x    A_\mu( x)J^\mu (x)\right\}
+    \right|_{\text{soft}}
+\end{align}
+where we have gathered all electric currents into `$J^\mu:=\sum\limits_{k=1}^{n}J^\mu_k$'.
+
+ In order to make further progress,We need to explicitly evaluate this expression in the soft limit. To do this, we make use once more of the following decomposition,
+ \begin{align}
+A=:\hat{A}+\text{d}\theta
+\end{align}
+
+ Substituting it in,
+\begin{align}
+    \mathcal{W}_M:=&\exp\left\{-i\int\limits_M\text{d}^{d+2}x\nabla_\mu\theta J^\mu\right\}
+    =
+    \\
+    =&
+    \exp\left\{-i\int\limits_{\Sigma^+-\Sigma^-}\text{d}\Sigma^\mu\theta J_\mu\right\}\label{eqn:MagDia_lines_1_Wm_J}
+\end{align}
+ where, to go from the first line to the second line, we have integrated by parts, and exploited the fact that `$J^\mu|_{i^0}=0$'.
+
+With this we have attained one of the fourth ingredients of \ref{eqn:MagDia_Lines_ToBeProven}. Let's save it, put it aside for now, and continue by defining what we mean by the operator `$\mathcal{W}_S$'.
+
+ In order to define this operator, we must notice a crucial consequence of the soft charge conservation law: the fact that electric charge is conserved at every angle in that celestial sphere, necessarily implies that soft photons carry a non vanishing electric charge distribution. This may be seen from the following trivial gendanken experiment: imagine scattering two electrons that pierce the celestial sphere at the points `$0$' and `$+\infty$' as they go in; and the points `$1$' and `$-1$' as they come out. This scattering process has a non vanishing probability of occurring according to QED. How can this be if the law charge conservation every angle is to be upheld? The only solution is that when describing this process we have neglected the soft particles in the initial and final states; and that this soft particles carries a local charge distribution such that it cancels the one from the scattered electrons, and that it has vanishing global electric charge distribution. Given that the only massless particles present in our theory are photons, then, necessarily, this locally charged particles will be, precisely, the soft photons.
+
+ Given this insight into the behaviour of soft photons, we can readily define the electric current they carry, the \textit{soft} electric current:
+\begin{align}
+    J_\mu^S&=-\frac{1}{e^2}\left(*\text{d}*F\right)_\mu=
+    \\
+    &=
+    \frac{1}{e^2}\nabla^\nu F_{\mu\nu}
+\end{align}
+ such that it accounts for a local electric charge distribution which precisely cancels the hard matter's local electric charge distribution.
+
+ Once equipped with the current, getting an explicit expression for `$\mathcal{W}_S$'  is immediate:  all we have to do is take equation \ref{eqn:MagDia_lines_1_Wm_J} and make the `$J_\mu\rightarrow J_\mu^S$' substitution; in other words,
+\begin{align}
+    \mathcal{W}_S^{\text{tree}}:=&
+    % \exp\left\{-i\int\limits_M\text{d}^{d+2}x\nabla^\mu\theta J_\mu^S\right\}
+    \exp\left\{-i\int\limits_{\Sigma^+-\Sigma^-}\text{d}\Sigma^\mu\theta J^S_\mu\right\}
+    =
+    \\
+    =&
+    \exp\left\{-i\int\limits_{\Sigma^+-\Sigma^-}\text{d}\Sigma^\mu\theta \left(\frac{1}{e^2}\nabla^\nu F_{\mu\nu}\right)\right\}
+    % \exp\left\{-i\int\limits_M\text{d}^{d+2}x\nabla^\mu\theta \left(\frac{1}{e^2}\nabla^\nu F_{\mu\nu}\right)\right\}
+    =
+    \\
+    =&
+    \exp\left\{-\frac{i}{e^2}\int\limits_{\Sigma^+-\Sigma^-}\text{d}\Sigma^\nu\nabla^\mu\theta F_{\mu\nu}\right\}
+\end{align}
+where in the last line we have integrated by parts, and relabelled the indices.
+
+Now we are ready to combine both the electric hard and soft matter contributions into just one expression:
+\begin{align}
+    \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}
+    &=
+    \exp\left\{-\frac{i}{2g^2}\int\limits_{\Sigma^+-\Sigma^-}\text{d}\Sigma^\nu 
+    \left[\nabla^\mu\theta F_{\mu\nu}+e^2\theta J_\nu\right]
+    \right\}\label{eqn:MagDia_lines_1&3_WmWs}
+    =
+    \\
+    &=
+    \exp\left\{-\frac{i}{2g^2}\int\limits_{\mathcal{I}^+_--\mathcal{I}^-_+}\text{d}S^{\mu\nu}
+    \theta F_{\mu\nu}
+    \right\}
+    =
+    \\
+    &=
+    \exp\left\{-\frac{2i}{e^2}\int\limits_{\mathcal{I}^+_--\mathcal{I}^-_+}\text{d}^2z~
+    r^2\theta F_{ur}
+    \right\}
+    =
+    \\
+    &=
+    \exp\left\{-\frac{i}{e^2}\int\limits_{\mathcal{I}^+_--\mathcal{I}^-_+}
+    \theta\wedge* F
+    \right\}
+    =:
+    \\
+    &=:
+    \exp\left\{i
+    \left(Q^+_\theta-Q^-_\theta\right)
+    \right\}\label{eqn:MagDia_lines_1_WmWs}
+\end{align}
+where to go from the first to the second line, we integrated by parts, and used equations of motion to equate to zero the non boundary term.
+
+Being done with electric part of equation \ref{eqn:MagDia_Lines_ToBeProven}, let's now turn to the magnetic part.
+
+
+
+\paragraph{Magnetic Matter}\paragraph{}\label{sec:MagDia_Lines_1_MagMatter}
+The magnetic part of equation \ref{eqn:MagDia_Lines_ToBeProven} can be arrived at in a completely analogous way. All we need to do, is the following substitutions:
+\begin{align}
+    e&\rightarrow g\\
+    A&\rightarrow B\\
+    J&\rightarrow K\\
+    \theta&\rightarrow \phi\\
+    Q_k&\rightarrow P_k\\
+    Q^\pm&\rightarrow P^\pm\\
+    U_k&\rightarrow t_k\\
+    \mathcal{W}_{M}&\rightarrow \mathcal{T}_{M}\\
+    \mathcal{W}_{S}&\rightarrow \mathcal{T}_{S}
+\end{align}
+ thus leading to the analogous equation to \ref{eqn:MagDia_lines_1_WmWs}, namely,
+ \begin{align}
+     \mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}=\exp\left\{i
+    \left(P^+_\phi-P^-_\phi\right)
+    \right\}
+ \end{align}
+Nevertheless, we will proceed to do a full explicit derivation of this equation, just to put our claim on firmer ground.
+
+Let's start by laying out the magnetically charged `t Hooft lines. The `$k$'-th  `t Hooft line can be expressed, for Maxwell theory, as:
+\begin{align}
+    t_k=\exp\left\{iP_k\int_{\Tilde{\gamma}_k}B\right \}\\
+\end{align}
+ where `$\text{supp}\left(t_k\right)=\Tilde{\gamma}_k$' can be thought of as the trajectory of an magnetically charged particle being scattered.
+
+If we are scattering `$n$' magnetically charged particles, and working under the previously described freedom assumption, we may collect their IR contribution into the following operator:
+\begin{align}\label{eqn:MagDia_Lines_1_TM}
+    \mathcal{T}_M:=\left[t_1\cdots t_n\right|_{\text{soft}}
+\end{align}
+where by soft we mean to say that we are interested in the leading IR behaviour.
+
+Now we will proceed to massage this expression, in order to get the  magnetic contribution to the SEA. To do that, let us parametrize the particles wordlines through a coordinate time `$x_0$':
+\begin{align}
+X^\mu_k\left(x^0\right)=\Big(x^0,\overrightharp{x}_k\left(x^0\right)\Big)
+\end{align}
+where `$\overrightharp{x}_k$' is a `($d+1$)'-dimensional vector.
+
+Now plug in this parametrization of a magnetically charged particle's wordline into the expression of a single `t Hooft line:
+\begin{align}\label{eqn:MagDia_Lines_1_tk}
+    t_k&=\exp\left\{i\eta_k P_k\int\limits_0^{+\infty}\text{d}x^0    \frac{\text{d}x^\mu_k}{\text{d}x^0} B_\mu\left[ x_k\left( \eta_k x^0\right) \right]\right\}
+    =:
+    \\
+    &=:
+    \exp\left\{-i\int\limits_M\text{d}^{d+2}x    B_\mu( x)K^\mu_k (x)\right\}
+\end{align}
+where to go from the first line to the second line we have used the following definition of a magnetic current:
+\begin{align}
+    K^\mu_k (x):=-\eta_k P_k H\left(\eta_k x^0\right)\frac{\text{d}x^\mu_k}{\text{d}x^0}\delta^{(d+1)}\left(\overrightharp{x}-\overrightharp{x}_k\right)
+\end{align}
+where $H\left(x\right)$ is Heaviside's step function.
+
+
+Next we put all magnetic contributions back together by using \ref{eqn:MagDia_Lines_1_TM}, and plugging in \ref{eqn:MagDia_Lines_1_tk}:
+\begin{align}
+    \mathcal{T}_M:=&\left[ t_1\cdots t_n\right|_{\text{soft}}=
+    \\
+    =&
+    \left[ 
+    \prod\limits_{k=1}^{n}
+    \exp\left\{-i\int\limits_M\text{d}^{d+2}x    B_\mu( x)K^\mu_k (x)\right\}
+    \right|_{\text{soft}}
+    =
+    \\
+    =&
+    \left[ 
+    \exp\left\{-i\int\limits_M\text{d}^{d+2}x    B_\mu( x)
+    \sum\limits_{k=1}^{n}
+    K^\mu_k (x)\right\}
+    \right|_{\text{soft}}
+    =:
+    \\
+    :=&
+    \left[ 
+    \prod\limits_{k=1}^{n}
+    \exp\left\{-i\int\limits_M\text{d}^{d+2}x    B_\mu( x)K^\mu (x)\right\}
+    \right|_{\text{soft}}
+\end{align}
+where we have gathered all magnetic currents into $K^\mu:=\sum\limits_{k=1}^{n}K^\mu_k$.
+
+In order to make further progress,We need to explicitly evaluate this expression in the soft limit. To do this, we make use once more of the following decomposition,
+\begin{align}
+B=:\hat{B}+\text{d}\phi
+\end{align}
+
+ Substituting it in,
+\begin{align}
+    \mathcal{T}_M:=&\exp\left\{-i\int\limits_M\text{d}^{d+2}x\nabla_\mu\phi K^\mu\right\}
+    =
+    \\
+    =&
+    \exp\left\{-i\int\limits_{\Sigma^+-\Sigma^-}\text{d}\Sigma^\mu\phi K^\mu\right\}\label{eqn:MagDia_lines_1_Tm_J}
+\end{align}
+ where, to go from the first line to the second line, we have integrated by parts, and exploited the fact that `$K^\mu|_{i^0}=0$'.
+
+With this we have attained the third out of the four ingredients of \ref{eqn:MagDia_Lines_ToBeProven}. On to the last one, let's define what we mean by the operator `$\mathcal{T}_S$'.
+
+ In order to define this operator, we must notice a crucial consequence of the soft charge conservation law: the fact that magnetic charge is conserved at every angle in that celestial sphere, necessarily implies that soft photons carry a non vanishing magnetic charge distribution. This may be seen from the following trivial gendanken experiment: imagine scattering two magnetic monopoles that pierce the celestial sphere at the points `$0$' and `$+\infty$' as they go in; and the points `$1$' and `$-1$' as they come out. This scattering process has a non vanishing probability of occurring according to QED; but how can this be if the law charge conservation every angle is to be upheld? The only solution is that when describing this process we have neglected the soft particles in the initial and final states; and that this soft particles carries a local charge distribution such that it cancels the one from the scattered magnetic monopoles, and that it has vanishing global magnetic charge distribution. Given that the only massless particles present in our theory are photons, then, necessarily, this locally charged particles will be, precisely, the soft photons.
+
+ 
+ Given this insight into the behaviour of soft photons, we can readily define the magnetic current they carry, the \textit{soft} magnetic current:
+\begin{align}
+    K_\mu^S&=-\frac{1}{g^2}\left(*\text{d}*W\right)_\mu=
+    \\
+    &=
+    \frac{1}{g^2}\nabla^\nu W_{\mu\nu}
+\end{align}
+such that it accounts for a local magnetic charge distribution which precisely cancels the hard matter's local magnetic charge distribution.
+
+ Once equipped with the current, getting an explicit expression for `$\mathcal{W}_S$'  is immediate:  all we have to do is take equation \ref{eqn:MagDia_lines_1_Tm_J} and make the `$K_\mu\rightarrow K_\mu^S$' substitution; in other words,
+\begin{align}
+    \mathcal{T}_S^{\text{tree}}:=&\exp\left\{-i\int\limits_M\text{d}^{d+2}x\nabla^\mu\phi K_\mu^S\right\}
+    =
+    \\
+    =&
+    \exp\left\{-i\int\limits_M\text{d}^{d+2}x\nabla^\mu\phi \left(\frac{1}{g^2}\nabla^\nu W_{\mu\nu}\right)\right\}
+    =
+    \\
+    =&
+    \exp\left\{-\frac{i}{g^2}\int\limits_{\Sigma^+-\Sigma^-}\text{d}\Sigma^\nu\nabla^\mu\phi W_{\mu\nu}\right\}
+\end{align}
+where in the last line we have integrated by parts, and relabelled the indices.
+
+Now we are ready to combine both the magnetic hard and soft matter contributions into just one expression:
+\begin{align}
+    \mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}
+    &=
+    \exp\left\{-\frac{i}{2g^2}\int\limits_{\Sigma^+-\Sigma^-}\text{d}\Sigma^\nu 
+    \left[\nabla^\mu\phi W_{\mu\nu}+g^2\phi K_\nu\right]
+    \right\}
+    =
+    \\
+    &=
+    \exp\left\{-\frac{i}{2g^2}\int\limits_{\mathcal{I}^+_--\mathcal{I}^-_+}\text{d}S^{\mu\nu}
+    \phi W_{\mu\nu}
+    \right\}
+    =
+    \\
+    &=
+    \exp\left\{-\frac{2i}{g^2}\int\limits_{\mathcal{I}^+_--\mathcal{I}^-_+}\text{d}^2z~
+    r^2\phi W_{ur}
+    \right\}
+    =
+    \\
+    &=
+    \exp\left\{-\frac{i}{g^2}\int\limits_{\mathcal{I}^+_--\mathcal{I}^-_+}
+    \phi\wedge* W
+    \right\}
+    =:
+    \\
+    &=:
+    \exp\left\{i
+    \left(P^+_\phi-P^-_\phi\right)
+    \right\}\label{eqn:MagDia_lines_1_TmTs}
+\end{align}
+where to go from the first to the second line, we integrated by parts, and used equations of motion to equate to zero the non boundary term.
+
+
+Being done with both the electric, \ref{eqn:MagDia_lines_1_WmWs}, and magnetic, \ref{eqn:MagDia_lines_1_TmTs}, parts of equation \ref{eqn:MagDia_Lines_ToBeProven}, let's now put both contributions together.
+
+\paragraph{Electric and Magnetic Matter}\label{pa:MagDia_lines_1_ElMag}
+\paragraph{}
+The end after derivation is now in clear sight, putting equations \ref{eqn:MagDia_lines_1_WmWs} and \ref{eqn:MagDia_lines_1_TmTs} together,
+\begin{align}
+    \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}
+    \mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}&= 
+    \exp\left\{i
+    \left(Q^+_\theta-Q^-_\theta\right)
+    \right\}\exp\left\{i
+    \left(P^+_\phi-P^-_\phi\right)
+    \right\}=\\
+    &= \exp\left\{i
+    \left(Q^+_\theta-Q^-_\theta+P^+_\phi-P^-_\phi\right)
+    \right\}
+\end{align}
+and now it becomes apparent  what the relationship of the right hand side to the SEA is;  by using the results from section \ref{subs:MagDia_ChargesToSEA},
+\begin{align}
+    \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}
+    \mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}
+    &= \exp\left\{i
+    \left(Q^+_\theta-Q^-_\theta+P^+_\phi-P^-_\phi\right)
+    \right\}\\
+    &\therefore \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}\mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}
+    =\exp\left\{-S_{\text{Eff}}^{\text{EM}}\left[\theta\right]\right\}~~~~~~\Box
+\end{align}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Method 2.}
+In our second method,Rather than talking about currents, that have support in the bulk, we will derive equation \ref{eqn:MagDia_Lines_ToBeProven} while doing no explicit mention of the bulk. To be more precise, we will lay again the Wilson lines, but this time do so  directly in the Celestial Sphere only.
+\paragraph{Electric Matter.}\paragraph{}
+Let us again start with the Wilson lines. Again, in this setup we are laying our Wilson lines entirely within the Celestial Sphere, that is to say,
+\begin{align}
+    U_k=\exp\left\{iQ_k\int\limits_{{C}_k}\text{d}x^aA_a\right\}
+\end{align}
+ where `$C_k\subset\mathbb{S}^d$'.
+
+Doing the same decomposition as in the previous sections
+\begin{align}
+    A=:\hat{A}+\text{d}\theta
+\end{align}
+ we find the following expression for the leading soft part of the `$k$'-th Wilson line,
+\begin{align}
+    U_k|_{\text{soft}}&=
+    \exp\left\{iQ_k\int\limits_{{C}_k}\text{d}x^a\partial_a\theta\right\}
+    =
+    \\
+    &=
+    \exp\left\{iQ_k\left[\theta\left(x_k\right)-\theta\left(x_0\right)\right]\right\}
+\end{align}
+where in the second line we have used that the Wilson line is contained within the sphere; i.e., `$C_k\subset\mathbb{S}^d~~\Longrightarrow~~x_0\in\mathbb{S}^d,~x_k\in\mathbb{S}^d$'.
+
+Combining the contributions coming from all the `$n$'  electrically charged particles, we are taking an expression for `$\mathcal{W}_M$':
+\begin{align}
+    \mathcal{W}_M:=&\left[ U_1\cdots U_n\right|_{\text{soft}}
+    =
+    \\
+    =&
+    \prod\limits_{k=1}^n\exp\left\{iQ_k\left[\theta\left(x_k\right)-\theta\left(x_0\right)\right]\right\}
+    =
+    \\
+    =&
+    \exp\left\{i\sum\limits_{k=1}^n Q_k\left[\theta\left(x_k\right)-\theta\left(x_0\right)\right]\right\}
+    =
+    \\
+    =&
+    \exp\left\{i\sum\limits_{k=1}^n Q_k\theta\left(x_k\right)-i\theta\left(x_0\right)\sum\limits_{k=1}^n Q_k\right\}
+\end{align}
+ where we noticed that the second term in the last line above must vanish due to total charge conservation,
+$\sum\limits_{k=1}^n Q_k=0$, hence,
+\begin{align}
+    \mathcal{W}^{\text{tree}}_M=
+    \exp\left\{i\sum\limits_{k=1}^n Q_k\theta\left(x_k\right)\right\}
+\end{align}
+which we may re-express as,
+\begin{align}
+    \mathcal{W}^{\text{tree}}_M=
+    \exp\left\{i\oint_{\mathbb{S}^d}\text{d}^dx~{\rho_M}\left(x\right)\theta\left(x\right)\right\}
+\end{align}
+ where $\rho_M\left(x\right):=\sum\limits_{k=1}^n Q_k\delta^{(d)}\left(x-x_k\right)$ is the heart matter's electric charge distribution.
+
+ Given this, obtaining an expression for the analogous soft operator is a trivial matter,
+\begin{align}
+    \mathcal{W}_S^{\text{tree}}:=\exp\left\{i\oint_{\mathbb{S}^d}\text{d}^dx~{\rho_S}\left(x\right)\theta\left(x\right)\right\}
+\end{align}
+such that $\mathcal{W}_M^{\text{tree}}=\mathcal{W}_S^{\text{tree}}|_{{\rho_S}={\rho}_M}$. 
+
+Putting both contributions together,
+\begin{align}
+    \mathcal{W}_S^{\text{tree}}\mathcal{W}^{\text{tree}}_M=
+    \exp\left\{i\oint_{\mathbb{S}^d}\text{d}^dx~{\rho_{\text{total}}}\left(x\right)\theta\left(x\right)\right\}
+\end{align}
+where `$\rho_{\text{total}}=\rho_S+\rho_M$'.
+
+Furthermore, this is, by construction, a charge density weighted by the electric Goldstone mode
+`$\theta$',  therefore,
+\begin{align}
+    \mathcal{W}_S^{\text{tree}}\mathcal{W}^{\text{tree}}_M&=
+    \exp\left\{i\oint_{\mathbb{S}^d}\text{d}^dx~{\rho_{\text{total}}}\left(x\right)\theta\left(x\right)\right\}=:\\
+     \\
+    &=:
+    \exp\left\{i
+    \left(Q^+_\theta-Q^-_\theta\right)
+    \right\}\label{eqn:MagDia_lines_2_WmWs}
+\end{align}
+And with this, we are finished with the electric part of this derivation -- let's move on to the magnetic side of things.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\paragraph{Magnetic Matter.}\paragraph{}
+ As in the previous section, the magnetic part of equation \ref{eqn:MagDia_Lines_ToBeProven} can be arrived at in a completely analogous way. All we need to do, is the following substitutions:
+\begin{align}
+    e&\rightarrow g\\
+    A&\rightarrow B\\
+    J&\rightarrow K\\
+    \theta&\rightarrow \phi\\
+    Q_k&\rightarrow P_k\\
+    Q^\pm&\rightarrow P^\pm\\
+    U_k&\rightarrow t_k\\
+    \mathcal{W}_{M}&\rightarrow \mathcal{T}_{M}\\
+    \mathcal{W}_{S}&\rightarrow \mathcal{T}_{S}
+\end{align}
+ thus leading to the analogous equation to \ref{eqn:MagDia_lines_2_WmWs}, namely,
+ \begin{align}
+     \mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}=\exp\left\{i
+    \left(P^+_\phi-P^-_\phi\right)
+    \right\}
+ \end{align}
+Nevertheless, again, we will proceed to do a full explicit derivation of this equation, just to put our claim on firmer ground.
+
+Again, in this setup we are laying our `t Hooft lines entirely within the Celestial Sphere, that is to say,
+\begin{align}
+    t_k=\exp\left\{iP_k\int\limits_{\Tilde{C}_k}\text{d}x^aB_a\right\}
+\end{align}
+ where `$\Tilde{C}_k\subset\mathbb{S}^d$'.
+
+Doing the same decomposition as in the previous sections
+\begin{align}
+    B=:\hat{B}+\text{d}\phi
+\end{align}
+ we find the following expression for the leading soft part of the `$k$'-th Wilson line,
+\begin{align}
+    t_k|_{\text{soft}}&=
+    \exp\left\{iP_k\int\limits_{\Tilde{C}_k}\text{d}x^a\partial_a\phi\right\}
+    =
+    \\
+    &=
+    \exp\left\{iP_k\left[\phi\left(x_k\right)-\phi\left(x_0\right)\right]\right\}
+\end{align}
+where in the second line we have used that the Wilson line is contained within the sphere; i.e., `$\Tilde{C}_k\subset\mathbb{S}^d~~\Longrightarrow~~x_0\in\mathbb{S}^d,~x_k\in\mathbb{S}^d$'.
+
+Combining the contributions coming from all the `$n$'  electrically charged particles, we are taking an expression for `$\mathcal{T}_M$':
+\begin{align}
+    \mathcal{T}_M:=&\left[ t_1\cdots t_n\right|_{\text{soft}}
+    =
+    \\
+    =&
+    \prod\limits_{k=1}^n\exp\left\{iP_k\left[\phi\left(x_k\right)-\phi\left(x_0\right)\right]\right\}
+    =
+    \\
+    =&
+    \exp\left\{i\sum\limits_{k=1}^n P_k\left[\phi\left(x_k\right)-\phi\left(x_0\right)\right]\right\}
+    =
+    \\
+    =&
+    \exp\left\{i\sum\limits_{k=1}^n P_k\phi\left(x_k\right)-i\phi\left(x_0\right)\sum\limits_{k=1}^n P_k\right\}
+\end{align}
+ where we noticed that the second term in the last line above must vanish due to magnetic total charge conservation,
+$\sum\limits_{k=1}^n P_k=1$, hence,
+\begin{align}
+    \mathcal{T}_M=
+    \exp\left\{i\sum\limits_{k=1}^n P_k\phi\left(x_k\right)\right\}
+\end{align}
+which we may re-express as,
+\begin{align}
+    \mathcal{T}^{\text{tree}}_M=
+    \exp\left\{i\oint_{\mathbb{S}^d}\text{d}^dx~{\Tilde{\rho}_M}\left(x\right)\phi\left(x\right)\right\}
+\end{align}
+ where $\Tilde{\rho}_M\left(x\right):=\sum\limits_{k=1}^n P_k\delta^{(d)}\left(x-x_k\right)$ is the heart matter's magnetic charge distribution.
+
+ Given this, obtaining an expression for the analogous soft operator is a trivial matter,
+\begin{align}
+    \mathcal{T}_S^{\text{tree}}:=\exp{\left\{i\oint_{\mathbb{S}^d}\text{d}^dx~\Tilde{\rho}_S\left(x\right)\phi\left(x\right)\right\}}
+\end{align}
+such that $\mathcal{T}_M^{\text{tree}}=\mathcal{T}_S^{\text{tree}}|_{\Tilde{\rho_S}=\Tilde{\rho}_M}$.
+
+Putting both contributions together,
+\begin{align}
+    \mathcal{T}_S^{\text{tree}}\mathcal{T}^{\text{tree}}_M=
+    \exp\left\{i\oint_{\mathbb{S}^d}\text{d}^dx~{\rho_{\text{total}}}\left(x\right)\phi\left(x\right)\right\}
+\end{align}
+where `$\rho_{\text{total}}=\rho_S+\rho_M$'.
+
+Furthermore, this is, by construction, a charge density weighted by the magnetic Goldstone mode
+`$\phi$',  therefore,
+\begin{align}
+    \mathcal{T}_S^{\text{tree}}\mathcal{T}^{\text{tree}}_M&=
+    \exp\left\{i\oint_{\mathbb{S}^d}\text{d}^dx~{\Tilde{\rho}_{\text{total}}}\left(x\right)\phi\left(x\right)\right\}=:\\
+     \\
+    &=:
+    \exp\left\{i
+    \left(P^+_\phi-P^-_\phi\right)
+    \right\}\label{eqn:MagDia_lines_2_TmTs}
+\end{align}
+On the magnetic side being over, as well, it's time to wrap up this derivation.
+
+\paragraph{Electric and Magnetic Matter}
+\paragraph{}
+We have set up things in such a way that now everything follows in the exact same way as in \ref{pa:MagDia_lines_1_ElMag}. In any case, we write this again for the reader's convenience.
+
+The end after derivation is now in clear sight, putting equations \ref{eqn:MagDia_lines_2_WmWs} and \ref{eqn:MagDia_lines_2_TmTs} together,
+\begin{align}
+    \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}
+    \mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}&= 
+    \exp\left\{i
+    \left(Q^+_\theta-Q^-_\theta\right)
+    \right\}\exp\left\{i
+    \left(P^+_\phi-P^-_\phi\right)
+    \right\}=\\
+    &= \exp\left\{i
+    \left(Q^+_\theta-Q^-_\theta+P^+_\phi-P^-_\phi\right)
+    \right\}
+\end{align}
+and now it becomes apparent  what the relationship of the right hand side to the SEA is;  by using the results from section \ref{subs:MagDia_ChargesToSEA},
+\begin{align}
+    \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}
+    \mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}
+    &= \exp\left\{i
+    \left(Q^+_\theta-Q^-_\theta+P^+_\phi-P^-_\phi\right)
+    \right\}\\
+    &\therefore \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}\mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}
+    =\exp\left\{-S_{\text{Eff}}^{\text{EM}}\left[\theta\right]\right\}~~~~~~\Box
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Dyons as topological defects}
+
+ As in section \ref{subs:MagDia_LinesToSEA}, for the `$d=2$' case, a third alternative is available: treating the magnetic matter as topological defects. Therefore, in this setup, we lay our Wilson lines over `$M\backslash\Vec{C}$', rather than `$M$';  that is to say, our claim is the following,
+ \begin{align}
+     \left[\mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}\right|_{M\backslash\Vec{C}}
+     &=
+     \left[\mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}\mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}\right|_{M}
+     =\\
+     &=:
+     \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}\mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}
+ \end{align}
+
+ 
+
+ Furthermore, we may realize that, topological defects or not,  the derivation of equation \ref{eqn:MagDia_lines_1&3_WmWs} in section \ref{sec:MagDia_Lines_1} still holds, thus:
+\begin{align}
+    \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}\mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}
+    &=
+    \exp\left\{-\frac{i}{2e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\partial_b\Vec{C}}\text{d}\Sigma^\nu 
+    \left[\nabla^\mu\theta F_{\mu\nu}+e^2\theta J_\nu\right]
+    \right\}
+    =
+    \\
+    &=
+    \exp\left\{-\frac{i}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\partial_b\Vec{C}}
+    \left[\text{d}\theta\wedge*_M F +e^2\theta \wedge*_MJ \right]
+    \right\}
+\end{align}
+ However, his is exactly the same term that we had in the
+`\textit{\textbf{From edges to the SEA}}', \ref{subs:MagDia_EdgesToSEA}, 
+topological
+derivation. Therefore, by using those results directly,
+\begin{align}
+    \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}\mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}
+    &=\exp\left\{i^2S_{\text{Eff}}^{\text{EM}}\left[\theta\right]\right\}\\
+    &\therefore \mathcal{W}_M^{\text{tree}}\mathcal{W}_S^{\text{tree}}\mathcal{T}_M^{\text{tree}}\mathcal{T}_S^{\text{tree}}
+    =\exp\left\{-S_{\text{Eff}}^{\text{EM}}\left[\theta\right]\right\}~~~~~~\Box
+\end{align}
+\end{document}

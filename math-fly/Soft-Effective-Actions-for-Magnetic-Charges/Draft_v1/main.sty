@@ -1,0 +1,573 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{main}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\usepackage[final]{pdfpages}
+\usepackage{slashed}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{epsfig}
+\usepackage{comment}
+\usepackage{cancel}
+\usepackage{bbm}
+\usepackage{array}
+\usepackage{color}
+\usepackage{framed}
+\usepackage{graphicx}
+\usepackage{mathrsfs}
+\usepackage{titlesec}
+\usepackage[dotinlabels]{titletoc}
+\usepackage{wrapfig}
+\usepackage[all]{xy}
+\usepackage{young}
+\usepackage[vcentermath]{youngtab}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true}
+\hypersetup{linkcolor=blue}
+\hypersetup{citecolor=purple}
+\hypersetup{urlcolor=blue}
+\numberwithin{equation}{section}
+\usepackage[utf8]{inputenc}
+\usepackage{slashed}
+% \usepackage{cite}
+\usepackage{mathtools}
+\usepackage{tcolorbox}
+\usepackage{upgreek}
+\tcbuselibrary{theorems}
+\usepackage{pifont}
+\usepackage{esint}
+\usepackage{appendix}
+\newcommand{\red}[1]{{\color{red}{#1}}}
+\newcommand{\blue}[1]{{\color{blue}{#1}}}
+\usepackage{dsfont}
+\usepackage{graphicx}
+\newif\ifMyEucal
+\DeclareOption{Eucal}{\MyEucaltrue}
+\DeclareOption{noEucal}{\MyEucalfalse}
+\ExecuteOptions{Eucal} 
+\ProcessOptions\relax
+\ifMyEucal
+    \RequirePackage{eucal}
+\fi
+
+\usepackage{empheq,fancybox,graphicx,multirow}
+\usepackage{esint}
+\usepackage{appendix}
+\usepackage{mathabx}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%---------------------SOME DEFINITIONS---------------------%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%---------------------GREEK LETTERS---------------------%%%%%%%%%%%%%%%%
+\def\a{{\alpha}}
+\def\b{{\beta}}
+\def\c{{\gamma}}
+\def\g{{\gamma}}
+\def\d{{\delta}}
+\def\e{{\epsilon}}
+\def\ve{{\varepsilon}}
+\def\s{{\sigma}}
+\def\k{{\kappa}}
+\def\o{{\omega}}
+\def\l{{\lambda}}
+\def\t{{\theta}}
+\def\vt{{\vartheta}}
+\def\T{{\Theta}}
+\def\G{{\Gamma}}
+\def\O{{\Omega}}
+\def\L{{\Lambda}}
+\def\S{{\Sigma}}
+%%%%%%%%%%%%%%%%---------------------SMALL UPGREEK LETTERS---------------------%%%%%%%%%%%%%%%%
+\def\ua{{\upalpha}}
+\def\ub{{\upbeta}}
+\def\uc{{\upgamma}}
+\def\ud{{\updelta}}
+\def\ue{{\upepsilon}}
+\def\uve{{\upvarepsilon}}
+\def\us{{\upsigma}}
+\def\uk{{\upkappa}}
+\def\uo{{\upomega}}
+\def\ul{{\uplambda}}
+\def\ut{{\uptheta}}
+\def\uvt{{\upvartheta}}
+\def\ug{{\upgamma}}
+\def\ul{{\uplambda}}
+%%%%%%%%%%%%%%%%---------------------CAPITAL UPGREEK LETTERS---------------------%%%%%%%%%%%%%%%%
+\def\Ua{{\Upalpha}}
+\def\Ub{{\Upbeta}}
+\def\Uc{{\Upgamma}}
+\def\Ud{{\Updelta}}
+\def\Ue{{\Upepsilon}}
+\def\Us{{\Upsigma}}
+\def\Uk{{\Upkappa}}
+\def\Uo{{\Upomega}}
+\def\Ul{{\Uplambda}}
+\def\Ut{{\Uptheta}}
+\def\Ug{{\Upgamma}}
+\def\Ul{{\Uplambda}}
+%%%%%%%%%%%%%%%%---------------------BARRED LETTERS---------------------%%%%%%%%%%%%%%%
+\def\bz{{\bar z}}
+\def\bve{{\bar \ve}}
+\def\be{{\bar \epsilon}}
+\def\by{{\bar y}}
+\def\bx{{\bar x}}
+\def\bw{{\bar w}}
+\def\bv{{\bar v}}
+\def\bu{{\bar u}}
+\def\bpsi{\bar{\psi}}
+\def\bphi{\bar{\phi}}
+\def\bt{{\bar \theta}}
+%%%%%%%%%%%%%%%%---------------------HATTED LETTERS---------------------%%%%%%%%%%%%%%%
+\def\hh{{\hat h}}
+\def\hx{{\hat x}}
+\def\hp{{\hat p}}
+\def\hve{{\hat \varepsilon}}
+%%%%%%%%%%%%%%%%---------------------DOTTED LETTERS---------------------%%%%%%%%%%%%%%%
+\def\da{{\dot \a}}
+\def\db{{\dot \beta}}
+\def\dc{{\dot \gamma}}
+\def\dd{{\dot \delta}}
+%%%%%%%%%%%%%%%%---------------------MATHCAL LETTERS---------------------%%%%%%%%%%%%%%%
+\def\CA{{\mathcal A}}
+\def\CB{{\mathcal B}}
+\def\CC{{\mathcal C}}
+\def\CD{{\mathcal D}}
+\def\CE{{\mathcal E}}
+\def\CF{{\mathcal F}}
+\def\CG{{\mathcal G}}
+\def\CH{{\mathcal H}}
+\def\CI{{\mathcal I}}
+\def\ci{{\mathscr I}}
+\def\ip{${\mathscr I}^+$}
+\def\CJ{{\mathcal J}}
+\def\CK{{\mathcal K}}
+\def\CL{{\mathcal L}}
+\def\CM{{\mathcal M}}
+\def\CN{{\mathcal N}}
+\def\CO{{\mathcal O}}
+\def\Or{{\mathcal O}}
+\def\CP{{\mathcal P}}
+\def\CQ{{\mathcal Q}}
+\def\CR{{\mathcal R}}
+\def\CS{{\mathcal S}}
+\def\cs{${\mathcal S}$}
+\def\CT{{\mathcal T}}
+\def\CU{{\mathcal U}}
+\def\CV{{\mathcal V}}
+\def\CW{{\mathcal W}}
+\def\CX{{\mathcal X}}
+\def\CY{{\mathcal Y}}
+\def\CZ{{\mathcal Z}}
+\def\Or{{\mathcal O}}
+\def\A{{\mathcal A}}
+\def\F{{\mathcal F}}
+\def\cl{{\mathcal L}}
+\def\cd{{\mathcal D}}
+%%%%%%%%%%%%%%%%---------------------MATHSCR LETTERS---------------------%%%%%%%%%%%%%%
+\def\SA{{\mathscr A}}
+\def\SB{{\mathscr B}}
+\def\SC{{\mathscr C}}
+\def\SD{{\mathscr D}}
+\def\SE{{\mathscr E}}
+\def\SF{{\mathscr F}}
+\def\SG{{\mathscr G}}
+\def\SH{{\mathscr H}}
+\def\SI{{\mathscr I}}
+\def\ci{{\mathscr I}}
+\def\SJ{{\mathscr J}}
+\def\SK{{\mathscr K}}
+\def\SL{{\mathscr L}}
+\def\SM{{\mathscr M}}
+\def\SN{{\mathscr N}}
+\def\SO{{\mathscr O}}
+\def\SP{{\mathscr P}}
+\def\SQ{{\mathscr Q}}
+\def\SR{{\mathscr R}}
+\def\SS{{\mathscr S}}
+\def\ST{{\mathscr T}}
+\def\SU{{\mathscr U}}
+\def\SV{{\mathscr V}}
+\def\SW{{\mathscr W}}
+\def\SX{{\mathscr X}}
+\def\SY{{\mathscr Y}}
+\def\SZ{{\mathscr Z}}
+%%%%%%%%%%%%%%%%-------------------MATHFRAC LETTERS---------------------%%%%%%%%%%%%%%%%%%%%
+\def\mfa{{\mathfrak A}}
+\def\mfb{{\mathfrak B}}
+\def\mfc{{\mathfrak C}}
+\def\mfd{{\mathfrak D}}
+\def\mfe{{\mathfrak E}}
+\def\mfF{{\mathfrak F}}
+\def\mfG{{\mathfrak G}}
+\def\mfg{{\mathfrak g}}
+\def\mfh{{\mathfrak H}}
+\def\mfi{{\mathfrak I}}
+\def\mfj{{\mathfrak J}}
+\def\mfk{{\mathfrak K}}
+\def\mfl{{\mathfrak L}}
+\def\mfm{{\mathfrak M}}
+\def\mfn{{\mathfrak N}}
+\def\mfo{{\mathfrak O}}
+\def\mfp{{\mathfrak P}}
+\def\mfq{{\mathfrak Q}}
+\def\mfr{{\mathfrak R}}
+\def\mfs{{\mathfrak S}}
+\def\mft{{\mathfrak T}}
+\def\mfu{{\mathfrak U}}
+\def\mfv{{\mathfrak V}}
+\def\mfw{{\mathfrak W}}
+\def\mfx{{\mathfrak X}}
+\def\mfy{{\mathfrak Y}}
+\def\mfz{{\mathfrak Z}}
+%%%%%%%%%%%%%%%%---------------------DOUBLE STROKE LETTERS---------------------%%%%%%%%%%%%%%%%%%%%%%%% 
+\def\maa{{\mathbb A}}
+\def\mbb{{\mathbb B}}
+\def\mcc{{\mathbb C}}
+\def\mdd{{\mathbb D}}
+\def\mee{{\mathbb E}}
+\def\mff{{\mathbb F}}
+\def\mgg{{\mathbb G}}
+\def\mhh{{\mathbb H}}
+\def\mii{{\mathbb I}}
+\def\mjj{{\mathbb J}}
+\def\mkk{{\mathbb K}}
+\def\mll{{\mathbb L}}
+\def\mmm{{\mathbb M}}
+\def\mnn{{\mathbb N}}
+\def\moo{{\mathbb O}}
+\def\mss{{\mathbb S}}
+\def\mqq{{\mathbb Q}}
+\def\mrr{{\mathbb R}}
+\def\mtt{{\mathbb T}}
+\def\mzz{{\mathbb Z}}
+%%%%%%%%%%%%%%%%---------------------SMALL MATHSF LETTERS---------------------%%%%%%%%%%%%%%%%%%%%%%%% 
+\def\msa{{\mathsf a}}
+\def\msb{{\mathsf b}}
+\def\msc{{\mathsf c}}
+\def\msd{{\mathsf d}}
+\def\mse{{\mathsf e}}
+\def\msf{{\mathsf f}}
+\def\msg{{\mathsf g}}
+\def\msh{{\mathsf h}}
+\def\msi{{\mathsf i}}
+\def\msj{{\mathsf j}}
+\def\msk{{\mathsf k}}
+\def\msl{{\mathsf l}}
+\def\msm{{\mathsf m}}
+\def\msn{{\mathsf n}}
+\def\mso{{\mathsf o}}
+\def\msp{{\mathsf p}}
+\def\msq{{\mathsf q}}
+\def\msr{{\mathsf r}}
+\def\mst{{\mathsf t}}
+\def\msu{{\mathsf u}}
+\def\msv{{\mathsf v}}
+\def\msw{{\mathsf w}}
+\def\msx{{\mathsf x}}
+\def\msy{{\mathsf y}}
+\def\msz{{\mathsf z}}
+%%%%%%%%%%%%%%%%---------------------CAPITAL MATHSF LETTERS---------------------%%%%%%%%%%%%%%%%%%%%%%%% 
+\def\msA{{\mathsf A}}
+\def\msB{{\mathsf B}}
+\def\msC{{\mathsf C}}
+\def\msD{{\mathsf D}}
+\def\msE{{\mathsf E}}
+\def\msF{{\mathsf F}}
+\def\msG{{\mathsf G}}
+\def\msH{{\mathsf H}}
+\def\msI{{\mathsf I}}
+\def\msJ{{\mathsf J}}
+\def\msK{{\mathsf K}}
+\def\msL{{\mathsf L}}
+\def\msM{{\mathsf M}}
+\def\msN{{\mathsf N}}
+\def\msO{{\mathsf O}}
+\def\msP{{\mathsf P}}
+\def\msQ{{\mathsf Q}}
+\def\msR{{\mathsf R}}
+\def\msT{{\mathsf T}}
+\def\msU{{\mathsf U}}
+\def\msV{{\mathsf V}}
+\def\msW{{\mathsf W}}
+\def\msX{{\mathsf X}}
+\def\msY{{\mathsf Y}}
+\def\msZ{{\mathsf Z}}
+%%%%%%%%%%%%%%%%---------------------DERIVATIVE OPERATORS---------------------%%%%%%%%%%%%%%%%%%%%%%%%% 
+\newcommand{\td}[2]{\frac{d #1}{d #2}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\tdd}[2]{\frac{d^2 #1}{d #2^2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\def\p{\partial}
+%%%%%%%%%%%%%%%%---------------------QUANTUM OPERATIONS---------------------%%%%%%%%%%%%%%%%%%%%%%%%% 
+\newcommand{\avg}[1]{\langle \, #1\, \rangle}
+\newcommand{\bra}[1]{\langle \,#1 \, |}
+\newcommand{\ket}[1]{ | \, #1 \,\rangle}
+\newcommand{\braket}[2]{\langle \,#1\,|  \, #2\, \rangle}
+\newcommand{\tr}[1]{\text{tr} \left[ #1 \right]}
+%%%%%%%%%%%%%%%%---------------------MOST USEFUL COMMAND EVER---------------------%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\fixme}[1]{{\bf {\color{red}[#1]}}}
+\newcommand{\draftmode}{\usepackage[notref,notcite]{showkeys}}
+\providecommand*\showkeyslabelformat[1]{\normalfont\sffamily\footnotesize#1}
+%%%%%%%%%%%%%%%%---------------------SECTION AND PARAGRAPH TITLE FORMAT---------------------%%%%%%%%%%%%%%%%%%%
+\providecommand*\showkeyslabelformat[1]{\normalfont\sffamily\footnotesize#1}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+   \makeatletter
+  \let\over=\@@over \let\overwithdelims=\@@overwithdelims
+  \let\atop=\@@atop \let\atopwithdelims=\@@atopwithdelims
+  \let\above=\@@above \let\abovewithdelims=\@@abovewithdelims
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%nn
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3.25ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\bfseries}}
+\linespread{1.2}
+%%%%%%%%%%%%%%%%---------------------RANDOM COMMANDS---------------------%%%%%%%%%%%%%%%%%%%
+\newcommand{\hs}[1]{\mbox{hs$[#1]$}}
+\newcommand{\bif}[2]{\small\left(\!\!\begin{array}{c}#1 \\#2\end{array}\!\!\right)}
+\newcommand{\rom}[1]{\mathrm{#1}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\labell}[1]{\label{#1}}
+\newcommand{\labels}[1]{\label{#1}}
+\newcommand{\reef}[1]{(\ref{#1})}
+\newcommand{\unarray}[2]{\left(\!\!\begin{array}{c}#1\\#2\end{array}\!\!\right)}
+\newcommand{\matrixarray}[4]{\left(\!\!\begin{array}{cc}#1&#2\\#3&#4\end{array}\!\!\right)}
+\newcommand{\innerproductwith}[1]{\left<#1\right|}
+\newcommand\re[1]{{\text{Re}\,}\big(#1\big)}
+\newcommand\im[1]{{\text{Im}\,}\big(#1\big)}
+\definecolor{eqcolor}{RGB}{128, 0, 0}
+\newcommand{\eqcol}[1]{\begin{tcolorbox}[ams align,colback=gray!10!white,colframe=eqcolor]\begin{split}#1\end{split}\end{tcolorbox}}
+
+
+%%%%%%%%%%%%%%%%---------------------RANDOM DEFINITIONS---------------------%%%%%%%%%%%%%%%%%%%
+\def\eg{{e.g.}\ }
+\def\ie{{ i.e.}\ }
+\newcommand{\Tr}{\textrm{Tr}}
+\def\cs{{\CC\CS}}
+\def\wt{\widetilde}
+\def\res{\mathop{\text{Res}}\limits}
+\def\half{{1\over 2}}
+\newcommand{\dt}{{\text d}}
+\newcommand{\diag}{\textrm{diag}}
+\def\m{{(-1)}}
+\def\0{{(0)}}
+\def\1{{(1)}}
+\def\2{{(2)}}
+\def\3{{(3)}}
+\def\4{{(4)}}
+\def\+{{(+)}}
+\def\-{{(-)}}
+\def\mpp{{(\mp)}}
+\def\pmm{{(\pm)}}
+\def\bs{\boldsymbol}
+\def\vol{\text{vol}}
+\def\sub{\scriptscriptstyle}
+\def\n{\nabla}
+\def\<{\langle }
+\def\>{\rangle }
+\def\bw{{\bar w}}
+\def\H{\mathcal{H}}
+\def\sech{\mbox{sech}}
+\def\dim#1{\lbrack\!\lbrack #1 \rbrack\!\rbrack }
+\def\col{\text{\begin{footnotesize}$~{}^\circ_\circ~$\end{footnotesize}}}
+\def\ssc{\scriptscriptstyle}
+\def\[{\big[}
+\def\]{\big]}
+\def\ads{\text{AdS}}
+\def\cft{\text{CFT}}
+\newcommand{\lpy}[1]{\frac{\overleftarrow \p}{\p y^{#1}}}
+\newcommand{\rpy}[1]{\frac{\overrightarrow \p}{\p y^{#1}}}
+\newcommand{\lpz}[1]{\frac{\overleftarrow \p}{\p z^{#1}}}
+\newcommand{\rpz}[1]{\frac{\overrightarrow \p}{\p z^{#1}}}
+\newcommand{\lpby}[1]{\frac{\overleftarrow \p}{\p \by^{#1}}}
+\newcommand{\rpby}[1]{\frac{\overrightarrow \p}{\p \by^{#1}}}
+\newcommand{\lpbz}[1]{\frac{\overleftarrow \p}{\p \bz^{#1}}}
+\newcommand{\rpbz}[1]{\frac{\overrightarrow \p}{\p \bz^{#1}}}
+\def\so{\mathfrak{so}}
+\def\su{\mathfrak{su}}
+\def\sl{\mathfrak{sl}}
+\def\iso{\mathfrak{iso}}
+\def\ym{{\text{YM}}}
+\def\cl{\pounds}
+\def\w{\wedge}
+\def\md{{\mathbb d}}
+\def\mi{{\mathbb i}}
+\def\D{{\Delta}}
+\def\m{{\text m}}
+\def\cc{{\text{c.c.}}}
+\def\hc{{\text{c.t.}}}
+\def\la{{\langle}}
+\def\ra{{\rangle}}
+\def\tick{{\color{blue}{\checkmark}}}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{defn}{Definition}
+\newtheorem{prob}{Problem}
+\newtheorem{claim}{Claim}
+\newtheorem{coro}{Corollary}
+\newtheorem{ex}{Example}
+\newtheorem{ques}{Question}
+\newtheorem{note}{Note}
+\newtheorem{rmk}{Remark}
+\newtheorem{summ}{Summary}
+\newtheorem{exe}{Exercise}
+
+
+
+
+
+\newcommand{\spa}{\text{span}}
+\newcommand{\ima}{\text{Image}}
+\newcommand{\clos}{\text{clos}\,}
+\newcommand{\clin}{\text{clin}\,}
+
+
+
+
+
+
+\def\[{\big[}
+\def\]{\big]}
+\def\la{\langle}
+\def\ra{\rangle}
+\def\min{\text{min}}
+\def\adj{\text{adj}}
+\def\ci{{\mathcal I}}
+\def\del{\partial}
+\def\vp{\boldsymbol{p}}
+\def\vol{\e}
+\def\dt{{\msd}}
+
+\def\Th{{\Theta}}
+
+
+
+%%%%%%%%%%%%%%%%---------------------MATHBF LETTERS---------------------%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\def\BA{{\mathbf A}}
+\def\BB{{\mathbf B}}
+\def\BC{{\mathbf C}}
+\def\BD{{\mathbf D}}
+\def\BE{{\mathbf E}}
+\def\BF{{\mathbf F}}
+\def\BG{{\mathbf G}}
+\def\BH{{\mathbf H}}
+\def\BI{{\mathbf I}}
+\def\BJ{{\mathbf J}}
+\def\BK{{\mathbf K}}
+\def\BL{{\mathbf L}}
+\def\BM{{\mathbf M}}
+\def\BN{{\mathbf N}}
+\def\BO{{\mathbf O}}
+\def\BP{{\mathbf P}}
+\def\BQ{{\mathbf Q}}
+\def\BR{{\mathbf R}}
+\def\BS{{\mathbf S}}
+\def\BT{{\mathbf T}}
+\def\BU{{\mathbf U}}
+\def\BV{{\mathbf V}}
+\def\BW{{\mathbf W}}
+\def\BX{{\mathbf X}}
+\def\BY{{\mathbf Y}}
+\def\BZ{{\mathbf Z}}
+\def\Ba{{\mathbf a}}
+\def\Bb{{\mathbf b}}
+\def\Bc{{\mathbf c}}
+\def\Bd{{\mathbf d}}
+\def\Be{{\mathbf e}}
+\def\Bf{{\mathbf f}}
+\def\Bg{{\mathbf g}}
+\def\Bh{{\mathbf h}}
+\def\Bi{{\mathbf i}}
+\def\Bj{{\mathbf j}}
+\def\Bk{{\mathbf k}}
+\def\Bl{{\mathbf l}}
+\def\Bm{{\mathbf m}}
+\def\Bn{{\mathbf n}}
+\def\Bo{{\mathbf o}}
+\def\Bp{{\mathbf p}}
+\def\Bq{{\mathbf q}}
+\def\Br{{\mathbf r}}
+\def\Bs{{\mathbf s}}
+\def\Bt{{\mathbf t}}
+\def\Bu{{\mathbf u}}
+\def\Bv{{\mathbf v}}
+\def\Bw{{\mathbf w}}
+\def\Bx{{\mathbf x}}
+\def\By{{\mathbf y}}
+\def\Bz{{\mathbf z}}
+\def\Bdt{{\mathbf{d}}}
+\def\BOm{{\mathbf{\O}}}
+\def\Bom{{\mathbf{\o}}}
+\def\BTh{{\mathbf{\Theta}}}
+\def\Bth{{\mathbf{\theta}}}
+\def\BLa{{\mathbf{\Lambda}}}
+\def\Bsig{{\mathbf{\sigma}}}
+\def\Bka{{\mathbf{\kappa}}}
+\def\BCL{\mathbf{\CL}}
+
+%%%%%%%%%%%%%%%%---------------------MATHFRAK LETTERS---------------------%%%%%%%%%%%%%%%%%%%%%%%% 
+\def\mfJ{{\mathfrak J}}
+\def\mfS{{\mathfrak S}}
+\def\mfL{{\mathfrak L}}
+\def\mfD{{\mathfrak D}}
+\def\mfg{{\mathfrak g}}
+\def\mfF{{\mathfrak F}}
+
+%%%%%%%%%%%%%%%%---------------------RANDOM COMMANDS---------------------%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\Dt}{{\text D}}
+\newcommand{\CDt}{{D}^C}
+\def\cc{{\text{c.c.}}}
+\def\hc{{\text{h.c.}}}
+\def\YM{{\text{YM}}}
+\def\LT{{\text{LT}}}
+\def\qu{{\text{qu}}}
+\def\vac{{\text{vac}}}
+\def\out{{\text{out}}}
+\def\inn{{\text{in}}}
+\def\sign{{\text{sign}}}
+\def\id{\text{id}}
+\def\bg{\text{bg}}
+\def\mat{\text{mat}}
+\def\kin{\text{kin}}
+\def\inter{\text{inter}}
+\def\soft{\text{soft}}
+\def\rad{\text{rad}}
+\def\sign{\text{sign}}
+\def\tA{{\bar \msA}}
+\def\hA{{\hat \msA}}
+\def\tF{{\bar \msF}}
+\def\hF{{\hat \msF}}
+\def\Nfield{{N}}
+\def\edge{{\text{edge mode}}}
+\def\soft{{\text{soft eff}}}
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%----------------------END OF DEFINITIONS----------------------%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\endinput

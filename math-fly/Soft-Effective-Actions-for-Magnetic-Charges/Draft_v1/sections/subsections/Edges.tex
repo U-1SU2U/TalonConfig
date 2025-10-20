@@ -1,0 +1,1515 @@
+\documentclass[../main.tex]{subfiles}
+\graphicspath{{\subfix{../images/}}}
+\begin{document}
+
+
+We will now show how one can start with the bulk Maxwell action, with edge modes, and derive its boundary dual action, the EA, by studying the former's IR region.
+First, the bulk action with only electric matter is:
+\begin{align}
+    S_{\text{El}}\left[A\right]&= 
+    \int\limits_{M}\left[-\frac{1}{2e^2}F\wedge*_M F+(-1)^dA\wedge *_MJ\right]
+    +
+    \frac{1}{e^2}\int\limits_{\Sigma^+-\Sigma^-}A\wedge *_M F
+%
+%
+\end{align}
+
+
+We may include magnetic matter now through minimal coupling:
+\begin{align}
+    S_{\text{El}}\left[A,B\right]&= 
+    \int\limits_{M}\left[-\frac{1}{2e^2}F\wedge*_M F+(-1)^dA\wedge *_MJ
+    +(-1)^dB\wedge *_MK\right]
+    +\cdots\\
+    &\cdots+
+    \frac{1}{e^2}\int\limits_{\Sigma^+-\Sigma^-}A\wedge *_M F\nonumber
+%
+%
+\end{align}
+where `$B$' is the magnetic connection.
+It will be useful to enforce this explicitly at the
+level of the action by introducing a Lagrange
+multiplier term:
+\begin{align}
+    S_{\text{EM}}\left[A,B\right]:&= 
+    \int\limits_{M}
+    \left[
+    -\frac{1}{2e^2}F\wedge*_M F
+    +(-1)^dA\wedge *_MJ
+    +(-1)^dB\wedge *_MK
+    \right]
+    +\cdots
+    \\
+    &\cdots
+    %
+    +
+    %
+    \frac{1}{e^2}\int\limits_{\Sigma^+-\Sigma^-}A\wedge *_M F
+    %
+    +
+    %
+    \int\limits_{M}\lambda\wedge\left(\text{d}B+\frac{4\pi}{e^2}*_{M}\text{d}A\right)\nonumber
+\end{align}
+
+
+\subsubsection{Double potential trick.}
+
+We will now show that in the IR sector the bulk Maxwell action coupled to both electric and magnetic matter behaves like two copies of Maxwell coupled to a single kind of matter: one to electric matter only, the other to magnetic matter only. In other words:
+\begin{align}
+     S_{\text{EM}}\left[A,B\right]
+     \xRightarrow{\text{IR region}}
+      S_{\text{El}}\left[A\right]
+      +
+       S_{\text{Mag}}\left[B\right]
+\end{align}
+
+
+Let's proceed,
+\begin{align}
+    S_{\text{EM}}\left[A,B\right]:&= 
+    \int\limits_{M}
+    \left[
+    -\frac{1}{2e^2}F\wedge*_M F
+    +(-1)^dA\wedge *_MJ
+    +(-1)^dB\wedge *_MK
+    \right]
+    +\cdots
+    \\
+    &\cdots
+    %
+    +
+    %
+    \frac{1}{e^2}\int\limits_{\Sigma^+-\Sigma^-}A\wedge *_M F
+    %
+    +
+    %
+    \int\limits_{M}\lambda\wedge\left(\text{d}B+\frac{4\pi}{e^2}*_{M}\text{d}A\right)
+    =\nonumber
+    \\
+%
+%
+    &= 
+    \int\limits_{M}
+    \left[
+    -\frac{1}{2e^2}F\wedge*_M F
+    +(-1)^dA\wedge *_MJ
+    +(-1)^dB\wedge *_MK
+    \right]
+    +\cdots
+    \\
+    &\cdots
+    %
+    +
+    %
+    \frac{1}{e^2}\int\limits_{\Sigma^+-\Sigma^-}A\wedge *_M F
+    %
+    +
+    %
+    \int\limits_{M}\lambda\wedge\left(\text{d}B+\frac{4\pi}{e^2}*_{M}\text{d}A\right)
+    =\nonumber
+    \\
+%
+%
+    &= 
+    \int\limits_{M}
+    \left[
+    -\frac{1}{4e^2}F\wedge*_M F
+    -\frac{1}{4e^2}\frac{e^2}{g^2}W\wedge*_M W
+    +(-1)^dA\wedge *_MJ
+    +(-1)^dB\wedge *_MK
+    \right]
+    +\cdots
+    \\
+    &\cdots
+    %
+    +
+    %
+    \frac{1}{e^2}\int\limits_{\Sigma^+-\Sigma^-}
+    \left[
+    A\wedge *_M F
+    +(-1)^d B\wedge*_MW
+    \right]
+    %
+    +
+    %
+    \int\limits_{M}\lambda\wedge\left(\text{d}B+\frac{4\pi}{e^2}*_{M}\text{d}A\right)\nonumber
+%
+%
+\end{align}
+
+Let's reorder this expression a little bit,
+\begin{align}
+    S_{\text{EM}}\left[A,B\right]&= 
+    \int\limits_{M}
+    \left[
+    -\frac{1}{4e^2}F\wedge*_M F
+    +(-1)^dA\wedge *_MJ
+    \right]
+    %
+    +
+    %
+    \frac{1}{2e^2}\int\limits_{\Sigma^+-\Sigma^-}A\wedge *_M F
+    %
+    +\cdots\\ \nonumber
+    % 
+    &\cdots+
+    \int\limits_{M}
+    \left[
+    -\frac{1}{4g^2}W\wedge*_M W
+    +(-1)^dB\wedge *_MK
+    \right]
+    %
+    +
+    %
+    \frac{1}{2g^2}\int\limits_{\Sigma^+-\Sigma^-}B\wedge *_M W
+    %
+    +\cdots\\ \nonumber
+    % 
+    &\cdots+
+    \int\limits_{M}\lambda\wedge\left(\text{d}B+\frac{4\pi}{e^2}*_{M}\text{d}A\right)
+%
+%
+\end{align}
+
+The first (second) line already almost looks like Maxwell's action coupled to
+electric (magnetic) matter only. The only discrepancy being the extra `$\tfrac{1}{2}$' factors
+in the kinetic and edge mode terms. Since `$A$' and `$B$' are dynamical 
+fields and, hence, path integrated over, we may rescale them with impunity:
+\begin{align}
+    A&\rightarrow\sqrt{2}A\\
+    B&\rightarrow\sqrt{2}B
+\end{align}
+
+Therefore,
+\begin{align}
+    S_{\text{EM}}\left[A,B\right]&= 
+    \int\limits_{M}
+    \left[
+    -\frac{1}{2e^2}F\wedge*_M F
+    +
+    \sqrt{2}(-1)^dA\wedge *_MJ
+    \right]
+    %
+    +
+    %
+    \frac{1}{e^2}\int\limits_{\Sigma^+-\Sigma^-}A\wedge *_M F
+    %
+    +\cdots\\
+    % 
+    &\cdots+
+    \int\limits_{M}
+    \left[
+    -\frac{1}{2g^2}W\wedge*_M W
+    +
+    \sqrt{2}(-1)^dB\wedge *_MK
+    \right]
+    %
+    +
+    %
+    \frac{1}{g^2}\int\limits_{\Sigma^+-\Sigma^-}B\wedge *_M W
+    %
+    +\cdots\\\nonumber
+    % 
+    &\cdots+
+    \sqrt{2}
+    \int\limits_{M}\lambda\wedge\left(\text{d}B+\frac{4\pi}{e^2}*_{M}\text{d}A\right)\nonumber
+%
+%
+\end{align}
+
+Similarly, we may rescale the currents and the Lagrange multiplier,
+\begin{align}
+    J&\rightarrow\sqrt{2}J\\
+    K&\rightarrow\sqrt{2}K\\
+    \lambda&\rightarrow\sqrt{2}\lambda
+\end{align}
+
+Thus,
+\begin{align}
+    S_{\text{EM}}\left[A,B\right]&= 
+    \int\limits_{M}
+    \left[
+    -\frac{1}{2e^2}F\wedge*_M F
+    +
+    (-1)^dA\wedge *_MJ
+    \right]
+    %
+    +
+    %
+    \frac{1}{e^2}\int\limits_{\Sigma^+-\Sigma^-}A\wedge *_M F
+    %
+    +\cdots\\\nonumber
+    % 
+    &\cdots+
+    \int\limits_{M}
+    \left[
+    -\frac{1}{2g^2}W\wedge*_M W
+    +
+    (-1)^dB\wedge *_MK
+    \right]
+    %
+    +
+    %
+    \frac{1}{g^2}\int\limits_{\Sigma^+-\Sigma^-}B\wedge *_M W
+    %
+    +\cdots\\\nonumber
+    % 
+    &\cdots+
+    \int\limits_{M}\lambda\wedge\left(\text{d}B+\frac{4\pi}{e^2}*_{M}\text{d}A\right)
+    =
+    \\
+%
+%
+    &=
+    S_{\text{El}}\left[A,e\right]+S_{\text{Mag}}\left[B,g\right]+
+    \int\limits_{M}\lambda\wedge\left(\text{d}B+\frac{4\pi}{e^2}*_{M}\text{d}A\right)
+\end{align}
+and, as we can see, we are almost there. The last step is to deal with the Lagrange multiplier term, which we do by imposing that the Lagrange multiplier vanishes sufficiently fast such that
+the whole term vanishes in the IR limit; i.e.,
+\begin{align}
+    \lim\limits_{\omega\rightarrow 0^\pm}\lambda=0~~~\text{s.t.}~~~\int\limits_{M,~~\omega\rightarrow 0^\pm}\lambda\wedge\left(\text{d}B+\frac{4\pi}{e^2}*_{M}\text{d}A\right)
+\end{align}
+
+Therefore, we are able to conclude, 
+\begin{align}
+     S_{\text{EM}}\left[A,B\right]
+     \xRightarrow{\text{IR region}}
+      S_{\text{El}}\left[A\right]
+      +
+       S_{\text{Mag}}\left[B\right]
+\end{align}
+
+Now by using that `$S_{\text{El}}\left[A\right]\xRightarrow{\text{IR region}}iS_{\text{Eff}}^{\text{El}}\left[\theta\right]$, we find,
+\begin{align}
+     S_{\text{EM}}\left[A,B\right]
+     \xRightarrow{\text{IR region}}
+      S_{\text{El}}\left[A\right]
+      +
+       S_{\text{Mag}}\left[B\right]
+       \xRightarrow{\text{IR region}}
+       iS_{\text{Eff}}^{\text{El}}\left[\theta\right]+iS^{\text{Mag}}_{\text{Eff}}\left[\phi\right]
+\end{align}
+
+Now all we have to do is massage the rightmost hand-side of this equation to get to the electromagnetic SEA,
+\begin{align}
+    iS_{\text{Eff}}\left[\theta\right]+iS_{\text{Eff}}\left[\phi\right]&=\frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}\text{Sh}\left\{\text{d}\theta\right\}\wedge*_\mathbb{S}\left[\mathcal{N}-\mathcal{J}\right]
+    -
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}\text{Sh}\left\{\text{d}\phi\right\}\wedge*_\mathbb{S}\mathcal{K}
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}\left[\text{Sh}\left\{\text{d}\theta\right\}^{i_1\cdots i_p}\left(\mathcal{N}-\mathcal{J}\right)_{i_1\cdots i_p}
+    -
+    \text{Sh}\left\{\text{d}\phi\right\}^{{i_1\cdots i_{d-p}}}\mathcal{K}_{{i_1\cdots i_{d-p}}}\right]
+    =:
+    \\
+    %
+    %
+    &=: iS_{\text{Eff}}^{\text{EM}}\left[\theta,\phi\right]
+\end{align}
+
+Let's express this as a functional of the electric Goldstone mode only,
+\begin{align}
+    iS_{\text{Eff}}^{\text{EM}}\left[\theta,\phi\right]
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \left[
+    \text{Sh}\left\{\text{d}\theta\right\}\wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \text{Sh}\left\{\text{d}\phi\right\}\wedge*_\mathbb{S}\mathcal{K}
+    \right]
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \left[
+    \text{Sh}\left\{\text{d}\theta\right\}\wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \text{Sh}\left\{\frac{4\pi}{e^2}*_{\mathbb{S}} \text{d}\theta\right\}\wedge*_\mathbb{S}\mathcal{K}
+    \right]
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \left[
+    \text{Sh}\left\{\text{d}\theta\right\}\wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \frac{4\pi}{e^2}*_{\mathbb{S}} \text{Sh}\left\{\text{d}\theta\right\}\wedge*_\mathbb{S}\mathcal{K}
+    \right]
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \left[
+    \text{Sh}\left\{\text{d}\theta\right\}\wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \text{Sh}\left\{\text{d}\theta\right\}\wedge\left(\frac{4\pi}{e^2} *_\mathbb{S}^2\mathcal{K}\right)
+    \right]
+\end{align}
+
+
+Finally, let `$*_\mathbb{S}\Tilde{\mathcal{J}}:=\frac{4\pi}{e^2} *_\mathbb{S}^2\mathcal{K}=\left(-1\right)^{(d-p)p}\frac{4\pi}{e^2}\mathcal{K}$', then, 
+\begin{align}
+    iS_{\text{Eff}}^{\text{EM}}\left[\theta,\phi\right]
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \left[
+    \text{Sh}\left\{\text{d}\theta\right\}\wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \text{Sh}\left\{\text{d}\theta\right\}\wedge*_\mathbb{S}\Tilde{\mathcal{J}}
+    \right]
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \text{Sh}\left\{\text{d}\theta\right\}\wedge*_\mathbb{S}
+    \left(
+    \mathcal{N}-\mathcal{J}
+    -
+    \Tilde{\mathcal{J}}
+    \right)
+\end{align}
+which is the electromagnetic SEA, manifestly electromagnetic duality invariant.  
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Dyons as topological defects.}
+
+
+For the `$d=2$' case in particular, we where also able to provide a topological construction. We treat magnetic matter as topological defects; i.e., we excise the dyons' wordlines and impose suitable boundary conditions -- we will see what boundary conditions these are later.
+
+
+
+
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+   
+\begin{figure}[H]
+  \centering
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,441); %set diagram left start at 0, and has height of 441
+
+%Shape: Rectangle [id:dp45779239444525155] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 255; green, 0; blue, 3 }  ,fill opacity=0.5 ] (220.41,60.4) -- (497.73,60.4) -- (497.73,370) -- (220.41,370) -- cycle ;
+%Shape: Triangle [id:dp4627303511638712] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 144; green, 19; blue, 254 }  ,fill opacity=0.58 ] (538.91,210.7) -- (269.04,399.54) -- (269.23,21.59) -- cycle ;
+%Curve Lines [id:da8511341470040406] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ]   (364,135.66) .. controls (370.24,120.41) and (346.4,118.56) .. (373.08,96.85) ;
+\draw [shift={(374.33,95.84)}, rotate = 141.67] [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da7493543738075439] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ]   (393,166.16) .. controls (395.93,145.2) and (411.27,138.96) .. (404.62,117.8) ;
+\draw [shift={(404.07,116.14)}, rotate = 70.43] [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da1087097645089139] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (348.5,343.66) .. controls (370.06,313.77) and (347.12,325.36) .. (351.37,296.02) ;
+\draw [shift={(351.67,294.17)}, rotate = 99.85] [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da4934388515434258] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (322,362.5) .. controls (331.85,337.87) and (315.02,339.93) .. (316.42,307.02) ;
+\draw [shift={(316.5,305.5)}, rotate = 93.32] [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Curve Lines [id:da19630660054320614] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (378,323.11) .. controls (369.23,305.12) and (386.12,301.82) .. (376.77,279.42) ;
+\draw [shift={(376,277.66)}, rotate = 65.38] [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da6215204111597943] 
+\draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (538.91,210.7) -- (269.04,399.54) ;
+%Curve Lines [id:da4121080111479498] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ]   (373.33,151.5) .. controls (386.4,146.28) and (385.63,131.48) .. (384.1,104.19) ;
+\draw [shift={(384,102.51)}, rotate = 86.78] [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%Straight Lines [id:da4220590890847271] 
+\draw [color={rgb, 255:red, 154; green, 0; blue, 21 }  ,draw opacity=1 ]   (269.23,21.59) -- (538.91,210.7) ;
+%Shape: Chord [id:dp7753001485924147] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 144; green, 19; blue, 254 }  ,fill opacity=1 ] (269.67,117.8) .. controls (280.14,114.47) and (291.36,112.65) .. (303.03,112.61) .. controls (360.46,112.45) and (407.14,155.65) .. (407.29,209.1) .. controls (407.43,262.54) and (361,306) .. (303.57,306.16) .. controls (291.76,306.19) and (280.4,304.39) .. (269.81,301.04) -- cycle ;
+
+% Text Node
+\draw (294.5,195.81) node [anchor=north west][inner sep=0.75pt]  [font=\large,color={rgb, 255:red, 255; green, 255; blue, 255 }  ,opacity=1 ] [align=left] {\textbf{Bulk}};
+% Text Node
+\draw (404,306.88) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ]  {$\partial _{b}\vec{C}^{-}$};
+% Text Node
+\draw (413.5,90.71) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 149; green, 0; blue, 17 }  ,opacity=1 ]  {$\partial _{b}\vec{C}^{+}$};
+
+
+\end{tikzpicture}
+
+
+\caption{$\cdot$}
+
+
+\label{}
+
+
+\end{figure}
+
+
+
+
+
+We derive the SEA as the on-shell soft limit of the Maxwell action with edge modes in an AFS. The magnetic matter is included by excising the worldlines of the scattered dyons, 
+`$\overrightharp{C}$' 
+from the closure of our AFS bulk manifold
+`$\Bar{M}$'
+; i.e., 
+`$\Bar{M}\rightarrow\Bar{M}\backslash\overrightharp{C}$'. 
+Thus, our starting action is the following:
+\begin{align}
+    S_{\text{El}}&=\int\limits_{M\backslash\overrightharp{C}}\left[-\frac{1}{2e^2}F\wedge*_M F+(-1)^dA\wedge *_MJ\right]+\frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\overrightharp{C}}A\wedge *_M F
+    =
+    \\
+%
+%
+    &= 
+    \int\limits_{M\backslash\overrightharp{C}}
+    \left[-\frac{1}{2e^2}\hat{F}\wedge*_M \hat{F}+(-1)^d\left(\hat{A}+\text{d}\theta\right)\wedge *_MJ\right]
+    %
+    +
+    %
+    \frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\overrightharp{C}}
+   \left(\hat{A}+\text{d}\theta\right)\wedge *_M \hat{F}
+    =
+    \\
+%
+%
+%
+%
+    &= 
+    \int\limits_{M\backslash\overrightharp{C}}
+    \left[-\frac{1}{2e^2}\hat{F}\wedge*_M \hat{F}+(-1)^d\hat{A}\wedge *_MJ\right]
+    %
+    +
+    %
+    \frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\overrightharp{C}}
+    \hat{A}
+    \wedge *_M \hat{F}
+    %
+    +\cdots
+    %
+    \\
+    %
+    &\cdots+
+    %
+    \frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\overrightharp{C}}
+    \text{d}\theta
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \left(-1\right)^d\int\limits_{M\backslash\overrightharp{C}}
+    \text{d}\theta\wedge *_MJ\nonumber
+\end{align}
+
+In the soft limit, and on-shell, the last two terms will give rise to the SEA; whereas the first we will neglect\footnote{This term gives rise to an IR divergent soft factor due to the exchange of \textit{virtual} soft photons, see \ref{app:IR_divergent_term}. Given that we are considering the contributions coming from \textit{real} soft photons only, we neglect this term throughout.}, and the second term will vanish, see \ref{app:Vanishing_Term}.
+
+% ------------------------------------------------------------------------------------------------------\\
+% $d=2$
+
+
+We focus first in the future boundary contributions:
+\begin{align}
+    \int\limits_{\Sigma^+\backslash\partial_bC_i}
+    \text{d}\theta
+    \wedge *_M \hat{F}
+    &=
+    \int\limits_{\mathcal{I}^+\backslash\partial_bC_i}
+    \text{d}\theta
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{i^+}
+    \text{d}\theta
+    \wedge *_M \hat{F}
+    =
+    %
+    %
+    \\
+    %
+    %
+    &=
+    \int\limits_{\left(\mathbb{R}^+\times\mathbb{S}^2\right)\backslash\partial_bC_i}
+    \text{d}\theta
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{i^+}
+    \text{d}\theta
+    \wedge *_M \hat{F}
+\end{align}
+
+
+Since our spacetime is no
+longer topologically trivial,
+`$\text{d}\theta$'
+is no longer an exact form
+\textit{globally}; i.e.,
+\begin{align}
+    \text{d}\theta&\in\Omega_\text{c}\left(\mathbb{S}^2\right)
+    \\
+    \text{d}\theta&\notin\Omega_\text{e}\left(\mathbb{S}^2\right)
+\end{align}
+
+Therefore, we will define two topologically trivial patches,
+North, $U_\text{N}$, and South, $U_\text{S}$, such that:
+\begin{align}
+    \text{d}\theta_\text{N}&\in\Omega_\text{e}\left(U_\text{N}\right)
+    \\
+    \text{d}\theta_\text{S}&\in\Omega_\text{e}\left(U_\text{S}\right)
+    \\
+    \text{d}\theta_\text{N}-\text{d}\theta_\text{S}=:\text{d}\phi&\in\Omega_\text{e}\left(U_\text{N}\cap U_\text{S}\right)\label{eqn:MagDia_Edge_Topo_phi}
+\end{align}
+
+
+
+
+Given this decomposition, we can use it to proceed,
+\begin{align}\label{eq:magDia_edge_topo_eight}
+    \int\limits_{\left(\mathbb{R}^+\times\mathbb{S}^2\right)\backslash\partial_bC_i}
+    \text{d}\theta_\text{S}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{i^+}
+    \text{d}\theta_\text{S}
+    \wedge *_M \hat{F}
+    %
+    %
+    &+
+    %
+    %
+    \int\limits_{\mathbb{R}^+\times U_\text{N}}
+    \text{d}\theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{i^+_\text{N}}
+    \text{d}\theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    +\cdots\\
+    %
+    %
+    &\cdots+
+    %
+    \int\limits_{\mathbb{R}^+\times U_\text{S}}
+    \text{d}\theta_\text{S}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{i^+_\text{S}}
+    \text{d}\theta_\text{S}
+    \wedge *_M \hat{F}\nonumber
+    =\\
+    %
+    %
+    %
+    %
+    &\hspace{-7cm}=
+    %
+    %
+    \int\limits_{\mathbb{R}^+\times U_\text{N}}
+    \text{d}\left\{\theta_\text{N}
+    \wedge *_M \hat{F}
+    \right\}
+    %
+    +
+    %
+    \int\limits_{i^+_\text{N}}
+    \text{d}\left\{\theta_\text{N}
+    \wedge *_M \hat{F}
+    \right\}
+    %
+    +
+     %
+    %
+    \int\limits_{\mathbb{R}^+\times U_\text{N}}
+    \theta_\text{N}
+    \wedge \text{d}*_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{i^+_\text{N}}
+     \theta_\text{N}
+    \wedge \text{d}*_M \hat{F}
+    %
+    +\cdots\\
+    %
+    %
+    &\hspace{-7cm}\cdots+
+    %
+    %
+    \int\limits_{\mathbb{R}^+\times U_\text{S}}
+    \text{d}\left\{\theta_\text{S}
+    \wedge *_M \hat{F}
+    \right\}
+    %
+    +
+    %
+    \int\limits_{i^+_\text{S}}
+    \text{d}\left\{\theta_\text{S}
+    \wedge *_M \hat{F}
+    \right\}
+    %
+    +
+     %
+    %
+    \int\limits_{\mathbb{R}^+\times U_\text{S}}
+    \theta_\text{S}
+    \wedge \text{d}*_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{i^+_\text{S}}
+     \theta_\text{S}
+    \wedge \text{d}*_M \hat{F}
+    \nonumber
+\end{align}
+and so, we are left with eight terms. As it will turn out, the SEA will rise from the first, second, fifth and sixth terms (together with the past boundary analogous contributions), the third, fourth, seventh, and eighth terms will cancel.
+
+Let's first show how this cancellation happens. To do that, we need to reintroduce the only other relevant contribution from the bulk action, the bulk current term:
+\begin{align}
+\int\limits_M\text{d}\theta\wedge*_M J
+\end{align}
+
+Since this term involves the whole bulk, we need to define the bulk North and South patches, `$V_\text{N}$' and `$V_\text{S}$'. Now
+we can treat this term:
+\begin{align}
+    \int\limits_M\text{d}\theta\wedge*_M J
+    %
+    &=
+    %
+    \int\limits_{V_\text{N}}\text{d}\theta_\text{N}\wedge*_M J
+    +
+    \int\limits_{V_\text{S}}\text{d}\theta_\text{S}\wedge*_M J
+    +
+    \int\limits_{i_0}\text{d}\theta_{i_0}\wedge*_M J
+    =
+    %
+    %
+    \\
+    %
+    %
+    &=
+    \int\limits_{V_\text{N}}\text{d}\left\{\theta_\text{N}\wedge*_M J\right\}
+    +
+    \int\limits_{V_\text{S}}\text{d}\left\{\theta_\text{S}\wedge*_M J\right\}
+    %
+    +\cdots\\
+    %
+    &\cdots+\int\limits_{V_\text{N}}\theta_\text{N} \wedge\text{d}*_M J
+    +
+    \int\limits_{V_\text{S}} \theta_\text{S} \wedge\text{d}*_M J\nonumber
+    =
+    %
+    %
+    \\
+    %
+    %
+    &= 
+    \int\limits_{\partial V_\text{N}} \theta_\text{N}\wedge*_M J 
+    +
+    \int\limits_{\partial V_\text{S}} \theta_\text{S}\wedge*_M J 
+    =
+    %
+    %
+    \\
+    %
+    %
+    &= 
+    \int\limits_{i^+_\text{N}+\mathbb{R}^+\times U_\text{N}} \theta_\text{N}\wedge*_M J 
+    +
+    \int\limits_{i^+_\text{S}+\mathbb{R}^+\times U_\text{S}} \theta_\text{S}\wedge*_M J +\cdots\\
+     &\cdots+\int\limits_{i^-_\text{N}+\mathbb{R}^-\times U_\text{N}} \theta_\text{N}\wedge*_M J 
+    +
+    \int\limits_{i^-_\text{S}+\mathbb{R}^-\times U_\text{S}} \theta_\text{S}\wedge*_M J 
+\end{align}
+
+Showing the cancellation of the third, fourth, seventh and eight terms in equation \ref{eq:magDia_edge_topo_eight}
+is now immediate
+\begin{align}
+    -\frac{1}{e^2}
+    \int\limits_{i^+_\text{N}+\mathbb{R}^+\times U_\text{N}}
+    \theta_\text{N}
+    \wedge \text{d}*_M \hat{F}
+    +&
+    \left(-1\right)^{d}
+    \int\limits_{i^+_\text{N}+\mathbb{R}^+\times U_\text{N}} \theta_\text{N}\wedge*_M J
+    =\\
+    =&
+    -\frac{1}{e^2}
+    \int\limits_{i^+_\text{N}+\mathbb{R}^+\times U_\text{N}}
+    \theta_\text{N}
+    \wedge 
+    \left[\text{d}*_M \hat{F}
+    -
+    e^2\left(-1\right)^{d}
+    \wedge*_M J
+    \right]
+\end{align}
+where the expression in square brackets vanishes on-shell. Idem for the south patch.
+
+
+Now, let's get back to the terms
+of equation \ref{eq:magDia_edge_topo_eight}
+that don't get cancelled;
+i.e., the boundary terms:
+\begin{align}
+    \int\limits_{i^+_\text{N}+\mathbb{R}^+\times U_\text{N}}
+    \text{d}\left\{\theta_\text{N}
+    \wedge *_M \hat{F}
+    \right\}
+    %
+    &+
+    %
+    \int\limits_{i^+_\text{S}+\mathbb{R}^+\times U_\text{S}}
+    \text{d}\left\{\theta_\text{S}
+    \wedge *_M \hat{F}
+    \right\}
+    %
+    %
+    =
+    \\
+    %
+    %
+    &=\int\limits_{\partial i^+_\text{N}+\partial \left(\mathbb{R}^+\times U_\text{N}\right)}
+    \theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{\partial i^+_\text{S}+\partial \left(\mathbb{R}^+\times U_\text{S}\right)}
+    \theta_\text{S}
+    \wedge *_M \hat{F}
+    =
+    \\
+    %
+    %
+    &=\int\limits_{\partial i^+_\text{N}+\mathbb{R}^+_\pm\times U_\text{N}}
+    \theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{\partial i^+_\text{S}+ \mathbb{R}^+_\pm\times U_\text{S} }
+    \theta_\text{S}
+    \wedge *_M \hat{F}
+    +\cdots\\
+    %
+    %
+    &\cdots+
+    \int\limits_{\mathbb{R}^+\times\partial U_\text{N}}
+    \theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{\mathbb{R}^+\times\partial U_\text{S} }
+    \theta_\text{S}
+    \wedge *_M \hat{F}
+\end{align}
+Idem for the past boundary.
+
+
+All we have left to do is to combine the past boundary and the future boundary contributions. We will do so in two parts, first we will combine the parts that will give rise to the electric part of the SEA:
+\begin{align}
+    \int\limits_{\partial i^\pm_\text{N} }
+    \theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    &+
+    %
+    \int\limits_{ \mathbb{R}^\pm_\pm\times U_\text{N}}
+    \theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{ \mathbb{R}^\pm_\mp\times U_\text{N}}
+    \theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    +\cdots\\
+    %
+    %
+    \cdots&+
+    %
+    \int\limits_{\partial i^\pm_\text{S} }
+    \theta_\text{S}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{ \mathbb{R}^\pm_\pm\times U_\text{S} }
+    \theta_\text{S}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{ \mathbb{R}^\pm_\mp\times U_\text{S} }
+    \theta_\text{S}
+    \wedge *_M \hat{F}
+    %
+    %
+    %
+    =\\
+    %
+    %
+    %
+    &=
+    %
+    %
+    %
+    -\int\limits_{ \mathbb{R}^+_-\times U_\text{N}}
+    \theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{ \mathbb{R}^-_+\times U_\text{N}}
+    \theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    -
+    \cdots
+    \\
+    %
+    %
+    &\cdots-
+    %
+    \int\limits_{ \mathbb{R}^+_-\times U_\text{S} }
+    \theta_\text{S}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{ \mathbb{R}^-_+\times U_\text{S} }
+    \theta_\text{S}
+    \wedge *_M \hat{F}
+    %
+    %
+    %
+    =\\
+    %
+    %
+    %
+    &=
+    %
+    %
+    %
+    -\oint\limits_{ \mathcal{I}^+_- }
+    \theta 
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \oint\limits_{ \mathcal{I}^-_+ }
+    \theta 
+    \wedge *_M \hat{F}
+    %
+    %
+    %
+    =:\\
+    %
+    %
+    %
+    &=:
+    %
+    %
+    %
+    e^2
+    \left(Q^+_\theta-Q^-_\theta\right)
+\end{align}
+
+Now we combine the remaining terms  -- i.e.,  the patch boundary terms -- that give rise to the magnetic part of the SEA. Let's massage the future boundary’s contributions first:
+\begin{align}
+    \int\limits_{\mathbb{R}^+\times\partial U_\text{N}}
+    \theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    +
+    %
+    \int\limits_{\mathbb{R}^+\times\partial U_\text{S} }
+    \theta_\text{S}
+    \wedge *_M \hat{F}
+    %
+    &=
+    %
+    \int\limits_{\mathbb{R}^+\times\partial U_\text{N}}
+    \theta_\text{N}
+    \wedge *_M \hat{F}
+    %
+    -
+    %
+    \int\limits_{\mathbb{R}^+\times\partial U_\text{N} }
+    \theta_\text{S}
+    \wedge *_M \hat{F}
+    %
+    %
+    =\\
+    %
+    %
+    &= 
+    \int\limits_{\mathbb{R}^+\times\partial U_\text{N}}
+    \left(\theta_\text{N}-\theta_\text{S}\right)
+    \wedge *_M \hat{F}
+    %
+    %
+    =:\\
+    %
+    %
+    &=:
+    \int\limits_{\mathbb{R}^+\times\partial U_\text{N}}
+    \left(\frac{e^2}{4\pi}\phi\right)
+    \wedge *_M \hat{F} 
+    %
+    %
+    =:\\
+    %
+    %
+    &=:
+    \int\limits_{\mathbb{R}^+\times\mathbb{S}^1}
+    \left(\frac{e^2}{4\pi}\phi\right)
+    \wedge *_M \hat{F}
+\end{align}
+Where in the first equality we have used that
+`$\partial U_\text{S}\cong-\partial U_\text{N}$'
+in the third one we have used `$\phi$''s definition
+\ref{eqn:MagDia_Edge_Topo_phi};
+and then the last one we have simply noted that `$\partial U_\text{N}\cong\mathbb{S}^1$'.
+
+We proceed by reintroducing the past boundary contributions,
+\begin{align} 
+    \int\limits_{\mathbb{R}^+\times\mathbb{S}^1-\mathbb{R}^-\times\mathbb{S}^1}
+    \phi
+    \wedge *_M \hat{F}
+    %
+    %
+    &=
+    %
+    %
+    \int\limits_{\mathbb{R}^+\times\mathbb{S}^1-\mathbb{R}^-\times\mathbb{S}^1}
+    \text{d}u\text{d}z
+    \phi
+     \left(*_M \hat{F}\right)_{uz} 
+    %
+    -
+    %
+    \int\limits_{\mathbb{R}^+\times\mathbb{S}^1-\mathbb{R}^-\times\mathbb{S}^1}
+    \text{d}u\text{d}\Bar{z}
+    \phi
+     \left(*_M \hat{F}\right)_{u\Bar{z}}
+    =\\
+    %
+    %
+    &=
+    i\left(
+     \int\limits_{\mathbb{R}^+\times\mathbb{S}^1-\mathbb{R}^-\times\mathbb{S}^1}
+    \text{d}u\text{d}z
+    \phi
+    \hat{F}_{uz} 
+    %
+    -
+    %
+    \int\limits_{\mathbb{R}^+\times\mathbb{S}^1-\mathbb{R}^-\times\mathbb{S}^1}
+    \text{d}u\text{d}\Bar{z}
+    \phi \hat{F}_{u\Bar{z}}
+     \right)
+\end{align}
+where we used that  `$\left(*_M \hat{F}\right)_{uz} =i\hat{F}_{uz}$'.
+
+To make further progress, we introduce the Lienard-Wiechart solution to Maxwell's equations for `n’  dyons,
+\begin{align}
+    \hat{F}_{uz}= \sum_{k=1}^{n}
+    \eta_k\frac{Q_k+iP_k}{z-z_k}\delta\left(u-u_k\right)
+\end{align}
+where `$\eta_k=\pm 1$'
+for outgoing (incoming) particles. 
+
+Plugging this solution into the previous equation,
+\begin{align}
+    \int\limits_{\mathbb{R}^+\times\mathbb{S}^1-\mathbb{R}^-\times\mathbb{S}^1}
+    \phi
+    \wedge *_M \hat{F}
+    %
+    %
+    &=
+    %
+    i
+     \int\limits_{\mathbb{R}^+\times\mathbb{S}^1-\mathbb{R}^-\times\mathbb{S}^1}
+    \left(\text{d}u\text{d}z
+    \phi
+    \sum_{k=1}^{n}
+    \eta_k\frac{Q_k+iP_k}{z-z_k}\delta\left(u-u_k\right)
+    %
+    -
+    %
+    \text{c.c.}
+    \right)
+    =
+    \\
+    %
+    %
+    &=
+    i4\pi 
+    \sum_{k=1}^{n}\eta_k
+    \phi\left(z_k\right)P_k
+    =
+    \\
+    %
+    %
+    &=
+    i4\pi 
+    \sum_{k=1}^{n}\eta_k
+    \int\limits_{U_\text{N}\cap U_\text{S}}
+    \phi\left(z\right)P_k
+    \delta^{(2)}\left(z-z_k\right)
+    =:
+    \\
+    %
+    %
+    &=:
+    \int\limits_{U_\text{N}\cap U_\text{S}}
+    \text{d}^2z\phi\hat{F}_{z\Bar{z}}
+    =
+    \\
+    %
+    %
+    &=:
+    \int\limits_{U_\text{N}\cap U_\text{S}}
+    \phi\wedge\hat{F}_{z\Bar{z}}
+    =:
+    \\
+    %
+    %
+    &=:
+    4\pi\left(P_\phi^+-P_\phi^-\right)
+\end{align}
+where in the last equality we have extended the integral from 
+`$U_\text{N}\cap U_\text{S}$'  to `$\mathbb{S}$' given that the integral does not depend on its value on isolated points.
+
+
+% \begin{align}
+%     \int\limits_{\mathbb{R}^+\times\partial U_\text{N}}
+%     \left(\theta_\text{N}-\theta_\text{S}\right)
+%     \wedge *_M \hat{F}
+%     &=
+%     \frac{e^2}{4\pi}
+%     \int\limits_{\mathbb{R}^+\times\mathbb{S}^1}
+%     \phi
+%     \wedge *_M \hat{F}
+%     %
+%     %
+%     =\\
+%     %
+%     %
+%     &=e^2\left(P_\phi^+-P_\phi^-\right)
+% \end{align}
+
+To reach the sea now all we need to do is to put both contributions, magnetic and electric, together:
+\begin{align}
+     \int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\overrightharp{C}}\text{d}\theta\wedge*_M\hat{F}
+    &=
+    e^2\left(Q^+_\theta-Q^-_\theta\right)+e^2\left(P_\phi^+-P_\phi^-\right)
+    =\\
+    %
+    %
+    %
+    &=
+    \frac{e^2}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \text{Sh}\left\{\text{d}\theta\right\}\wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \frac{e^2}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \text{Sh}\left\{\text{d}\phi\right\}\wedge*_\mathbb{S}\mathcal{K}
+\end{align}
+in $d=2$, $\text{Sh}\left\{\text{d}f\right\}=\text{d}f , \forall f\in\Omega^{(0)}\left(\mathbb{S}\right)$; therefore:
+\begin{align}
+    \frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\overrightharp{C}}\text{d}\theta\wedge*_M\hat{F}
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \left[
+    \text{Sh}\left\{\text{d}\theta\right\}\wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \text{Sh}\left\{\text{d}\phi\right\}\wedge*_\mathbb{S}\mathcal{K}
+    \right]
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \left[
+    \text{d}\theta \wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \text{d}\phi \wedge*_\mathbb{S}\mathcal{K}
+    \right]
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \left[
+    \text{d}\theta \wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \frac{4\pi}{e^2}*_{\mathbb{S}} \text{d}\theta \wedge*_\mathbb{S}\mathcal{K}
+    \right]
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \left[
+    \text{d}\theta \wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \text{d}\theta \wedge\left(\frac{4\pi}{e^2} *_\mathbb{S}^2\mathcal{K}\right)
+    \right]
+\end{align}
+ where we have used the relationship between the magnetic Goldstone mode and electric Goldstone, `$\text{d}\phi=\frac{4\pi}{e^2}*_\mathbb{S}$'.
+
+
+
+
+
+
+
+Let $*_\mathbb{S}\Tilde{\mathcal{J}}:=-\frac{4\pi}{e^2} *_\mathbb{S}^2\mathcal{K}=-\left(-1\right)^{(2-1)1}\frac{4\pi}{e^2}\mathcal{K}=\frac{4\pi}{e^2}\mathcal{K}$
+\begin{align}
+    \left. S_{\text{El}}\left[A\right]\right|_\text{soft+on-shell}
+    &=
+    \frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\overrightharp{C}}\text{d}\theta\wedge*_M\hat{F}
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \left[
+    \text{d}\theta\wedge*_\mathbb{S}\left(\mathcal{N}-\mathcal{J}\right)
+    -
+    \text{d}\theta\wedge*_\mathbb{S}\Tilde{\mathcal{J}}
+    \right]
+    =
+    \\
+    %
+    %
+    &=
+    \frac{1}{2c_{1,1}}\oint_{\mathbb{S}^d}
+    \text{d}\theta\wedge*_\mathbb{S}
+    \left(
+    \mathcal{N}-\mathcal{J}
+    -
+    \Tilde{\mathcal{J}}
+    \right)
+    =
+    \\
+    %
+    %
+    &=
+    iS_{\text{Eff}}^{\text{EM}}\left[\theta\right]
+\end{align} 
+
+Therefore,
+\begin{align}
+    \left. S_{\text{El}}\left[A\right]\right|_\text{soft+on-shell}=
+    iS_{\text{Eff}}^{\text{EM}}\left[\theta\right]\hspace{1cm}\Box
+\end{align}
+
+
+% \paragraph{General Case.}
+% \tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+   
+% \begin{figure}[H]
+%   \centering
+% \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+% %uncomment if require: \path (0,441); %set diagram left start at 0, and has height of 441
+
+% %Shape: Rectangle [id:dp45779239444525155] 
+% \draw  [draw opacity=0][fill={rgb, 255:red, 255; green, 0; blue, 3 }  ,fill opacity=0.5 ] (220.41,60.4) -- (497.73,60.4) -- (497.73,370) -- (220.41,370) -- cycle ;
+% %Shape: Triangle [id:dp4627303511638712] 
+% \draw  [draw opacity=0][fill={rgb, 255:red, 144; green, 19; blue, 254 }  ,fill opacity=0.58 ] (538.91,210.7) -- (269.04,399.54) -- (269.23,21.59) -- cycle ;
+% %Curve Lines [id:da8511341470040406] 
+% \draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ]   (364,135.66) .. controls (370.24,120.41) and (346.4,118.56) .. (373.08,96.85) ;
+% \draw [shift={(374.33,95.84)}, rotate = 141.67] [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+% %Curve Lines [id:da7493543738075439] 
+% \draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ]   (393,166.16) .. controls (395.93,145.2) and (411.27,138.96) .. (404.62,117.8) ;
+% \draw [shift={(404.07,116.14)}, rotate = 70.43] [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+% %Curve Lines [id:da1087097645089139] 
+% \draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (348.5,343.66) .. controls (370.06,313.77) and (347.12,325.36) .. (351.37,296.02) ;
+% \draw [shift={(351.67,294.17)}, rotate = 99.85] [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+% %Curve Lines [id:da4934388515434258] 
+% \draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (322,362.5) .. controls (331.85,337.87) and (315.02,339.93) .. (316.42,307.02) ;
+% \draw [shift={(316.5,305.5)}, rotate = 93.32] [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+% %Curve Lines [id:da19630660054320614] 
+% \draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (378,323.11) .. controls (369.23,305.12) and (386.12,301.82) .. (376.77,279.42) ;
+% \draw [shift={(376,277.66)}, rotate = 65.38] [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+% %Straight Lines [id:da6215204111597943] 
+% \draw [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ]   (538.91,210.7) -- (269.04,399.54) ;
+% %Curve Lines [id:da4121080111479498] 
+% \draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ]   (373.33,151.5) .. controls (386.4,146.28) and (385.63,131.48) .. (384.1,104.19) ;
+% \draw [shift={(384,102.51)}, rotate = 86.78] [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+% %Straight Lines [id:da4220590890847271] 
+% \draw [color={rgb, 255:red, 154; green, 0; blue, 21 }  ,draw opacity=1 ]   (269.23,21.59) -- (538.91,210.7) ;
+% %Shape: Chord [id:dp7753001485924147] 
+% \draw  [draw opacity=0][fill={rgb, 255:red, 144; green, 19; blue, 254 }  ,fill opacity=1 ] (269.67,117.8) .. controls (280.14,114.47) and (291.36,112.65) .. (303.03,112.61) .. controls (360.46,112.45) and (407.14,155.65) .. (407.29,209.1) .. controls (407.43,262.54) and (361,306) .. (303.57,306.16) .. controls (291.76,306.19) and (280.4,304.39) .. (269.81,301.04) -- cycle ;
+
+% % Text Node
+% \draw (294.5,195.81) node [anchor=north west][inner sep=0.75pt]  [font=\large,color={rgb, 255:red, 255; green, 255; blue, 255 }  ,opacity=1 ] [align=left] {\textbf{Bulk}};
+% % Text Node
+% \draw (404,306.88) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,opacity=1 ]  {$\partial _{b}\vec{C}^{-}$};
+% % Text Node
+% \draw (413.5,90.71) node [anchor=north west][inner sep=0.75pt]  [color={rgb, 255:red, 149; green, 0; blue, 17 }  ,opacity=1 ]  {$\partial _{b}\vec{C}^{+}$};
+
+
+% \end{tikzpicture}
+
+
+% \caption{$\cdot$}
+
+
+% \label{}
+
+
+% \end{figure}
+
+
+
+
+
+% \begin{align}
+%     S_{\text{El}}&=\int\limits_{M\backslash\overrightharp{C}}\left[-\frac{1}{2e^2}F\wedge*_M F+(-1)^dA\wedge *_MJ\right]+\frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\overrightharp{C}}A\wedge *_M F
+%     =
+%     \\
+% %
+% %
+%     &= 
+%     \int\limits_{M\backslash\overrightharp{C}}
+%     \left[-\frac{1}{2e^2}\hat{F}\wedge*_M \hat{F}+(-1)^d\hat{A}\wedge *_MJ\right]
+%     %
+%     +
+%     %
+%     \frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\overrightharp{C}}
+%    \left(\hat{A}+\text{d}\theta\right)\wedge *_M \hat{F}
+%     %
+%     +
+%     %
+%     \left(-1\right)^d\int\limits_{M\backslash\overrightharp{C}}
+%     \text{d}\theta\wedge *_MJ
+%     =
+%     \\
+% %
+% %
+%     &= 
+%     \int\limits_{M\backslash\overrightharp{C}}
+%     \left[-\frac{1}{2e^2}\hat{F}\wedge*_M \hat{F}+(-1)^d\hat{A}\wedge *_MJ\right]
+%     %
+%     +
+%     %
+%     \frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\overrightharp{C}}
+%     \hat{A} \wedge *_M \hat{F}
+%     %
+%     +
+%     \cdots\\
+%     %
+%     &\cdots+
+%     \frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\overrightharp{C}}
+%     \hat{A} \wedge *_M \hat{F}
+%     %
+%     +
+%     %
+%     \frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\partial_b\overrightharp{C}}
+%     \text{d}\left(\theta\wedge*F\right)
+%     %
+%     +
+%     %
+%     \left(-1\right)^d\int\limits_{\partial\left(M\backslash\overrightharp{C}\right)}
+%     \theta\wedge *_MJ\nonumber
+%     =
+%     \\
+% %
+% %
+%     &= 
+%     \int\limits_{M\backslash\overrightharp{C}}
+%     \left[-\frac{1}{2e^2}\hat{F}\wedge*_M \hat{F}+(-1)^d\hat{A}\wedge *_MJ\right]
+%     %
+%     -
+%     %
+%     \frac{1}{e^2}\int\limits_{\left(\Sigma^+-\Sigma^-\right)\backslash\partial_b\overrightharp{C}}
+%     \text{d}\left(\theta\wedge*_MF\right)
+% \end{align}
+
+% \begin{equation}
+%     \mathllap{\int_{\left(\Sigma^+-\Sigma^-\right)\backslash\partial_b\overrightharp{C}}}\quad
+%     \text{d}\left(\theta\wedge*_M\hat{F}\right)
+% %
+%     =\int\limits_{\mathcal{I}^+-\mathcal{I}^-}\hspace{-0.4em} \theta \wedge*_M\hat{F}-\int\limits_{\mathbb{R}\times\mathbb{S}^{d-1}} \hspace{-0.4em}\theta \wedge*_M\hat{F}
+% \end{equation}
+
+
+% \begin{align}
+%     \sum\limits_{i=0}^{d-1}\int_{\mathbb{R}\times\mathbb{S}^{d-1}}\text{d}u\text{d}x_j\prod\limits_{j\in\{0,\cdots,n\}\backslash i}
+%     \theta \left(*_M\hat{F}\right)_{ua_1\cdots a_{i-1}a_{i+1}\cdots a_d}
+% %
+% %
+%     &=
+% %
+% %
+%     \int_{\mathbb{R}\times\mathbb{S}^{d-1}}\text{d}u\text{d}^d\overrightharp{x}\sum\limits_{i=0}^{d-1}
+%     \partial_{a_i}\left\{\theta \left(*_M\hat{F}\right)_{a_1\cdots a_{i-1}a_{i+1}\cdots a_d}\right\}
+%     =
+%     \\
+% %
+% %
+%     &=
+% %
+% %
+%     \int_{\mathbb{R}\times\mathbb{S}^{d-1}}\text{d}u\text{d}^d\overrightharp{x}\sum\limits_{i=0}^{d-1}
+%     \left(-1\right)^{i(d-1-i)}
+%     \partial_{a_i}\left\{\theta \left(*_M\hat{F}\right)_{a_1\cdots a_{i-1}ua_{i+1}\cdots a_d}\right\}
+%     =
+%     \\
+% %
+% %
+%     &=
+% %
+% %
+%     \int_{\mathbb{R}\times\mathbb{S}^{d-1}}\text{d}u\text{d}^d\overrightharp{x}\sum\limits_{i=0}^{d-1}
+%     \left(-1\right)^{id}
+%     \partial_{a_i}\left\{\theta \left(*_M\hat{F}\right)_{a_1\cdots a_{i-1}ua_{i+1}\cdots a_d}\right\}
+%     =
+%     \\
+% %
+% %
+%     &=
+% %
+% %
+%     \int_{\mathbb{R}\times\mathbb{S}^{d-1}}\text{d}u\text{d}^d\overrightharp{x}
+%     \partial_{u}
+%     \left\{\theta \left(*_M\hat{F}\right)_{a_1\cdots  a_d}\right\}
+%     =
+%     \\
+% %
+% %
+%     &=
+% %
+% %
+%     \int_{\mathbb{R}\times\mathbb{S}^{d-1}}\text{d}u\text{d}^d\overrightharp{x}
+%     \theta \left(*_M\hat{F}\right)_{a_1\cdots  a_d}
+%     =
+%     \\
+% %
+% %
+%     &=
+% %
+% %
+%     \int_{\mathbb{R}\times\mathbb{S}^{d-1}}\text{d}u\text{d}^d\overrightharp{x}
+%     \theta \left(-\frac{e^2}{4\pi}W\right)_{a_1\cdots  a_d}
+%     =
+%     \\
+% %
+% %
+%     &=
+% %
+% %
+%     -\frac{e^2}{4\pi}\int_{\mathbb{R}\times\mathbb{S}^{d-1}}
+%     \theta \wedge W
+%     =:
+%     \\
+% %
+% %
+%     &=:
+% %
+% %
+%     4\pi \left(P^+_\theta-P^-_\theta\right)
+%     =:
+%     \\
+% %
+% %
+%     &=:
+% %
+% %
+%     (-1)^{p(d-p)} e^2 \left(P^+_\phi-P^-_\phi\right)
+% \end{align}
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Gauge group complexification.}
+
+On the boundary we claim that the promotion
+\begin{align}
+    \text{d}\theta\hookrightarrow\text{d}\theta+\frac{e^2}{4\pi}*_\mathbb{S}\text{d}\phi
+\end{align}
+takes care of all the leading order L.O. soft contributions, in
+the presence of both electric
+(`$\theta$')
+and magnetic charges
+(`$\phi$').
+This
+`lift' affects the relevant term in the Maxwell- Edge Mode action in the flowing way:
+\begin{align}
+     -\frac{1}{e^2}\int\limits_{\mathcal{I}^+-\mathcal{I}^-} \text{d}\theta\wedge*_MF
+     \hookrightarrow&
+     -\frac{1}{e^2}\int\limits_{\mathcal{I}^+-\mathcal{I}^-} \left(\text{d}\theta+\frac{e^2}{4\pi}*_\mathbb{S}\text{d}\phi\right)\wedge*_MF=\\
+     &=
+     -\frac{1}{e^2}\int\limits_{\mathcal{I}^+-\mathcal{I}^-} \text{d}\theta\wedge*_MF-\frac{1}{4\pi}\int\limits_{\mathcal{I}^+-\mathcal{I}^-}*_\mathbb{S}\text{d}\phi\wedge*_MF
+\end{align}
+
+As in the previous methods, we need only focus on the second
+term of the second line:
+\begin{align}
+    \int\limits_{\mathcal{I}^+-\mathcal{I}^-}*_{\mathbb{S}}\text{d}\phi\wedge*_MF&= \int\limits_{\mathcal{I}^+-\mathcal{I}^-}
+    \text{d}\phi\wedge*_M^2F
+    =
+    \\
+%
+%
+    &= \int\limits_{\mathcal{I}^+-\mathcal{I}^-}
+    \text{d}\phi\wedge\left[\left(-1\right)^{(p+1)(d+2-p-1)}F\right]
+    =
+    \\
+%
+%
+    &= (-1)^{(p+1)(d+1)}\int\limits_{\mathcal{I}^+-\mathcal{I}^-}
+    \text{d}\phi\wedge F
+    =:
+    \\
+%
+%
+    &=: (-1)^{(p+1)(d+1)}\int\limits_{\mathcal{I}^+-\mathcal{I}^-}
+    \text{d}\phi\wedge \left(-\frac{4\pi}{g^2}*_MW\right)
+    =
+    \\
+%
+%
+    &= (-1)^{(p+1)(d+1)}~~4\pi\left(-\frac{1}{g^2}\int\limits_{\mathcal{I}^+-\mathcal{I}^-}
+    \text{d}\phi\wedge *_MW\right)
+    =:
+    \\
+%
+%
+    &=: (-1)^{(p+1)(d+1)}~~4\pi\left(P^+_\phi-P^-_\phi\right)
+\end{align}
+From here on everything would be analogous to `\textit{\textbf{From charges to the SEA}}', \ref{subs:MagDia_ChargesToSEA}; thus we arrive at the SEA once more. $\Box$
+
+
+\end{document}
+
+

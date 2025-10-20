@@ -1,0 +1,112 @@
+\documentclass[../MPV_v1.tex]{subfiles}
+\graphicspath{{\subfix{../images/}}}
+\begin{document}
+
+
+{
+\color{red}
+\lipsum
+}
+
+
+
+
+
+In this section we extend \cite{he_diamond_2024} to include magnetic matter, and along the way we generalise \cite{mcloughlin_celestial_2024}'s relationship between the electric and magnetic soft modes to arbitrary spacetime dimension.
+
+
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+\begin{figure}[H]
+  \centering
+  
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,429); %set diagram left start at 0, and has height of 429
+
+%Shape: Rectangle [id:dp4986006143300834] 
+\draw  [draw opacity=0][fill={rgb, 255:red, 255; green, 0; blue, 4 }  ,fill opacity=0.3 ] (249.3,112.25) -- (491.33,112.25) -- (491.33,337.33) -- (249.3,337.33) -- cycle ;
+%Shape: Square [id:dp027197551429284372] 
+\draw  [color={rgb, 255:red, 141; green, 0; blue, 0 }  ,draw opacity=1 ][line width=3.75]  (213.62,192.05) -- (323.65,81.24) -- (434.46,191.28) -- (324.42,302.08) -- cycle ;
+%Straight Lines [id:da6445975144452001] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]    (324.73,99.65) -- (324.23,280.28) ;
+%Straight Lines [id:da26256500220387546] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]    (354.23,91.05) -- (433.73,170.05) ;
+%Straight Lines [id:da47359438196538606] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]    (359.73,91.05) -- (439.23,170.05) ;
+%Straight Lines [id:da5426058400810554] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]    (349.23,91.55) -- (428.73,170.55) ;
+%Straight Lines [id:da8322386922530842] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]    (329,110.18) -- (328.33,270.18) ;
+%Straight Lines [id:da498703017973644] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]    (320.48,109.9) -- (320.23,270.03) ;
+
+%Straight Lines [id:da16556721364640992] 
+\draw [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ][line width=1.5]    (295.7,91.55) -- (224.73,162.05) ;
+
+% Text Node
+\draw (312.8,56.1) node [anchor=north west][inner sep=0.75pt]    {$S_{\text{Eff}}$};
+% Text Node
+\draw (305.76,312.92) node [anchor=north west][inner sep=0.75pt]   [align=left] {Lines};
+% Text Node
+\draw (444.4,182.12) node [anchor=north west][inner sep=0.75pt]    {$S_{\text{Edge}} |_{\text{on-shell + soft}}$};
+% Text Node
+\draw (149.52,183.32) node [anchor=north west][inner sep=0.75pt]   [align=left] {Charges};
+
+
+\end{tikzpicture}
+
+\caption{The IR diamond, displaying the tree-level equivalence of four IR objects: (Left) The LGT charges; (Top) the tree-level soft effective action; (Right) the soft part of Maxwell's action, with the appropriate edge modes, taken on-shell, and restricted to it's soft part; and (Bottom) a product of tree-level Wilson and t'Hooft lines dressings, containing both hard (matter) and soft contributions. The brighter red lines represent the number of ways in which we have connected each of the vertices.}
+
+\label{MagDia/MagDia}
+
+\end{figure}
+
+
+We will be working with `$U(1)$' gauge theories, and although our results hold for the fully general `$p$'-form case, we will occasionally restrict our attention to the `$p=1$' case, i.e., Maxwell theory, for concreteness.
+
+
+ 
+\begin{table}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{c|c|c|c|c|c|c|}
+\cline{2-7}
+                                        & \textbf{Connection} & \textbf{Curvature} & \textbf{Decomposition}      & \textbf{Goldstone Mode} & \textbf{Current} & \textbf{Charge} \\ \hline
+\multicolumn{1}{|c|}{\textbf{Electric}} & $A$, $p$            & $F$, $p+1$         & $A=:\hat{A}+\text{d}\theta$ & $\theta$, $p-1$         & $J$, $p$         & $e$             \\ \hline
+\multicolumn{1}{|c|}{\textbf{Magnetic}} & $B$, $d-p$          & $W$, $d+1-p$       & $B=:\hat{B}+\text{d}\phi$   & $\phi$, $d-p-1 $            & $K$, $d-p$       & $g$             \\ \hline
+\end{tabular}%
+}
+\caption[Notation and conventions taken throughout the text for the different electric and magnetic quantities of a `$p$'-form (electric) connection. We indicate next to the quantities what the degree of the form is, i.e., the entry `$A$, $p$' stands for $A\in\Omega^p(M)$.]{Notation and conventions taken throughout the text for the different electric and magnetic quantities of a `$p$'-form (electric) connection. We indicate next to the quantities what the degree of the form is, i.e., the entry `$A$, $p$' stands for $A\in\Omega^p(M)$.\footnotemark}
+\label{tab:my-table}
+
+\label{tab:MagDia_Notationz}
+\end{table}
+
+Furthermore,\footnotetext{Being precise, the Goldstone modes, $\theta$ and $\phi$, are defined over $\mathbb{S}^d$. They may not be smoothly extendable over all of $M$, depending on the matter present on a given scattering process.} we normalise the curvatures such that the following relationship holds:
+\begin{equation}
+    W=-\frac{4\pi}{e^2}*F
+\end{equation}
+where\footnote{The inverse relation being $F=(-1)^{(p+1)(d+1)}\frac{e^2}{4\pi}*W$.} $e=\tfrac{4\pi}{g}$ is the fundamental (electric) charge of the theory. Another relation that stems from our results is the following:
+
+\begin{equation}\label{eqn:MagDia_curv_rel}
+    \text{d}\phi=-\frac{4\pi}{e^2}*_{\mathbb{S}} \text{d}\theta
+\end{equation}
+which implies that `$\text{d}\theta=-(-1)^{p(d-p)}\frac{e^2}{4\pi}*_{\mathbb{S}}\text{d}\phi$'.
+
+In the following, the 
+{\color{red}\textbf{S}}oft {\color{red}\textbf{E}}ffective {\color{red}\textbf{A}}ction ({\color{red}\textbf{SEA}})
+will play a crucial role, thus we first venture into a brief presentation of this object, 
+\S\ref{subs:MagDia_SEA}; then we move on to show, at tree level, that one can derive the SEA by starting with the LGT charges, 
+\S\ref{subs:MagDia_ChargesToSEA}; after which we re-derive the SEA by starting with the bulk $p$-form gauge action, 
+\S\ref{subs:MagDia_EdgesToSEA}; finally we close off the magnetic diamond, by starting with a Wilson and 't Hooft line set up and reaching the SEA once more, 
+\S\ref{subs:MagDia_LinesToSEA}. As an addendum, we explore how the SEA gets modified when a `$\vartheta$'-term is added to the bulk action \S\ref{subs:MagDia_Theta}; and we also show the `$SL\left(2,\mathbb{Z}\right)$' symmetry that the SEA acquires once this term is added to the bulk action, 
+\S\ref{subs:MagDia_Theta_SL2zInvariance}. Lastly, we close off this section by doing a small summary of the results here derived, 
+\S\ref{subs:MagDia_SEASummary}
+
+
+
+% \subsection{The SEA.}\label{subs:MagDia_SEA}
+% \subfile{subsections/SEA}
+
+
+\end{document}
